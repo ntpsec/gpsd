@@ -10,6 +10,13 @@
    <meta name="robots" content="index,follow">
    <title>Compatible GPSes</title>
    <link rel="stylesheet" href="main.css" type="text/css">
+   <style>
+    tr.hwblank { background-color: var(--bg1); }
+    tr.hwchip  { background-color: light-dark(#ffffe0, #3f3f10); }
+    tr.hwfree  { background-color: light-dark(#10ffff, #004646); }
+    tr.hwoem   { background-color: light-dark(#42dd42, #0d370d); }
+    tr.hwset   { background-color: light-dark(#00ffff, #003f3f); }
+   </style>
 </head>
 <body>
 <div id="Header">Compatible Hardware</div>

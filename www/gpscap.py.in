@@ -72,7 +72,7 @@ class GPSDictionary(configparser.RawConfigParser):
     def HTMLDump(self, ofp):
         """HTMLDUmper."""
         thead = """
-<table style='border:1px solid gray;font-size:small;background-color:#CCCCCC'>
+<table style='border:1px solid var(--trim);font-size:small;background-color: var(--bg2)'>
 <caption>Listing %s devices from %s vendors</caption>
 <tr>
 <th>Name</th>
@@ -105,18 +105,18 @@ class GPSDictionary(configparser.RawConfigParser):
                     relevant.append(dev)
             relevant.sort()
             for dev in relevant:
-                rowcolor = "white"
+                row_class = "hwblank"
                 if self.get(dev, "packaging") == "OEM module":
-                    rowcolor = "#32CD32"
+                    row_class = "hwoem"
                 elif self.get(dev, "packaging") == "chipset":
-                    rowcolor = "#FFFFE0"
+                    row_class = "hwchip"
                 elif self.get(dev, "packaging") == "handset":
-                    rowcolor = "#00FFFF"
+                    row_class = "hwset"
                 elif self.get(dev, "packaging") == "handsfree":
-                    rowcolor = "#008B8B"
+                    row_class = "hwfree"
 
                 ofp.write("<tr itemscope itemtype='http://schema.org/Product'"
-                          " style='background-color:%s'>\n" % rowcolor)
+                          " class='%s'>\n" % row_class)
                 namefield = dev
                 if self.has_option(dev, "techdoc"):
                     namefield = "<a href='%s'>%s</a>" \
