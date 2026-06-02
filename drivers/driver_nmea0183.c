@@ -4938,6 +4938,61 @@ static gps_mask_t processPQTMVER(unsigned count UNUSED, char *field[],
     return mask;
 }
 
+// Quectel LC29H $PQTMEPE - Estimated Position Error
+static gps_mask_t processPQTMEPE(unsigned count UNUSED, char *field[],
+                                  struct gps_device_t *session)
+{
+    /*
+     * $PQTMEPE,<MsgVer>,<North>,<East>,<Down>,<2D>,<3D>*<chk>
+     * Example: $PQTMEPE,2,3.393,3.476,12.713,4.857,13.609*5D
+     * No fix:  $PQTMEPE,2,,,,,*7A
+     *
+     * 1   message version (always 2)
+     * 2   estimated north error, meters
+     * 3   estimated east error, meters
+     * 4   estimated down error, meters
+     * 5   estimated 2D position error, meters
+     * 6   estimated 3D position error, meters
+     *
+     * Reference: Quectel LC29H Series GNSS Protocol Specification V1.3
+     */
+    double north, east, down;
+
+    if (0 != strcmp("2", field[1])) {
+        // only message version 2 is documented
+        GPSD_LOG(LOG_WARN, &session->context->errout,
+                 "NMEA0183: PQTMEPE: unknown version %s\n", field[1]);
+        return 0;
+    }
+
+    north = safe_atof(field[2]);
+    east = safe_atof(field[3]);
+    down = safe_atof(field[4]);
+
+    // all or none: do not mix new and stale axes.  Empty when no fix.
+    if (0 == isfinite(north) ||
+        0 == isfinite(east) ||
+        0 == isfinite(down)) {
+        GPSD_LOG(LOG_PROG, &session->context->errout,
+                 "NMEA0183: PQTMEPE: no N=%s E=%s D=%s\n",
+                 field[2], field[3], field[4]);
+        return 0;
+    }
+
+    session->newdata.epy = north;
+    session->newdata.epx = east;
+    session->newdata.epv = down;
+    // NaN when empty, then gpsd keeps its DOP based estimate
+    session->newdata.eph = safe_atof(field[5]);
+    session->newdata.sep = safe_atof(field[6]);
+
+    GPSD_LOG(LOG_DATA, &session->context->errout,
+             "NMEA0183: PQTMEPE N=%.3f E=%.3f D=%.3f 2D=%.3f 3D=%.3f\n",
+             north, east, down,
+             session->newdata.eph, session->newdata.sep);
+    return HERR_SET | VERR_SET;
+}
+
 static gps_mask_t processPQVERNO(unsigned count UNUSED, char *field[],
                                  struct gps_device_t *session)
 {
@@ -6680,6 +6735,8 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
                                                                     // Data
         {"PQTMINS", NULL, 11, false, processPQTMINS},               // INS
                                                                     // Results
+        {"PQTMEPE", NULL, 6, false, processPQTMEPE},                // LC29H
+                                                                    // pos error
         {"PQTMQMPTERROR", NULL, 1, false, processPQxERR},           // Error
         {"PQTMQMPT", NULL, 2, false, NULL},                         // Meters /
                                                                     // tick
