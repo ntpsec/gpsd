@@ -351,6 +351,12 @@ extern int packet_sniff(struct gps_lexer_t *);
 
 struct gps_device_t;
 
+/*
+ * Magic value for gps_context_t.fixed_port_speed: the tty has no speed,
+ * like an option1 ttyUSB. Leave the speed alone and do not hunt.
+ */
+#define FIXED_SPEED_NONE ((speed_t)1)
+
 struct gps_context_t {
     int valid;                          // member validity flags
 #define LEAP_SECOND_VALID       0x01    // we have or don't need correction

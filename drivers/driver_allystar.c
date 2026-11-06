@@ -1950,7 +1950,7 @@ static bool speed(struct gps_device_t *session, speed_t speed,
     putle32(msg, 4, speed);
     (void)ally_write(session, ALLY_CFG, CFG_PRT & 0x0ff, msg, 8);
 
-    if ((speed_t)0 != session->context->fixed_port_speed) {
+    if (FIXED_SPEED_NONE < session->context->fixed_port_speed) {
         // save new speed as the fixed speed
         session->context->fixed_port_speed = speed;
     }

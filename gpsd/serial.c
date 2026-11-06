@@ -368,6 +368,100 @@ static sourcetype_t gpsd_classify(struct gps_device_t *session)
     }
 #endif   // __linux__
 
+/*
+ * Check if the tty has no real speed, so a speed hunt is useless.
+ * ttyUSB ports driven by one of the usb-serial drivers listed below
+ * (currently only option1) ignore the speed.
+ *
+ * return true if the speed does not matter
+ */
+static bool gpsd_tty_nospeed(struct gps_device_t *session)
+{
+#ifdef __linux__
+    // usb-serial drivers of modems, they ignore the speed
+    static const char *nospeed_drivers[] = {
+        "option1",
+        /*
+         * qcserial can probably be skipped too,
+         * but this has to be verified first.
+         */
+        // "qcserial",
+        NULL,
+    };
+    const char **dp;
+    char syspath[GPS_PATH_MAX];
+    char realbuf[PATH_MAX];
+    char *fullpath;
+    char *driverpath;
+    char *name;
+    bool nospeed = false;
+
+    if (SOURCE_USB != session->sourcetype) {
+        return false;
+    }
+
+    /*
+     * 'realpath()' resolves all symlinks and removes '.', '..' and
+     * duplicate '/' from the path. For example, for the udev symlink
+     * '/dev/gps0' it returns '/dev/ttyUSB1'. The kernel name of the
+     * tty is needed for the sysfs lookup below.
+     */
+    fullpath = realpath(session->gpsdata.dev.path, realbuf);
+    if (NULL == fullpath) {
+        GPSD_LOG(LOG_ERROR, &session->context->errout,
+                 "SER: realpath(%s) failed: %s(%d), "
+                 "check the serial device\n",
+                 session->gpsdata.dev.path, strerror(errno), errno);
+        return false;
+    }
+    /*
+     * 'strrchr()' returns a pointer to the last '/' in the string. For
+     * example, for '/dev/ttyUSB1' it points to the '/' before
+     * 'ttyUSB1'. The + 1 moves the pointer one char past the '/', so
+     * name points to 'ttyUSB1'.
+     */
+    name = strrchr(fullpath, '/') + 1;
+    (void)snprintf(syspath, sizeof(syspath),
+                   "/sys/class/tty/%.32s/device/driver", name);
+
+    /*
+     * The driver entry in sysfs is a symlink to the tty's driver.
+     * 'realpath()' resolves it. For example, for
+     * '/sys/class/tty/ttyUSB1/device/driver' it returns
+     * '/sys/bus/usb-serial/drivers/option1'.
+     */
+    driverpath = realpath(syspath, realbuf);
+    if (NULL == driverpath) {
+        GPSD_LOG(LOG_PROG, &session->context->errout,
+                 "SER: realpath(%s) failed: %s(%d)\n",
+                 syspath, strerror(errno), errno);
+        return false;
+    }
+    /*
+     * 'strrchr()' returns a pointer to the last '/' in the string. For
+     * example, for '/sys/bus/usb-serial/drivers/option1' it points to the
+     * '/' before 'option1'. The + 1 moves the pointer one char past the
+     * '/', so name points to 'option1'.
+     */
+    name = strrchr(driverpath, '/') + 1;
+    for (dp = nospeed_drivers; NULL != *dp; dp++) {
+        if (0 == strncmp(name, *dp, PATH_MAX)) {
+            nospeed = true;
+            break;
+        }
+    }
+    GPSD_LOG(LOG_PROG, &session->context->errout,
+             "SER: %s usb-serial driver %s nospeed %d\n",
+             session->gpsdata.dev.path, name, nospeed);
+
+    return nospeed;
+#else   // __linux__
+    // session is unused here, avoid -Wunused-parameter
+    (void)session;
+    return false;
+#endif  // __linux__
+}
+
 // to be called on allocating a device
 void gpsd_tty_init(struct gps_device_t *session)
 {
@@ -661,7 +755,7 @@ void gpsd_set_speed(struct gps_device_t *session,
 
     // FIXME:  just return if !isatty() ?
 
-    if (0 < session->context->fixed_port_speed) {
+    if (FIXED_SPEED_NONE < session->context->fixed_port_speed) {
         speed = session->context->fixed_port_speed;
     }
     if ('\0' != session->context->fixed_port_framing[0]) {
@@ -681,7 +775,13 @@ void gpsd_set_speed(struct gps_device_t *session,
      * across port closings, you've screwed yourself. Don't do that!
      * Setting the speed to B0 instructs the modem to "hang up".
      */
-    rate = speed2code(speed);
+    if (FIXED_SPEED_NONE == session->context->fixed_port_speed) {
+        // tty without speed, keep the current one
+        rate = cfgetispeed(&session->ttyset);
+        speed = (speed_t)code2speed(rate);
+    } else {
+        rate = speed2code(speed);
+    }
 
     // backward-compatibility hack
     switch (parity) {
@@ -836,6 +936,19 @@ int gpsd_serial_open(struct gps_device_t *session)
              val2str(session->sourcetype, sourcetypes),
              session->sourcetype,
              (long)session->gpsdata.gps_fd);
+
+    /*
+     * The speed hunt is useless on a tty without speed. Stop it, unless
+     * the user already fixed the speed. The fixed speed is in the
+     * context, so this applies to all devices.
+     */
+    if (0 == session->context->fixed_port_speed &&
+        gpsd_tty_nospeed(session)) {
+        session->context->fixed_port_speed = FIXED_SPEED_NONE;
+        GPSD_LOG(LOG_INF, &session->context->errout,
+                 "SER: %s has no speed, speed hunt disabled\n",
+                 session->gpsdata.dev.path);
+    }
 
     session->servicetype = SERVICE_SENSOR;
 
@@ -1007,7 +1120,7 @@ int gpsd_serial_open(struct gps_device_t *session)
     }
     session->ttyset = session->ttyset_old;
 
-    if (0 < session->context->fixed_port_speed) {
+    if (FIXED_SPEED_NONE < session->context->fixed_port_speed) {
         session->saved_baud = session->context->fixed_port_speed;
         // cast for 32-bit intptr_t
         GPSD_LOG(LOG_PROG, &session->context->errout,
@@ -1060,7 +1173,7 @@ int gpsd_serial_open(struct gps_device_t *session)
         session->ttyset.c_lflag = (tcflag_t) 0;
 
     session->baudindex = 0;  // FIXME: fixed speed
-    if (0 < session->context->fixed_port_speed) {
+    if (FIXED_SPEED_NONE < session->context->fixed_port_speed) {
         new_speed = session->context->fixed_port_speed;
     } else {
         new_speed = gpsd_get_speed_old(session);
