@@ -205,7 +205,7 @@ class TestLoad(object):
                             raise ValueError
                     except (ValueError, IndexError) as exc:
                         raise TestLoadError("bad serial-parameter spec in %s" %
-                                            self.name) from exc
+                                            self.name) @RAISEFROMEXC@
                     self.serial = (baud, databits, parity, stopbits)
                 elif b"Transport: UDP" in packet:
                     # "#Transport:'
@@ -223,7 +223,7 @@ class TestLoad(object):
                         self.delay = float(delay)
                     except ValueError as exc:
                         raise TestLoadError("bad Delay-Cookie line in %s" %
-                                            self.name) from exc
+                                            self.name) @RAISEFROMEXC@
                     self.resplit = True
                 elif b"Date:" in packet:
                     # "# Date: yyyy-mm-dd' -- preset date
@@ -358,7 +358,7 @@ class FakePTY(FakeGPS):
         except termios.error as exc:
             raise TestLoadError("error attempting to set serial mode to %s "
                                 " %s%s%s"
-                                % (speed, databits, parity, stopbits)) from exc
+                                % (speed, databits, parity, stopbits)) @RAISEFROMEXC@
 
     def read(self):
         """Discard control strings written by gpsd."""
@@ -777,7 +777,7 @@ class TestSession(object):
             newclient = gps.gps(port=self.port, verbose=self.verbose)
         except socket.error as exc:
             if not self.daemon.is_alive():
-                raise TestSessionError("daemon died") from exc
+                raise TestSessionError("daemon died") @RAISEFROMEXC@
             raise
         self.append(newclient)
         newclient.id = self.client_id + 1

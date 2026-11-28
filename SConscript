@@ -1618,6 +1618,8 @@ python_libdir = str(eval(PYTHON_LIBDIR_CALL))
 # flag if we have xgps* dependencies, so xgps* should run OK
 config.env['xgps_deps'] = False
 
+sysver = '0.0' # Dummy for cleaning/helping
+
 if not cleaning and not helping and config.env['python']:
     if config.env['target_python']:
         try:
@@ -2390,6 +2392,9 @@ substmap = (
     ('@PYSHEBANG@',  env['python_shebang']),
     ('@PYPACKETH@',  pythonized_header),
     ('@QTVERSIONED@', env['qt_versioned']),
+    ('@RAISEFROMEXC@', 'from exc'
+                       if sysver.split('.')[0] >= '3'
+                       else ''),
     ('@RUNDIR@',     env['rundir']),
     ('@SBINDIR@',    installdir('sbindir', add_destdir=False)),
     ('@SCPUPLOAD@',  scpupload),
@@ -2430,6 +2435,7 @@ templated = {
     "control": "control.in",
     "gpsd.rules": "gpsd.rules.in",
     "gpsfake": "gpsfake.py.in",
+    "gps/fake.py": "gps/fake.py.in",
     "gps/gps.py": "gps/gps.py.in",
     "gps/__init__.py": "gps/__init__.py.in",
     "gps/packet.py": "gps/packet.py.in",
