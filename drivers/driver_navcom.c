@@ -769,7 +769,8 @@
             return 0;
         }
 
-        for (n = 17; n < msg_len; n += 14) {
+        // 14-byte sat record must end before the checksum byte.
+        for (n = 17; n + 14 < msg_len; n += 14) {
             uint8_t prn, ele, ca_snr, p2_snr, log_channel, hw_channel, s, stat;
             uint16_t azm, dgps_age;
             if (i >= MAXCHANNELS) {
@@ -885,6 +886,10 @@
             GPSD_LOG(LOG_PROG, &session->context->errout,
                      "Navcom: received packet type 0xb0, length %u too long\n",
                      msg_len);
+            return 0;
+        }
+        if (0 != ((msg_len - 12) % 16)) {
+            // not 12 byte header and 16 bytes per sat.
             return 0;
         }
 
