@@ -19,8 +19,10 @@ set -x
 
 id
 uname -a
-# get sh version
+# get sh version, if possible
 sh --version
+# get sh implementation, maybe
+ls -l "$(command -v sh)"
 cat /etc/*release
 if command -v gpsd; then
     # get version
