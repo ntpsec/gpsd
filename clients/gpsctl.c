@@ -281,26 +281,26 @@ static void usage(void)
 {
     (void)printf("usage: gpsctl [OPTIONS] [device]\n\n"
 #ifdef HAVE_GETOPT_LONG
-                 "  --binary            Switch device to native binary mode.\n"
-                 "  --debug DEBUGLEVEL  Set debug level to DEBUGLEVEL.\n"
-                 "  --direct            Force direct access to the device.\n"
-                 "  --echo              "
-                 "Echo specified control string with wrapper.\n"
-                 "  --help              Show this help, then exit\n"
-                 "  --list              List known device types and exit.\n"
-                 "  --nmea              Switch device to NMEA mode.\n"
-                 "  --rate RATE         Change receiver cycle time to RATE.\n"
-                 "  --reset             Force reset to default mode.\n"
+                     "  --binary            Switch device to binary mode.\n"
+                     "  --debug DEBUGLEVEL  Set debug level to DEBUGLEVEL.\n"
+                     "  --direct            Force direct access to device.\n"
+                     "  --echo              "
+                     "Echo specified control string with wrapper.\n"
+                     "  --help              Show this help, then exit\n"
+                     "  --list              List known device types and exit.\n"
+                     "  --nmea              Switch device to NMEA mode.\n"
+                     "  --rate RATE         Seet receiver cycle time to RATE.\n"
+                     "  --reset             Force reset to default mode.\n"
 #ifdef SHM_EXPORT_ENABLE
-                 "  --rmshm             "
-                 "Remove the SHM export segment and exit.\n"
+                         "  --rmshm             "
+                         "Remove the SHM export segment and exit.\n"
 #endif   // SHM_EXPORT_ENABLE
-                 "  --ship CONTROL      Ship specified control string.\n"
-                 "  --speed SPEED       Set device speed to SPEED.\n"
-                 "  --timeout TIMEOUT   "
-                 "Set the timeout on packet recognition.\n"
-                 "  --type DEVTYPE      Force the device type.\n"
-                 "  --version           Show version, then exit\n"
+                     "  --ship CONTROL      Ship specified control string.\n"
+                     "  --speed SPEED       Set device speed to SPEED.\n"
+                     "  --timeout TIMEOUT   "
+                     "Set the timeout on packet recognition.\n"
+                     "  --type DEVTYPE      Force the device type.\n"
+                     "  --version           Show version, then exit\n"
 #endif   // HAVE_GETOPT_LONG
                  "  -?                  Show this help, then exit\n"
                  "  -b                  Switch device to native binary mode.\n"
@@ -313,8 +313,8 @@ static void usage(void)
                  "  -l                  List known device types and exit.\n"
                  "  -n                  Switch device to NMEA mode.\n"
 #ifdef SHM_EXPORT_ENABLE
-                 "  -R                  "
-                 "Remove the SHM export segment and exit.\n"
+                     "  -R                  "
+                     "Remove the SHM export segment and exit.\n"
 #endif   // SHM_EXPORT_ENABLE
                  "  -r                  Force reset to default mode.\n"
                  "  -s SPEED            Set device speed to SPEED.\n"
@@ -341,26 +341,26 @@ int main(int argc, char **argv)
     ssize_t cooklen = 0;
     const char *optstring = "?bec:fhlnrs:t:x:D:RT:V";
 #ifdef HAVE_GETOPT_LONG
-    int option_index = 0;
-    static struct option long_options[] = {
-        {"binary", no_argument, NULL, 'b'},
-        {"debug", required_argument, NULL, 'D'},
-        {"direct", no_argument, NULL, 'f'},
-        {"echo", no_argument, NULL, 'e'},
-        {"help", no_argument, NULL, 'h'},
-        {"list", no_argument, NULL, 'l'},
-        {"nmea", no_argument, NULL, 'n'},
-        {"rate", required_argument, NULL, 'c'},
+        int option_index = 0;
+        static struct option long_options[] = {
+            {"binary", no_argument, NULL, 'b'},
+            {"debug", required_argument, NULL, 'D'},
+            {"direct", no_argument, NULL, 'f'},
+            {"echo", no_argument, NULL, 'e'},
+            {"help", no_argument, NULL, 'h'},
+            {"list", no_argument, NULL, 'l'},
+            {"nmea", no_argument, NULL, 'n'},
+            {"rate", required_argument, NULL, 'c'},
 #ifdef SHM_EXPORT_ENABLE
-        {"rmshm", required_argument, NULL, 'R'},
+                {"rmshm", required_argument, NULL, 'R'},
 #endif
-        {"ship", required_argument, NULL, 'x'},
-        {"speed", required_argument, NULL, 's'},
-        {"timeout", required_argument, NULL, 'T'},
-        {"type", required_argument, NULL, 't'},
-        {"version", no_argument, NULL, 'V' },
-        {NULL, 0, NULL, 0},
-    };
+            {"ship", required_argument, NULL, 'x'},
+            {"speed", required_argument, NULL, 's'},
+            {"timeout", required_argument, NULL, 'T'},
+            {"type", required_argument, NULL, 't'},
+            {"version", no_argument, NULL, 'V' },
+            {NULL, 0, NULL, 0},
+        };
 #endif
     const char *shmkey_s = getenv("GPSD_SHM_KEY");
     long shmkey = GPSD_SHM_KEY;
@@ -376,9 +376,10 @@ int main(int argc, char **argv)
 
     while (1) {
 #ifdef HAVE_GETOPT_LONG
-        ch = getopt_long(argc, argv, optstring, long_options, &option_index);
+            ch = getopt_long(argc, argv, optstring, long_options,
+                             &option_index);
 #else
-        ch = getopt(argc, argv, optstring);
+            ch = getopt(argc, argv, optstring);
 #endif
 
         if (-1 == ch) {
@@ -430,26 +431,26 @@ int main(int argc, char **argv)
                 (void)puts((*dp)->type_name);
             }
             exit(EXIT_SUCCESS);
-        case 'n':  // switch to NMEA mode
+        case 'n':         // switch to NMEA mode
             to_nmea = true;
             break;
 #ifdef SHM_EXPORT_ENABLE
-        case 'R':  // remove the SHM export segment
-            status = shmget(shmkey, 0, 0);
-            if (-1 == status) {
-                GPSD_LOG(LOG_WARN, &context.errout,
-                         "GPSD SHM segment does not exist.\n");
-                exit(1);
-            }
-            // else
-            status = shmctl(status, IPC_RMID, NULL);
-            if (-1 == status) {
-                GPSD_LOG(LOG_ERROR, &context.errout,
-                         "shmctl failed, errno = %d (%s)\n",
-                         errno, strerror(errno));
-                exit(1);
-            }
-            exit(0);
+                case 'R': // remove the SHM export segment
+                    status = shmget(shmkey, 0, 0);
+                    if (-1 == status) {
+                        GPSD_LOG(LOG_WARN, &context.errout,
+                                 "GPSD SHM segment does not exist.\n");
+                        exit(1);
+                    }
+                    // else
+                    status = shmctl(status, IPC_RMID, NULL);
+                    if (-1 == status) {
+                        GPSD_LOG(LOG_ERROR, &context.errout,
+                                 "shmctl failed, errno = %d (%s)\n",
+                                 errno, strerror(errno));
+                        exit(1);
+                    }
+                    exit(0);
 #endif  // SHM_EXPORT_ENABLE
         case 'r':             // force-switch to default mode
             reset = true;
@@ -803,7 +804,7 @@ matching_device_seen:;
         (void)gpsd_set_raw(&session);
         (void)session.device_type->speed_switcher(&session, 4800, 'N', 1);
         (void)tcdrain(session.gpsdata.gps_fd);
-        for(i = 0; i < ROWS(speeds); i++) {
+        for (i = 0; i < ROWS(speeds); i++) {
             (void)gpsd_set_speed(&session, speeds[i], 'N', 1);
             (void)session.device_type->speed_switcher(&session, 4800, 'N', 1);
             (void)tcdrain(session.gpsdata.gps_fd);
@@ -884,8 +885,8 @@ matching_device_seen:;
         for (hunting = true; hunting; ) {
             fd_set efds;
             timespec_t ts_timeout = {2, 0};  // timeout for pselect()
-            switch(gpsd_await_data(&rfds, &efds, maxfd, &all_fds,
-                                   &context.errout, ts_timeout)) {
+            switch (gpsd_await_data(&rfds, &efds, maxfd, &all_fds,
+                                    &context.errout, ts_timeout)) {
             case AWAIT_GOT_INPUT:
                 FALLTHROUGH
             case AWAIT_TIMEOUT:
@@ -900,8 +901,8 @@ matching_device_seen:;
                 exit(EXIT_FAILURE);
             }
 
-            switch(gpsd_multipoll(FD_ISSET(session.gpsdata.gps_fd, &rfds),
-                                  &session, ctlhook, 0)) {
+            switch (gpsd_multipoll(FD_ISSET(session.gpsdata.gps_fd, &rfds),
+                                   &session, ctlhook, 0)) {
             case DEVICE_READY:
                 FD_SET(session.gpsdata.gps_fd, &all_fds);
                 break;
@@ -939,7 +940,7 @@ matching_device_seen:;
         }
     }
 
-    if(!control_stdout) {
+    if (!control_stdout) {
         (void)printf("%s identified as a %s at %u baud.\n",
                      device, gpsd_id(&session),
                      session.gpsdata.dev.baudrate);
