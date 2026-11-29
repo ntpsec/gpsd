@@ -11,7 +11,7 @@
 #define _GPSD_OS_COMPAT_H_
 
 # ifdef __cplusplus
-extern "C" {
+    extern "C" {
 # endif
 
 extern const char *gpsd_version;
@@ -23,7 +23,7 @@ extern const char *gpsd_version;
 #include <time.h>
 
 #ifndef CLOCKID_T_DEFINED
-typedef int clockid_t;
+        typedef int clockid_t;
 #define CLOCKID_T_DEFINED
 #endif  // !CLOCKID_T_DEFINED
 
@@ -37,16 +37,16 @@ typedef int clockid_t;
     !defined(_TIMESPEC_DECLARED) && \
     !defined(__timespec_defined)
 #define _STRUCT_TIMESPEC
-struct timespec {
-    time_t  tv_sec;
-    long    tv_nsec;
-};
+        struct timespec {
+            time_t tv_sec;
+            long tv_nsec;
+        };
 #endif  // !_STRUCT_TIMESPEC ...
 
 // OS X does not have clock_gettime
 #define CLOCK_REALTIME 0
 #define CLOCK_MONOTONIC 1
-int clock_gettime(clockid_t, struct timespec *);
+    int clock_gettime(clockid_t, struct timespec *);
 
 #endif  // !HAVE_CLOCK_GETTIME
 
@@ -64,8 +64,8 @@ int os_daemon(int nochdir, int noclose);
 #include <syslog.h>
 
   #if !defined(LOG_PERROR)
-    // Slowlaris 10 does not define LOG_PERROR
-    #define     LOG_PERROR      0x20    // log to stderr as well
+        // Slowlaris 10 does not define LOG_PERROR
+    #define     LOG_PERROR      0x20 // log to stderr as well
   #endif // LOG_PERROR
 
 #else // HAVE_SYSLOG_H
@@ -76,24 +76,24 @@ int os_daemon(int nochdir, int noclose);
  */
 // Copy of syslog.h defines when otherwise not available
 // priorities (these are ordered)
-#define LOG_EMERG       0       // system is unusable
-#define LOG_ALERT       1       // action must be taken immediately
-#define LOG_CRIT        2       // critical conditions
-#define LOG_ERR         3       // error conditions
-#define LOG_WARNING     4       // warning conditions
-#define LOG_NOTICE      5       // normal but significant condition
-#define LOG_INFO        6       // informational
-#define LOG_DEBUG       7       // debug-level messages
+#define LOG_EMERG       0            // system is unusable
+#define LOG_ALERT       1            // action must be taken immediately
+#define LOG_CRIT        2            // critical conditions
+#define LOG_ERR         3            // error conditions
+#define LOG_WARNING     4            // warning conditions
+#define LOG_NOTICE      5            // normal but significant condition
+#define LOG_INFO        6            // informational
+#define LOG_DEBUG       7            // debug-level messages
 // Option flags for openlog
-#define LOG_PID         0x01    // log the pid with each message
-#define LOG_PERROR      0x20    // log to stderr as well
+#define LOG_PID         0x01         // log the pid with each message
+#define LOG_PERROR      0x20         // log to stderr as well
 // facility codes
-#define LOG_USER        (1<<3)  // random user-level messages
-#define LOG_DAEMON      (3<<3)  // system daemons
+#define LOG_USER        (1 << 3)     // random user-level messages
+#define LOG_DAEMON      (3 << 3)     // system daemons
 
-void syslog(int priority, const char *format, ...);
-void openlog(const char *__ident, int __option, int __facility);
-void closelog(void);
+    void syslog(int priority, const char *format, ...);
+    void openlog(const char *__ident, int __option, int __facility);
+    void closelog(void);
 #endif // !HAVE_SYSLOG_H
 
 
@@ -103,7 +103,7 @@ void closelog(void);
 
 #include <stddef.h>  // for size_t
 #include <string.h>
-size_t strlcat(char *dst, const char *src, size_t size);
+    size_t strlcat(char *dst, const char *src, size_t size);
 
 #endif  // !HAVE_STRLCAT
 
@@ -111,7 +111,7 @@ size_t strlcat(char *dst, const char *src, size_t size);
 
 #include <stddef.h>  // for size_t
 #include <string.h>
-size_t strlcpy(char *dst, const char *src, size_t size);
+    size_t strlcpy(char *dst, const char *src, size_t size);
 
 #endif  // !HAVE_STRLCPY
 
@@ -121,7 +121,7 @@ size_t strlcpy(char *dst, const char *src, size_t size);
 
 #include <stddef.h>  // for size_t
 
-size_t strnlen(const char *s, size_t maxlen);
+    size_t strnlen(const char *s, size_t maxlen);
 
 #endif  // !HAVE_STRNLEN
 
@@ -131,7 +131,7 @@ size_t strnlen(const char *s, size_t maxlen);
 
 #include <stddef.h>  // for size_t
 
-char *stpncpy(char *dst, const char *src, size_t maxlen);
+    char *stpncpy(char *dst, const char *src, size_t maxlen);
 
 #endif  // !HAVE_STPNCPY
 
@@ -160,8 +160,9 @@ void gpsd_sincos(double x, double *sinp, double *cosp);
 #endif
 
 # ifdef __cplusplus
-}
+    }
 # endif
 
 #endif  // _GPSD_OS_COMPAT_H_
+
 // vim: set expandtab shiftwidth=4
