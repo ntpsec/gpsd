@@ -72,6 +72,44 @@ static void settle(struct gps_device_t *session)
  */
 #define NON_ERROR 0  // must be distinct from any gps_mask_t value
 
+
+/*
+ * Sample the clock used to bound gps_query().
+ *
+ * CLOCK_MONOTONIC does not follow wall-clock steps.  The return is
+ * checked: on failure the timespec is not written.  EINVAL means
+ * CLOCK_MONOTONIC is unsupported, and CLOCK_REALTIME is used instead.
+ * That fallback, and some virtual machines' CLOCK_MONOTONIC, can jump.
+ *
+ * Returns true on success.
+ */
+static bool query_clock(struct timespec *ts)
+{
+    static bool warned = false;
+
+    if (0 == clock_gettime(CLOCK_MONOTONIC, ts)) {
+        return true;
+    }
+    if (EINVAL != errno) {
+        GPSD_LOG(LOG_ERROR, &context.errout,
+                 "clock_gettime(CLOCK_MONOTONIC) failed: %s(%d)\n",
+                 strerror(errno), errno);
+        return false;
+    }
+    if (0 == clock_gettime(CLOCK_REALTIME, ts)) {
+        if (!warned) {
+            warned = true;
+            GPSD_LOG(LOG_WARN, &context.errout,
+                     "CLOCK_MONOTONIC unsupported, using CLOCK_REALTIME\n");
+        }
+        return true;
+    }
+    GPSD_LOG(LOG_ERROR, &context.errout,
+             "clock_gettime(CLOCK_REALTIME) failed: %s(%d)\n",
+             strerror(errno), errno);
+    return false;
+}
+
 // send a query to gpsd and wait on an expected response type
 static bool gps_query(struct gps_data_t *gpsdata,
                       gps_mask_t expect,
@@ -81,9 +119,9 @@ static bool gps_query(struct gps_data_t *gpsdata,
     static fd_set rfds;
     char buf[BUFSIZ];
     va_list ap;
-    time_t starttime;
-    struct timespec tv;
+    struct timespec starttime, prevtime;
     sigset_t oldset, blockset;
+    bool have_stepped = false;
 
     (void)sigemptyset(&blockset);
     (void)sigaddset(&blockset, SIGHUP);
@@ -108,14 +146,28 @@ static bool gps_query(struct gps_data_t *gpsdata,
     GPSD_LOG(LOG_PROG, &context.errout, "gps_query(), wrote, %s\n", buf);
 
     FD_ZERO(&rfds);
-    starttime = time(NULL);
+    /*
+     * Bound the wait by a monotonic clock.  Wall-clock steps (user
+     * input, ntpd -q, chronyd, swclock, and similar) must not look
+     * like a timeout.  An RTC does not prevent them: it is read once,
+     * at boot.
+     *
+     * A sample-to-sample step larger than 5 seconds, either way,
+     * restarts the window.  That covers a faked CLOCK_MONOTONIC and
+     * the CLOCK_REALTIME fallback used when monotonic is unsupported.
+     */
+    if (!query_clock(&starttime)) {
+        return false;
+    }
+    prevtime = starttime;
+
     for (;;) {
+        struct timespec tv = {2,0};   // pselect() timeout
+
         FD_CLR(gpsdata->gps_fd, &rfds);
 
         GPSD_LOG(LOG_PROG, &context.errout, "waiting...\n");
 
-        tv.tv_sec = 2;
-        tv.tv_nsec = 0;
         // (socket_t) to pacify codacy.
         if (-1 == pselect((socket_t)gpsdata->gps_fd + 1, &rfds, NULL, NULL,
                           &tv, &oldset)) {
@@ -142,12 +194,36 @@ static bool gps_query(struct gps_data_t *gpsdata,
             return true;
         }
         // else
-        if (0 < timeout &&
-            (time(NULL) - starttime > timeout)) {
-            GPSD_LOG(LOG_ERROR, &context.errout,
-                     "timed out after %d seconds\n",
-                     timeout);
-            return false;
+        if (0 < timeout) {
+            struct timespec curtime;
+            double step, elapsed;
+
+            if (!query_clock(&curtime)) {
+                return false;
+            }
+
+            /* 5 seconds is the Largest change still treated as time spent
+             * waiting. pselect() above waits at most 2 seconds, so a
+             * larger jump either way is a stepped clock, not gpsd failing
+             * to answer. */
+
+            step = TS_SUB_D(&curtime, &prevtime);
+            elapsed = TS_SUB_D(&curtime, &starttime);
+            // allow one step,
+            if (false == have_stepped &&
+                5 < fabs(step)) {
+                GPSD_LOG(LOG_WARN, &context.errout,
+                         "clock stepped by %.1f seconds, restarting timeout\n",
+                         step);
+                starttime = curtime;
+                have_stepped = true;
+            } else if (timeout < fabs(elapsed)) {
+                GPSD_LOG(LOG_ERROR, &context.errout,
+                         "timed out after %.1f seconds\n",
+                         elapsed);
+                return false;
+            }
+            prevtime = curtime;
         }
     }
 

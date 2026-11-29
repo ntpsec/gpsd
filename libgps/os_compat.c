@@ -33,6 +33,9 @@ const char *gpsd_version = VERSION;
  * it turns out that clock_get_time() only has microsecond resolution,
  * in spite of the data format, and it's also substantially slower than
  * gettimeofday().  Thus, it makes no sense to do anything special for OSX.
+ *
+ * This compat helper also does not implement CLOCK_MONOTONIC, so is
+ * susceptible to (possibly huge) forward and backward time jumps.
  */
 
 int clock_gettime(clockid_t clk_id, struct timespec *ts)
