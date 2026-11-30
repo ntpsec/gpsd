@@ -24,16 +24,16 @@
 #include <math.h>
 #include <stdbool.h>
 #include <stdio.h>
-#include <stdlib.h>                // for abs()
+#include <stdlib.h>                  // for abs()
 #include <string.h>
 #include <unistd.h>
 
 
-#include "../include/compiler.h"   // for FALLTHROUGH
+#include "../include/compiler.h"     // for FALLTHROUGH
 #include "../include/gpsd.h"
 #include "../include/driver_ubx.h"
 
-#include "../include/bits.h"       // For UINT2INT()
+#include "../include/bits.h"         // For UINT2INT()
 #include "../include/timespec.h"
 
 // UBX-NAV-PVT, UBX-NAV-PVAT flag bits
@@ -57,9 +57,9 @@
  * The second macro incorporates scaling the result by a specified double.
  */
 #define getles32x100s8(buf, off, offx) \
-    ((int64_t)(getles32((buf), (off)) * 100LL + getsb((buf), (offx))))
+        ((int64_t)(getles32((buf), (off)) * 100LL + getsb((buf), (offx))))
 #define getles32x100s8d(buf, off, offx, scale) \
-    (getles32x100s8((buf), (off), (offx)) * (double)(scale))
+        (getles32x100s8((buf), (off), (offx)) * (double)(scale))
 
 /*
  * A ubx packet looks like this:
@@ -214,7 +214,7 @@ static const struct vlist_t vmon_rf_flags[] = {
 };
 
 // Names for portID values in:
-//  UBX-CFG-PRT, UBX-MON-IO, UBX-MON-RXBUF, UBX-MON-TXBUF, target
+// UBX-CFG-PRT, UBX-MON-IO, UBX-MON-RXBUF, UBX-MON-TXBUF, target
 static const struct vlist_t vtarget[] = {
     {0, "DDC"},             // The license free name for I2C
     {1, "UART1"},
@@ -289,7 +289,8 @@ static const struct flist_t fpvt_valid[] = {
 static const int pvt_dgps_age[] = {
     -1, 1, 2, 5, 10,
     15, 20, 30, 45, 60,
-    90, 120, 240};
+    90, 120, 240
+};
 
 // UBX-NAV-SAT flags
 static const struct flist_t fsat_flags[] = {
@@ -480,18 +481,18 @@ static const unsigned char ubx_nav_on[] = {
 
 // UBX-NAV for protver < 15, not present in protVer >= 27
 static const unsigned char ubx_14_nav_on[] = {
-    0x06,              // msg id = NAV-SOL
-    0x30,              // msg id = NAV-SVINFO
+    0x06,          // msg id = NAV-SOL
+    0x30,          // msg id = NAV-SVINFO
 };
 
 // UBX for protver >= 15
 static const unsigned char ubx_15_nav_on[] = {
     // Need NAV-POSECEF, NAV-VELECEF and NAV-PVT to replace NAV-SOL
-    0x01,              // msg id = NAV-POSECEF
-    0x07,              // msg id = NAV-PVT
-    0x11,              // msg id = NAV-VELECEF
-    0x35,              // msg id = NAV-SAT
-    0x43,              // msg id = NAV-SIG
+    0x01,          // msg id = NAV-POSECEF
+    0x07,          // msg id = NAV-PVT
+    0x11,          // msg id = NAV-VELECEF
+    0x35,          // msg id = NAV-SAT
+    0x43,          // msg id = NAV-SIG
 };
 
 // end ubx message configuration stuff
@@ -529,7 +530,7 @@ static gps_mask_t ubx_msg_nav_svinfo(struct gps_device_t *session,
 static gps_mask_t ubx_msg_nav_timegps(struct gps_device_t *session,
                                       unsigned char *buf, size_t data_len);
 static gps_mask_t ubx_msg_sec_uniqid(struct gps_device_t *session,
-                                  unsigned char *buf, size_t data_len);
+                                     unsigned char *buf, size_t data_len);
 static gps_mask_t ubx_msg_nav_velecef(struct gps_device_t *session,
                                       unsigned char *buf, size_t data_len);
 static gps_mask_t ubx_msg_tim_tp(struct gps_device_t *session,
@@ -564,7 +565,7 @@ static const fw_protver_map_entry_t fw_protver_map[] = {
 };
 
 // Fix GPS week since we know UTC time
-static void fix_week(struct gps_device_t * session)
+static void fix_week(struct gps_device_t *session)
 {
     // we hope leap seconds is correct...
     time_t secs_since_gps_epoch =
@@ -587,7 +588,7 @@ static void fix_week(struct gps_device_t * session)
 /* send a ubx message.
  * calculate checksums, etc.
  */
-bool ubx_write(struct gps_device_t * session,
+bool ubx_write(struct gps_device_t *session,
                unsigned int msg_class, unsigned int msg_id,
                const unsigned char *msg, size_t data_len)
 {
@@ -649,7 +650,7 @@ static int aPower2ant_power(unsigned aPower)
 {
     int ant_power;
 
-    switch(aPower) {
+    switch (aPower) {
     case 0:
         // Power off
         ant_power = ANT_PWR_OFF;
@@ -664,7 +665,7 @@ static int aPower2ant_power(unsigned aPower)
     default:
         // Unknown values
         ant_power = ANT_PWR_UNK;
-       break;
+        break;
     }
     return ant_power;
 }
@@ -895,7 +896,7 @@ static gps_mask_t ubx_msg_cfg_rate(struct gps_device_t *session,
  * Present in protVer 24 and up
  */
 static gps_mask_t ubx_msg_cfg_valget(struct gps_device_t *session,
-                                   unsigned char *buf, size_t data_len)
+                                     unsigned char *buf, size_t data_len)
 {
     unsigned version, layer, position;
 
@@ -978,8 +979,8 @@ static gps_mask_t ubx_msg_esf_alg(struct gps_device_t *session,
     GPSD_LOG(LOG_PROG, &session->context->errout,
              "UBX: ESF-ALG: iTOW %lld version %u flags x%x error x%x"
              " reserved1 x%x yaw %ld pitch %u roll %u\n",
-            (long long)session->driver.ubx.iTOW, version, flags, error,
-            reserved1, yaw, pitch, roll);
+             (long long)session->driver.ubx.iTOW, version, flags, error,
+             reserved1, yaw, pitch, roll);
 
     return mask;
 }
@@ -1019,32 +1020,32 @@ static gps_mask_t ubx_msg_esf_ins(struct gps_device_t *session,
 
     if (0x100 == (0x100 & bitfield0)) {
         // xAngRateValid
-        session->gpsdata.attitude.gyro_x = 0.001 * xAngRate;  // deg/s
+        session->gpsdata.attitude.gyro_x = 0.001 * xAngRate; // deg/s
         mask |= ATTITUDE_SET;
     }
     if (0x200 == (0x200 & bitfield0)) {
         // yAngRateValid
-        session->gpsdata.attitude.gyro_y = 0.001 * yAngRate;  // deg/s
+        session->gpsdata.attitude.gyro_y = 0.001 * yAngRate; // deg/s
         mask |= ATTITUDE_SET;
     }
     if (0x400 == (0x400 & bitfield0)) {
         // zAngRateValid
-        session->gpsdata.attitude.gyro_z = 0.001 * zAngRate;  // deg/s
+        session->gpsdata.attitude.gyro_z = 0.001 * zAngRate; // deg/s
         mask |= ATTITUDE_SET;
     }
     if (0x800 == (0x800 & bitfield0)) {
         // xAccelValid
-        session->gpsdata.attitude.acc_x = 0.01 * xAccel;  // m/s^2
+        session->gpsdata.attitude.acc_x = 0.01 * xAccel;     // m/s^2
         mask |= ATTITUDE_SET;
     }
     if (0x1000 == (0x1000 & bitfield0)) {
         // yAccelValid
-        session->gpsdata.attitude.acc_y = 0.01 * yAccel;  // m/s^2
+        session->gpsdata.attitude.acc_y = 0.01 * yAccel;     // m/s^2
         mask |= ATTITUDE_SET;
     }
     if (0x2000 == (0x2000 & bitfield0)) {
         // zAccelValid
-        session->gpsdata.attitude.acc_z = 0.01 * zAccel;  // m/s^2
+        session->gpsdata.attitude.acc_z = 0.01 * zAccel;     // m/s^2
         mask |= ATTITUDE_SET;
     }
 
@@ -1059,9 +1060,9 @@ static gps_mask_t ubx_msg_esf_ins(struct gps_device_t *session,
              "UBX: ESF-INS: bitfield0 %llu, reserved1 %llu iTOW %lld"
              " xAngRate %ld yAngRate %ld zAngRate %ld"
              " xAccel %ld yAccel %ld zAccel %ld\n",
-            bitfield0, reserved1,
-            (long long)session->driver.ubx.iTOW,
-            xAngRate, yAngRate, zAngRate, xAccel, yAccel, zAccel);
+             bitfield0, reserved1,
+             (long long)session->driver.ubx.iTOW,
+             xAngRate, yAngRate, zAngRate, xAccel, yAccel, zAccel);
 
     return mask;
 }
@@ -1141,7 +1142,7 @@ static gps_mask_t ubx_msg_esf_meas(struct gps_device_t *session,
             datap->gyro_x = dataF / 4096.0;
             mask |= IMU_SET;
             break;
-        case 16:            // accel x, m/s^2
+        case 16:           // accel x, m/s^2
             dataF = UINT2INT(dataField, 24);
             datap->acc_x = dataF / 1024.0;
             mask |= IMU_SET;
@@ -1266,7 +1267,7 @@ static gps_mask_t ubx_msg_esf_raw(struct gps_device_t *session,
             datap->gyro_x = dataF / 4096.0;
             mask |= IMU_SET;
             break;
-        case 16:            // accel x, m/s^2
+        case 16:           // accel x, m/s^2
             dataF = UINT2INT(dataField, 24);
             datap->acc_x = dataF / 1024.0;
             mask |= IMU_SET;
@@ -1328,7 +1329,8 @@ static gps_mask_t ubx_msg_esf_status(struct gps_device_t *session,
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
              "UBX: ESF-STATUS: iTOW %lld version %u fusionMode %u numSens %u\n",
-            (long long)session->driver.ubx.iTOW, version, fusionMode, numSens);
+             (long long)session->driver.ubx.iTOW,
+             version, fusionMode, numSens);
 
     return mask;
 }
@@ -1360,7 +1362,7 @@ static gps_mask_t ubx_msg_hnr_att(struct gps_device_t *session,
     session->gpsdata.attitude.mtime =
         gpsd_gpstime_resolv(session, session->context->gps_week, ts_tow);
 
-    version  = (unsigned int)getub(buf, 4);
+    version = (unsigned int)getub(buf, 4);
 
     session->gpsdata.attitude.roll = 1e-5 * getles32(buf, 8);
     session->gpsdata.attitude.pitch = 1e-5 * getles32(buf, 12);
@@ -1369,13 +1371,13 @@ static gps_mask_t ubx_msg_hnr_att(struct gps_device_t *session,
     mask |= ATTITUDE_SET;
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
-         "UBX: HNR-ATT: iTOW %lld version %u roll %.5f pitch %.5f "
-         "heading %.5f\n",
-         (long long)iTOW,
-         version,
-         session->gpsdata.attitude.roll,
-         session->gpsdata.attitude.pitch,
-         session->gpsdata.attitude.heading);
+             "UBX: HNR-ATT: iTOW %lld version %u roll %.5f pitch %.5f "
+             "heading %.5f\n",
+             (long long)iTOW,
+             version,
+             session->gpsdata.attitude.roll,
+             session->gpsdata.attitude.pitch,
+             session->gpsdata.attitude.heading);
 
     return mask;
 }
@@ -1401,7 +1403,7 @@ static gps_mask_t ubx_msg_hnr_ins(struct gps_device_t *session,
         return 0;
     }
 
-    version  = (unsigned int)getub(buf, 0);
+    version = (unsigned int)getub(buf, 0);
 
     bitfield0 = getleu32(buf, 0);
     // don't set session->driver.ubx.iTOW, HNR is off-cycle
@@ -1409,32 +1411,32 @@ static gps_mask_t ubx_msg_hnr_ins(struct gps_device_t *session,
 
     if (0x100 == (0x100 & bitfield0)) {
         // xAngRateValid
-        session->gpsdata.attitude.gyro_x = 0.001 * getles32(buf, 12);  // deg/s
+        session->gpsdata.attitude.gyro_x = 0.001 * getles32(buf, 12); // deg/s
         mask |= ATTITUDE_SET;
     }
     if (0x200 == (0x200 & bitfield0)) {
         // yAngRateValid
-        session->gpsdata.attitude.gyro_y = 0.001 * getles32(buf, 16);  // deg/s
+        session->gpsdata.attitude.gyro_y = 0.001 * getles32(buf, 16); // deg/s
         mask |= ATTITUDE_SET;
     }
     if (0x400 == (0x400 & bitfield0)) {
         // zAngRateValid
-        session->gpsdata.attitude.gyro_z = 0.001 * getles32(buf, 20);  // deg/s
+        session->gpsdata.attitude.gyro_z = 0.001 * getles32(buf, 20); // deg/s
         mask |= ATTITUDE_SET;
     }
     if (0x800 == (0x800 & bitfield0)) {
         // xAccelValid
-        session->gpsdata.attitude.acc_x = 0.01 * getles32(buf, 24);  // m/s^2
+        session->gpsdata.attitude.acc_x = 0.01 * getles32(buf, 24);   // m/s^2
         mask |= ATTITUDE_SET;
     }
     if (0x1000 == (0x1000 & bitfield0)) {
         // yAccelValid
-        session->gpsdata.attitude.acc_y = 0.01 * getles32(buf, 28);  // m/s^2
+        session->gpsdata.attitude.acc_y = 0.01 * getles32(buf, 28);   // m/s^2
         mask |= ATTITUDE_SET;
     }
     if (0x2000 == (0x2000 & bitfield0)) {
         // zAccelValid
-        session->gpsdata.attitude.acc_z = 0.01 * getles32(buf, 32);  // m/s^2
+        session->gpsdata.attitude.acc_z = 0.01 * getles32(buf, 32);   // m/s^2
         mask |= ATTITUDE_SET;
     }
 
@@ -1447,17 +1449,17 @@ static gps_mask_t ubx_msg_hnr_ins(struct gps_device_t *session,
     }
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
-         "UBX: HNR-INS: iTOW %lld version %u bitfield0 x%x "
-         "gyro_x %.3f gyro_y %.3f gyro_z %.3f "
-         "acc_x %.3f acc_y %.3f acc_z %.3f\n",
-         (long long)iTOW,
-         version, bitfield0,
-         session->gpsdata.attitude.gyro_x,
-         session->gpsdata.attitude.gyro_y,
-         session->gpsdata.attitude.gyro_z,
-         session->gpsdata.attitude.acc_x,
-         session->gpsdata.attitude.acc_y,
-         session->gpsdata.attitude.acc_z);
+             "UBX: HNR-INS: iTOW %lld version %u bitfield0 x%x "
+             "gyro_x %.3f gyro_y %.3f gyro_z %.3f "
+             "acc_x %.3f acc_y %.3f acc_z %.3f\n",
+             (long long)iTOW,
+             version, bitfield0,
+             session->gpsdata.attitude.gyro_x,
+             session->gpsdata.attitude.gyro_y,
+             session->gpsdata.attitude.gyro_z,
+             session->gpsdata.attitude.acc_x,
+             session->gpsdata.attitude.acc_y,
+             session->gpsdata.attitude.acc_z);
 
     return mask;
 }
@@ -1620,20 +1622,20 @@ static gps_mask_t ubx_msg_hnr_pvt(struct gps_device_t *session,
     mask |= REPORT_IS;
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
-         "UBX: HNR-PVT: iTOW %lld flags %02x time %s lat %.2f lon %.2f "
-         "altHAE %.2f track %.2f speed %.2f climb %.2f mode %d status %d "
-         "used %d\n",
-         (long long)iTOW, flags,
-         timespec_str(&session->newdata.time, ts_buf, sizeof(ts_buf)),
-         session->newdata.latitude,
-         session->newdata.longitude,
-         session->newdata.altHAE,
-         session->newdata.track,
-         session->newdata.speed,
-         session->newdata.climb,
-         session->newdata.mode,
-         session->newdata.status,
-         session->gpsdata.satellites_used);
+             "UBX: HNR-PVT: iTOW %lld flags %02x time %s lat %.2f lon %.2f "
+             "altHAE %.2f track %.2f speed %.2f climb %.2f mode %d status %d "
+             "used %d\n",
+             (long long)iTOW, flags,
+             timespec_str(&session->newdata.time, ts_buf, sizeof(ts_buf)),
+             session->newdata.latitude,
+             session->newdata.longitude,
+             session->newdata.altHAE,
+             session->newdata.track,
+             session->newdata.speed,
+             session->newdata.climb,
+             session->newdata.mode,
+             session->newdata.status,
+             session->gpsdata.satellites_used);
     GPSD_LOG(LOG_IO, &session->context->errout,
              "UBX: HNR-PVT: gpsFix:%s flags:%s valid:%s\n",
              val2str(gpsFix, vpvt_fixType),
@@ -1672,7 +1674,8 @@ static gps_mask_t ubx_msg_inf(struct gps_device_t *session,
  * Used for GPS standalone operation (internal batch retrieval)
  */
 static gps_mask_t ubx_msg_log_batch(struct gps_device_t *session,
-                                    unsigned char *buf UNUSED, size_t data_len)
+                                    unsigned char *buf UNUSED,
+                                    size_t data_len)
 {
     struct tm unpacked_date = {0};
     unsigned char contentValid, timeValid, flags, psmState;
@@ -1737,8 +1740,9 @@ static gps_mask_t ubx_msg_log_batch(struct gps_device_t *session,
     session->gpsdata.log.hAcc = 1.0e-3 * getleu32(buf, 44);
 
     GPSD_LOG(LOG_INF, &session->context->errout,
-            "UBX: LOG-BATCH: time=%s index_cnt=%u fixType=%u lon=%.7f lat=%.7f"
-             " gSpeed=%.3f heading=%.5f altHae=%.3f psmState=%u hAcc=%.3f\n",
+             "UBX: LOG-BATCH: time=%s index_cnt=%u fixType=%u lon=%.7f "
+             "lat=%.7f gSpeed=%.3f heading=%.5f altHae=%.3f psmState=%u "
+             "hAcc=%.3f\n",
              timespec_str(&session->gpsdata.log.then, ts_buf, sizeof(ts_buf)),
              session->gpsdata.log.index_cnt, session->gpsdata.log.fixType,
              session->gpsdata.log.lon, session->gpsdata.log.lat,
@@ -1749,7 +1753,7 @@ static gps_mask_t ubx_msg_log_batch(struct gps_device_t *session,
 
     if (1 == (contentValid & 1)) {
         // extraPVT valid
-        //  iTOW = getleu32(buf, 4);
+        // iTOW = getleu32(buf, 4);
         session->gpsdata.log.tAcc = (double)getleu32(buf, 16);
         session->gpsdata.log.numSV = getub(buf, 27);
         session->gpsdata.log.altMSL = 1.0e-3 * getles32(buf, 40);
@@ -1761,7 +1765,7 @@ static gps_mask_t ubx_msg_log_batch(struct gps_device_t *session,
         session->gpsdata.log.headAcc = 1.0e-5 * getleu32(buf, 76);
         session->gpsdata.log.pDOP = 1.0e-2 * getleu32(buf, 80);
         GPSD_LOG(LOG_INF, &session->context->errout,
-                "UBX: LOG-BATCH extraPVT: time=%s index_cnt=%d"
+                 "UBX: LOG-BATCH extraPVT: time=%s index_cnt=%d"
                  " tAcc=%.2f numSV=%d altMSL=%.3f hAcc=%.2f vAcc=%.3f"
                  " velN=%.3f velE=%.3f velD=%.3f sAcc=%.3f headAcc=%.5f"
                  " pDOP=%.5f\n",
@@ -2048,7 +2052,7 @@ static gps_mask_t ubx_msg_log_retrievestring(struct gps_device_t *session,
     byteCount = getleu16(buf, 14);
 
     // string could be 0 to 256 bytes, plus NUL
-    (void)strlcpy(session->gpsdata.log.string, (const char*)&buf[16],
+    (void)strlcpy(session->gpsdata.log.string, (const char *)&buf[16],
                   sizeof(session->gpsdata.log.string));
     // (long long) because of time_t
     GPSD_LOG(LOG_INF, &session->context->errout,
@@ -2277,21 +2281,21 @@ static gps_mask_t ubx_msg_mon_rf(struct gps_device_t *session,
                  "UBX: MON-RF: bad blockSize%u\n", blockSize);
         return 0;
     }
-    for (i = 0; i < nBlocks; i++){
+    for (i = 0; i < nBlocks; i++) {
         if (false == compact) {
             /* ZED-F9N 1 == nBlock
              * ZED-F9P 2 == nBlock
              * what to do with with two jamInd and two antStatus? */
             unsigned off = i * 24;
             unsigned blockId = getub(buf, 4 + off);
-            unsigned flags =  getub(buf, 5 + off);
+            unsigned flags = getub(buf, 5 + off);
             unsigned jammingState = flags & 3;
             unsigned antStatus = getub(buf, 6 + off);
             unsigned antPower = getub(buf, 7 + off);
             unsigned long postStatus = getleu32(buf, 8 + off);
             unsigned long reserved1 = getleu32(buf, 12 + off);
-            unsigned agcCnt = getleu16(buf, 18 + off);         // 0 to 8191
-            unsigned jamInd = getub(buf, 20 + off);   // aka cwsuppression
+            unsigned agcCnt = getleu16(buf, 18 + off); // 0 to 8191
+            unsigned jamInd = getub(buf, 20 + off);    // aka cwsuppression
             int ofsI = getsb(buf, 21 + off);
             unsigned magI = getub(buf, 22 + off);
             int ofsQ = getsb(buf, 23 + off);
@@ -2396,14 +2400,15 @@ static gps_mask_t ubx_msg_mon_rxbuf(struct gps_device_t *session,
 
     for (i = 0; i < 6; i++) {
         unsigned int pending = getleu16(buf, i * 2);
-        unsigned int usage =  getub(buf, 12 + i);
+        unsigned int usage = getub(buf, 12 + i);
         unsigned int peakUsage = getub(buf, 18 + i);
 
         GPSD_LOG(LOG_IO, &session->context->errout,
                  "UBX: MON-RXBUF: tgt:%s\n",
                  val2str(i, vtarget));
         GPSD_LOG(LOG_INF, &session->context->errout,
-                 "UBX: MON-RXBUF: tgt%d pending %4u usage %3u%% peakUsage %3d%%\n",
+                 "UBX: MON-RXBUF: tgt%d pending %4u usage %3u%% "
+                 "peakUsage %3d%%\n",
                  i, pending, usage, peakUsage);
     }
     return 0;
@@ -2431,7 +2436,7 @@ static gps_mask_t ubx_msg_mon_txbuf(struct gps_device_t *session,
 
     for (i = 0; i < 6; i++) {
         unsigned int pending = getleu16(buf, i * 2);
-        unsigned int usage =  getub(buf, 12 + i);
+        unsigned int usage = getub(buf, 12 + i);
         unsigned int peakUsage = getub(buf, 18 + i);
 
         GPSD_LOG(LOG_IO, &session->context->errout,
@@ -2580,7 +2585,7 @@ static gps_mask_t ubx_msg_nav_clock(struct gps_device_t *session,
     return 0;
 }
 
- /**
+/**
  * UBX-NAV-DAHEADING, Class 1, ID x45
  * protver 57+
  */
@@ -2633,18 +2638,18 @@ static gps_mask_t ubx_msg_nav_daheading(struct gps_device_t *session,
     }
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
-        "UBX: NAV-DAHEADING: version %d iTOW %lld flags x%x"
-        " relPos N %.4f E %.4f D %.4f L %.4f D %.4f"
-        " acc N %.4f E %.4f D %.4f L %.4f H %.4f\n",
-        version,
-        (long long)session->driver.ubx.iTOW,
-        flags,
-        session->newdata.NED.relPosN,
-        session->newdata.NED.relPosE,
-        session->newdata.NED.relPosD,
-        session->newdata.NED.relPosL,
-        session->newdata.NED.relPosH,
-        accN, accE, accD, accL, accH);
+             "UBX: NAV-DAHEADING: version %d iTOW %lld flags x%x"
+             " relPos N %.4f E %.4f D %.4f L %.4f D %.4f"
+             " acc N %.4f E %.4f D %.4f L %.4f H %.4f\n",
+             version,
+             (long long)session->driver.ubx.iTOW,
+             flags,
+             session->newdata.NED.relPosN,
+             session->newdata.NED.relPosE,
+             session->newdata.NED.relPosD,
+             session->newdata.NED.relPosL,
+             session->newdata.NED.relPosH,
+             accN, accE, accD, accL, accH);
 
     return mask;
 }
@@ -2838,18 +2843,18 @@ static gps_mask_t ubx_msg_nav_hpposecef(struct gps_device_t *session,
     session->newdata.ecef.pAcc = getleu32(buf, 24) / (double)10000.0;
     // (long long) cast for 32-bit compat
     GPSD_LOG(LOG_PROG, &session->context->errout,
-        "UBX: NAV-HPPOSECEF: version %d iTOW %lld ecef X %.4f Y %.4f Z %.4f "
-        "pAcc %.4f\n",
-        version,
-        (long long)session->driver.ubx.iTOW,
-        session->newdata.ecef.x,
-        session->newdata.ecef.y,
-        session->newdata.ecef.z,
-        session->newdata.ecef.pAcc);
+             "UBX: NAV-HPPOSECEF: version %d iTOW %lld "
+             "ecef X %.4f Y %.4f Z %.4f pAcc %.4f\n",
+             version,
+             (long long)session->driver.ubx.iTOW,
+             session->newdata.ecef.x,
+             session->newdata.ecef.y,
+             session->newdata.ecef.z,
+             session->newdata.ecef.pAcc);
     return mask;
 }
 
- /**
+/**
  * High Precision Geodetic Position Solution
  * UBX-NAV-HPPOSLLH, Class 1, ID x14
  *
@@ -2888,13 +2893,13 @@ static gps_mask_t ubx_msg_nav_hpposllh(struct gps_device_t *session,
     session->newdata.epv = getleu32(buf, 32) * (double)1e-4;
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
-        "UBX: NAV-HPPOSLLH: version %d iTOW=%lld lat=%.4f lon=%.4f "
-        "altHAE=%.4f\n",
-        version,
-        (long long)session->driver.ubx.iTOW,
-        session->newdata.latitude,
-        session->newdata.longitude,
-        session->newdata.altHAE);
+             "UBX: NAV-HPPOSLLH: version %d iTOW=%lld lat=%.4f lon=%.4f "
+             "altHAE=%.4f\n",
+             version,
+             (long long)session->driver.ubx.iTOW,
+             session->newdata.latitude,
+             session->newdata.longitude,
+             session->newdata.altHAE);
     return mask;
 }
 
@@ -2923,16 +2928,17 @@ static gps_mask_t ubx_msg_nav_posecef(struct gps_device_t *session,
 
     // (long long) cast for 32-bit compat
     GPSD_LOG(LOG_PROG, &session->context->errout,
-        "UBX: NAV-POSECEF: iTOW=%lld ECEF x=%.2f y=%.2f z=%.2f pAcc=%.2f\n",
-        (long long)session->driver.ubx.iTOW,
-        session->newdata.ecef.x,
-        session->newdata.ecef.y,
-        session->newdata.ecef.z,
-        session->newdata.ecef.pAcc);
+             "UBX: NAV-POSECEF: iTOW=%lld "
+             "ECEF x=%.2f y=%.2f z=%.2f pAcc=%.2f\n",
+             (long long)session->driver.ubx.iTOW,
+             session->newdata.ecef.x,
+             session->newdata.ecef.y,
+             session->newdata.ecef.z,
+             session->newdata.ecef.pAcc);
     return mask;
 }
 
- /**
+/**
  * Geodetic position solution message
  * UBX-NAV-POSLLH, Class 1, ID 2
  *
@@ -2966,14 +2972,14 @@ static gps_mask_t ubx_msg_nav_posllh(struct gps_device_t *session,
     session->newdata.epv = getleu32(buf, 24) * 1e-3;
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
-        "UBX: NAV-POSLLH: iTOW=%lld lat=%.3f lon=%.3f altHAE=%.3f "
-        "eph %.3f epv %.3f\n",
-        (long long)session->driver.ubx.iTOW,
-        session->newdata.latitude,
-        session->newdata.longitude,
-        session->newdata.altHAE,
-        session->newdata.eph,
-        session->newdata.epv);
+             "UBX: NAV-POSLLH: iTOW=%lld lat=%.3f lon=%.3f altHAE=%.3f "
+             "eph %.3f epv %.3f\n",
+             (long long)session->driver.ubx.iTOW,
+             session->newdata.latitude,
+             session->newdata.longitude,
+             session->newdata.altHAE,
+             session->newdata.eph,
+             session->newdata.epv);
 
     mask = ONLINE_SET | HERR_SET | VERR_SET | LATLON_SET | ALTITUDE_SET;
     return mask;
@@ -2992,7 +2998,7 @@ static gps_mask_t ubx_msg_nav_posllh(struct gps_device_t *session,
  *    u-blox 5, 6, 7 or 8
  */
 static gps_mask_t ubx_msg_nav_pvat(struct gps_device_t *session,
-                                  unsigned char *buf, size_t data_len UNUSED)
+                                   unsigned char *buf, size_t data_len UNUSED)
 {
     char buf2[80];
     char buf3[80];
@@ -3198,35 +3204,35 @@ static gps_mask_t ubx_msg_nav_pvat(struct gps_device_t *session,
     // mask |= REPORT_IS;
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
-         "UBX: NAV-PVAT: iTOW %lld version %d valid x%02x "
-         "time %u/%02u/%02u %02u:%02u:%02u tAcc %.3f nano %lu fixType %u "
-         "flags x%x flags2 x%x numSV %u lat %.2f lon %.2f "
-         "altHAE %.2f altMSL %.2f "
-         "hAcc %.3f vAcc %.3f valNED %.3f %.3f %.3f speed %.3f sAcc %.3f "
-         "vehRPH %.5f %.5f %.5f "
-         "track %.2f accRPH %.3f %.3f %.3f "
-         "mode %d status %d used %d magDec %.2f magAcc %.2f "
-         "errEllipse %.2f %.3f %.3f\n",
-         (long long)session->driver.ubx.iTOW, version,
-         // timespec_str(&session->newdata.time, ts_buf, sizeof(ts_buf)),
-         valid, year, month, day, hour, min, sec, tAcc, nano, fixType,
-         flags, flags2, numSV,
-         session->newdata.latitude,
-         session->newdata.longitude,
-         session->newdata.altHAE,
-         session->newdata.altMSL,
-         hAcc, vAcc, velN, velE, velD, session->newdata.speed, sAcc,
-         vehRoll, vehPitch, vehHeading,
-         motHeading,
-         //session->newdata.track,
-         accRoll, accPitch, accHeading,
-         session->newdata.mode,
-         session->newdata.status,
-         session->gpsdata.satellites_used,
-         magDec, magAcc,
-         session->newdata.errEllipseOrient,
-         session->newdata.errEllipseMajor,
-         session->newdata.errEllipseMinor);
+             "UBX: NAV-PVAT: iTOW %lld version %d valid x%02x "
+             "time %u/%02u/%02u %02u:%02u:%02u tAcc %.3f nano %lu fixType %u "
+             "flags x%x flags2 x%x numSV %u lat %.2f lon %.2f "
+             "altHAE %.2f altMSL %.2f "
+             "hAcc %.3f vAcc %.3f valNED %.3f %.3f %.3f speed %.3f sAcc %.3f "
+             "vehRPH %.5f %.5f %.5f "
+             "track %.2f accRPH %.3f %.3f %.3f "
+             "mode %d status %d used %d magDec %.2f magAcc %.2f "
+             "errEllipse %.2f %.3f %.3f\n",
+             (long long)session->driver.ubx.iTOW, version,
+             // timespec_str(&session->newdata.time, ts_buf, sizeof(ts_buf)),
+             valid, year, month, day, hour, min, sec, tAcc, nano, fixType,
+             flags, flags2, numSV,
+             session->newdata.latitude,
+             session->newdata.longitude,
+             session->newdata.altHAE,
+             session->newdata.altMSL,
+             hAcc, vAcc, velN, velE, velD, session->newdata.speed, sAcc,
+             vehRoll, vehPitch, vehHeading,
+             motHeading,
+             // session->newdata.track,
+             accRoll, accPitch, accHeading,
+             session->newdata.mode,
+             session->newdata.status,
+             session->gpsdata.satellites_used,
+             magDec, magAcc,
+             session->newdata.errEllipseOrient,
+             session->newdata.errEllipseMajor,
+             session->newdata.errEllipseMinor);
     GPSD_LOG(LOG_IO, &session->context->errout,
              "UBX: NAV-PVAT: fixType(%s) flags(%s) flags2(%s) valid(%s)\n",
              val2str(fixType, vpvt_fixType),
@@ -3393,21 +3399,21 @@ static gps_mask_t ubx_msg_nav_pvt(struct gps_device_t *session,
     // mask |= REPORT_IS;
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
-         "UBX: NAV-PVT: flags %02x time %s valid x%x lat %.2f lon %.2f "
-         "altHAE %.2f "
-         "track %.2f speed %.2f mode %d status %d used %d dgps_age %.0f\n",
-         flags,
-         timespec_str(&session->newdata.time, ts_buf, sizeof(ts_buf)),
-         valid,
-         session->newdata.latitude,
-         session->newdata.longitude,
-         session->newdata.altHAE,
-         session->newdata.track,
-         session->newdata.speed,
-         session->newdata.mode,
-         session->newdata.status,
-         numSV,   // session->gpsdata.satellites_used,
-         session->newdata.dgps_age);
+             "UBX: NAV-PVT: flags %02x time %s valid x%x lat %.2f lon %.2f "
+             "altHAE %.2f "
+             "track %.2f speed %.2f mode %d status %d used %d dgps_age %.0f\n",
+             flags,
+             timespec_str(&session->newdata.time, ts_buf, sizeof(ts_buf)),
+             valid,
+             session->newdata.latitude,
+             session->newdata.longitude,
+             session->newdata.altHAE,
+             session->newdata.track,
+             session->newdata.speed,
+             session->newdata.mode,
+             session->newdata.status,
+             numSV, // session->gpsdata.satellites_used,
+             session->newdata.dgps_age);
     GPSD_LOG(LOG_IO, &session->context->errout,
              "UBX: NAV-PVT: fixType %s flags(%s_ flags2(%s) flags3(%s) "
              "valid(%s)\n",
@@ -3421,24 +3427,24 @@ static gps_mask_t ubx_msg_nav_pvt(struct gps_device_t *session,
         double magDec = NAN;
         double magAcc = NAN;
 #ifdef __UNUSED
-        if (flags & UBX_NAV_PVT_FLAG_HDG_OK) {
-            /* u-blox calls this Heading of vehicle (2-D)
-             * why is it different than earlier track? */
-            session->newdata.track = (double)(getles32(buf, 84) * 1e-5);
-        }
+            if (flags & UBX_NAV_PVT_FLAG_HDG_OK) {
+                /* u-blox calls this Heading of vehicle (2-D)
+                 * why is it different than earlier track? */
+                session->newdata.track = (double)(getles32(buf, 84) * 1e-5);
+            }
 #endif  // __UNUSED
         if (valid & UBX_NAV_PVT_VALID_MAG) {
             magDec = (double)(getles16(buf, 88) * 1e-2);
             magAcc = (double)(getleu16(buf, 90) * 1e-2);
         }
         GPSD_LOG(LOG_PROG, &session->context->errout,
-             " UBX: NAV-PVT: headVeh %.5f magDec %.2f magAcc %.2f\n",
-             session->newdata.track, magDec, magAcc);
+                 " UBX: NAV-PVT: headVeh %.5f magDec %.2f magAcc %.2f\n",
+                 session->newdata.track, magDec, magAcc);
     }
     return mask;
 }
 
- /**
+/**
  * High Precision Relative Positioning Information in NED frame
  * UBX-NAV-RELPOSNED, Class 1, ID x3c
  * HP GNSS only, protver 20+
@@ -3521,17 +3527,18 @@ static gps_mask_t ubx_msg_nav_relposned(struct gps_device_t *session,
     }
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
-        "UBX: NAV-RELPOSNED: version %d iTOW=%lld refStationId %u flags x%x\n"
-        "UBX: NAV-RELPOSNED: relPos N=%.4f E=%.4f D=%.4f\n"
-        "UBX: NAV-RELPOSNED: acc N=%.4f E=%.4f D=%.4f L=%.4f H=%.4f\n",
-        version,
-        (long long)session->driver.ubx.iTOW,
-        session->newdata.dgps_station,
-        flags,
-        session->newdata.NED.relPosN,
-        session->newdata.NED.relPosE,
-        session->newdata.NED.relPosD,
-        accN, accE, accD, accL, accH);
+             "UBX: NAV-RELPOSNED: version %d iTOW=%lld refStationId %u "
+             "flags x%x\n"
+             "UBX: NAV-RELPOSNED: relPos N=%.4f E=%.4f D=%.4f\n"
+             "UBX: NAV-RELPOSNED: acc N=%.4f E=%.4f D=%.4f L=%.4f H=%.4f\n",
+             version,
+             (long long)session->driver.ubx.iTOW,
+             session->newdata.dgps_station,
+             flags,
+             session->newdata.NED.relPosN,
+             session->newdata.NED.relPosE,
+             session->newdata.NED.relPosD,
+             accN, accE, accD, accL, accH);
 
     if (5 != (flags & 5)) {
         // gnssFixOK or relPosValid are false, no fix
@@ -3590,8 +3597,8 @@ static gps_mask_t ubx_msg_nav_sat(struct gps_device_t *session,
     }
 
 #ifdef __UNUSED__    // debug
-    GPSD_LOG(LOG_SHOUT, &session->context->errout,
-             "UBX: NAV-SAT: gpsd_zero_satellites()\n");
+        GPSD_LOG(LOG_SHOUT, &session->context->errout,
+                 "UBX: NAV-SAT: gpsd_zero_satellites()\n");
 #endif
     gpsd_zero_satellites(&session->gpsdata);
 
@@ -3606,7 +3613,7 @@ static gps_mask_t ubx_msg_nav_sat(struct gps_device_t *session,
         int prRes = getles16(buf, off + 6);
         // health data in flags
         unsigned long flags = getleu32(buf, off + 8);
-        bool used = (bool)(flags  & 0x08);
+        bool used = (bool)(flags & 0x08);
         // Notice NO sigid!
 
         nmea_PRN = ubx2_to_prn(gnssId, svId);
@@ -3738,10 +3745,10 @@ static gps_mask_t ubx_msg_nav_sbas(struct gps_device_t *session,
 
     nmea_PRN = ubx_to_prn(ubx_PRN, &gnssid, &svid);
 #ifdef __UNUSED
-    // debug
-    GPSD_LOG(LOG_ERROR, &session->context->errout,
-             "UBX: NAV-SBAS ubx_prn %d gnssid %d, svid %d nmea_PRN %d\n",
-             ubx_PRN, gnssid, svid, nmea_PRN);
+        // debug
+        GPSD_LOG(LOG_ERROR, &session->context->errout,
+                 "UBX: NAV-SBAS ubx_prn %d gnssid %d, svid %d nmea_PRN %d\n",
+                 ubx_PRN, gnssid, svid, nmea_PRN);
 #endif  // __UNUSED
     session->driver.ubx.sbas_in_use = nmea_PRN;
     return 0;
@@ -3808,8 +3815,8 @@ static gps_mask_t ubx_msg_nav_sig(struct gps_device_t *session,
     memcpy(skyview_old, session->gpsdata.skyview, sizeof(skyview_old));
 
 #ifdef __UNUSED__    // debug
-    GPSD_LOG(LOG_SHOUT, &session->context->errout,
-             "UBX: NAV-SIG: gpsd_zero_satellites()\n");
+        GPSD_LOG(LOG_SHOUT, &session->context->errout,
+                 "UBX: NAV-SIG: gpsd_zero_satellites()\n");
 #endif
     gpsd_zero_satellites(&session->gpsdata);
 
@@ -4011,8 +4018,9 @@ static gps_mask_t ubx_msg_nav_sol(struct gps_device_t *session,
         break;
     }
 
-    if (0 != (flags & UBX_SOL_FLAG_DGPS))
+    if (0 != (flags & UBX_SOL_FLAG_DGPS)) {
         session->newdata.status = STATUS_DGPS;
+    }
 
     mask |= MODE_SET | STATUS_SET;
     // older u-blox, cycle ender may be iffy
@@ -4137,17 +4145,17 @@ ubx_msg_nav_status(struct gps_device_t *session, unsigned char *buf,
     mask |= STATUS_SET | MODE_SET;
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
-         "UBX: NAV-STATUS: iTOW %lld gpsFix %u flags %02x fixStat %02x "
-         "flags2=%02x ttff=%llu msss=%llu mode=%u status=%u\n",
-         (long long)session->driver.ubx.iTOW,
-         gpsFix,
-         flags,
-         fixStat,
-         flags2,
-         (long long unsigned)ttff,
-         (long long unsigned)msss,
-         session->newdata.mode,
-         session->newdata.status);
+             "UBX: NAV-STATUS: iTOW %lld gpsFix %u flags %02x fixStat %02x "
+             "flags2=%02x ttff=%llu msss=%llu mode=%u status=%u\n",
+             (long long)session->driver.ubx.iTOW,
+             gpsFix,
+             flags,
+             fixStat,
+             flags2,
+             (long long unsigned)ttff,
+             (long long unsigned)msss,
+             session->newdata.mode,
+             session->newdata.status);
     return mask;
 }
 
@@ -4163,12 +4171,12 @@ static gps_mask_t ubx_msg_nav_svin(struct gps_device_t *session,
     // 3 reserved bytes
     unsigned long iTOW = getleu32(buf, 4);
     unsigned long dur = getleu32(buf, 0);
-    long long meanX = getles32(buf, 12);             // cm
-    long long meanY = getles32(buf, 16);             // cm
-    long long meanZ = getles32(buf, 20);             // cm
-    int meanXHP = getsb(buf, 24);                    // 0.1 mm
-    int meanYHP = getsb(buf, 25);                    // 0.1 mm
-    int meanZHP = getsb(buf, 26);                    // 0.1 mm
+    long long meanX = getles32(buf, 12);        // cm
+    long long meanY = getles32(buf, 16);        // cm
+    long long meanZ = getles32(buf, 20);        // cm
+    int meanXHP = getsb(buf, 24);               // 0.1 mm
+    int meanYHP = getsb(buf, 25);               // 0.1 mm
+    int meanZHP = getsb(buf, 26);               // 0.1 mm
     // 1 reserved byte
     unsigned long meanAcc = getleu32(buf, 28);  // 0.1 mm
     unsigned long obs = getleu32(buf, 32);
@@ -4204,7 +4212,7 @@ static gps_mask_t ubx_msg_nav_svin(struct gps_device_t *session,
  * Present in:
  *    protver < 27
  * Not present in:
-      protver >= 27 (9-series), use UBX-NAV-SAT instead
+ *     protver >= 27 (9-series), use UBX-NAV-SAT instead
  */
 static gps_mask_t ubx_msg_nav_svinfo(struct gps_device_t *session,
                                      unsigned char *buf, size_t data_len)
@@ -4252,8 +4260,8 @@ static gps_mask_t ubx_msg_nav_svinfo(struct gps_device_t *session,
     }
 
 #ifdef __UNUSED__    // debug
-    GPSD_LOG(LOG_SHOUT, &session->context->errout,
-             "UBX: NAV-SVINFO: gpsd_zero_satellites()\n");
+        GPSD_LOG(LOG_SHOUT, &session->context->errout,
+                 "UBX: NAV-SVINFO: gpsd_zero_satellites()\n");
 #endif
     gpsd_zero_satellites(&session->gpsdata);
 
@@ -4299,9 +4307,9 @@ static gps_mask_t ubx_msg_nav_svinfo(struct gps_device_t *session,
             used_tot++;
         }
         if (0x10 == (0x10 & flags)) {
-           session->gpsdata.skyview[seen].health = SAT_HEALTH_BAD;
+            session->gpsdata.skyview[seen].health = SAT_HEALTH_BAD;
         } else {
-           session->gpsdata.skyview[seen].health = SAT_HEALTH_OK;
+            session->gpsdata.skyview[seen].health = SAT_HEALTH_OK;
         }
 
         GPSD_LOG(LOG_PROG, &session->context->errout,
@@ -4579,12 +4587,13 @@ static gps_mask_t ubx_msg_nav_velecef(struct gps_device_t *session,
     session->newdata.ecef.vz = getles32(buf, 12) / 100.0;
     session->newdata.ecef.vAcc = getleu32(buf, 16) / 100.0;
     GPSD_LOG(LOG_PROG, &session->context->errout,
-        "UBX: NAV-VELECEF: iTOW=%lld ECEF vx=%.2f vy=%.2f vz=%.2f vAcc=%.2f\n",
-        (long long)session->driver.ubx.iTOW,
-        session->newdata.ecef.vx,
-        session->newdata.ecef.vy,
-        session->newdata.ecef.vz,
-        session->newdata.ecef.vAcc);
+             "UBX: NAV-VELECEF: iTOW=%lld "
+             "ECEF vx=%.2f vy=%.2f vz=%.2f vAcc=%.2f\n",
+             (long long)session->driver.ubx.iTOW,
+             session->newdata.ecef.vx,
+             session->newdata.ecef.vy,
+             session->newdata.ecef.vz,
+             session->newdata.ecef.vAcc);
     return mask;
 }
 
@@ -4609,11 +4618,11 @@ static gps_mask_t ubx_msg_nav_velned(struct gps_device_t *session,
     session->newdata.NED.velD = getles32(buf, 12) / 100.0;
     // ignore speed for now
     GPSD_LOG(LOG_PROG, &session->context->errout,
-        "UBX: NAV-VELNED: iTOW=%lld NED velN=%.2f velE=%.2f velD=%.2f\n",
-         (long long)session->driver.ubx.iTOW,
-        session->newdata.NED.velN,
-        session->newdata.NED.velE,
-        session->newdata.NED.velD);
+             "UBX: NAV-VELNED: iTOW=%lld NED velN=%.2f velE=%.2f velD=%.2f\n",
+             (long long)session->driver.ubx.iTOW,
+             session->newdata.NED.velN,
+             session->newdata.NED.velE,
+             session->newdata.NED.velD);
     return mask;
 }
 
@@ -4679,10 +4688,10 @@ static gps_mask_t ubx_msg_rxm_cor(struct gps_device_t *session,
              "msgtype %u msgsubType %u\n", version, ebno, statusInfo,
              msgType, msgsubType);
     GPSD_LOG(LOG_IO, &session->context->errout,
-            "UBX: RXM-COR: statusInfo (%s)  msgType (%s) msgsubType (%s)\n",
-            flags2str(statusInfo, rxm_cor_statusInfo, buf2, sizeof(buf2)),
-            val2str(msgType, spartn_mtypes),
-            val2str(msgsubType, spartn_mstypes));
+             "UBX: RXM-COR: statusInfo (%s)  msgType (%s) msgsubType (%s)\n",
+             flags2str(statusInfo, rxm_cor_statusInfo, buf2, sizeof(buf2)),
+             val2str(msgType, spartn_mtypes),
+             val2str(msgsubType, spartn_mstypes));
     return 0;
 }
 
@@ -4703,7 +4712,7 @@ static gps_mask_t ubx_msg_rxm_rawx(struct gps_device_t *session,
     uint8_t recStat;
     uint8_t version;
     unsigned i;
-    const char * obs_code;
+    const char *obs_code;
     timespec_t ts_tow;
 
     if (16 > data_len) {
@@ -4926,8 +4935,8 @@ static gps_mask_t ubx_msg_rxm_sfrbx(struct gps_device_t *session,
     mask = gpsd_interpret_subframe_raw(session, gnssId, sigId,
                                        svId, words, numWords);
     GPSD_LOG(LOG_IO, &session->context->errout,
-	     "UBX: RXM-SFRBX: mask %s\n",
-	     gps_maskdump(mask));
+             "UBX: RXM-SFRBX: mask %s\n",
+             gps_maskdump(mask));
     return mask;
 }
 
@@ -4951,13 +4960,14 @@ static gps_mask_t ubx_msg_rxm_spartn(struct gps_device_t *session,
         return 0;
     }
     GPSD_LOG(LOG_PROG, &session->context->errout,
-             "UBX: RXM-SPARTN: version %u flags x%x msgType %u msgsubType %u\n",
+             "UBX: RXM-SPARTN: version %u flags x%x msgType %u "
+             "msgsubType %u\n",
              version, flags, msgType, msgsubType);
     GPSD_LOG(LOG_IO, &session->context->errout,
-            "UBX: RXM-SPARTN: flags (%s) msgType (%s) msgsubType (%s)\n",
-            val2str((flags >> 1) & 3, rxm_spart_flags),
-            val2str(msgType, spartn_mtypes),
-            val2str(msgsubType, spartn_mstypes));
+             "UBX: RXM-SPARTN: flags (%s) msgType (%s) msgsubType (%s)\n",
+             val2str((flags >> 1) & 3, rxm_spart_flags),
+             val2str(msgType, spartn_mtypes),
+             val2str(msgsubType, spartn_mstypes));
     return 0;
 }
 
@@ -4986,7 +4996,7 @@ static gps_mask_t ubx_msg_rxm_svsi(struct gps_device_t *session,
     GPSD_LOG(LOG_PROG, &session->context->errout,
              "UBX: RXM-SVSI: iTOW=%lld week %d numVis %u numSV %u\n",
              (long long)session->driver.ubx.iTOW,
-            session->context->gps_week, numVis, numSV);
+             session->context->gps_week, numVis, numSV);
     return 0;
 }
 
@@ -5191,7 +5201,8 @@ static gps_mask_t ubx_msg_tim_tp(struct gps_device_t *session,
         // good, save qErr and qErr_time
         session->gpsdata.qErr = qErr;
         // FIXME?  save as ftow??
-        session->gpsdata.qErr_time = gpsd_gpstime_resolv(session, week, ts_tow);
+        session->gpsdata.qErr_time = gpsd_gpstime_resolv(session,
+                                                         week, ts_tow);
 
         // restore leap
         session->context->leap_seconds = saved_leap;
@@ -5202,7 +5213,7 @@ static gps_mask_t ubx_msg_tim_tp(struct gps_device_t *session,
              "UBX: TIM-TP: towMS %lu, towSubMS %ld, qErr %ld week %u "
              "flags x%02x, refInfo x%02x\n",
              (unsigned long)towMS, (long)towSubMS, (long)qErr,
-              week, flags, refInfo);
+             week, flags, refInfo);
     GPSD_LOG(LOG_IO, &session->context->errout,
              "UBX: TIM-TP: flags (%s) refInfo (%s) tos_tmp %llu %s\n",
              flags2str(flags, tim_tp_flags, buf2, sizeof(buf2)),
@@ -5212,7 +5223,7 @@ static gps_mask_t ubx_msg_tim_tp(struct gps_device_t *session,
     return mask;
 }
 
-static gps_mask_t ubx_parse(struct gps_device_t * session, unsigned char *buf,
+static gps_mask_t ubx_parse(struct gps_device_t *session, unsigned char *buf,
                             size_t len)
 {
     size_t data_len;
@@ -5254,7 +5265,7 @@ static gps_mask_t ubx_parse(struct gps_device_t * session, unsigned char *buf,
 
 
     /* FIXME: make each case just call one function.
-     / then this switch can be turned into a table. */
+     *  / then this switch can be turned into a table. */
     switch (msgid) {
     case UBX_ACK_ACK:
         FALLTHROUGH
@@ -5280,7 +5291,7 @@ static gps_mask_t ubx_parse(struct gps_device_t * session, unsigned char *buf,
         break;
     case UBX_CFG_PRT:
         // deprecated in u-blox 10
-        if (session->driver.ubx.port_id != buf[UBX_PREFIX_LEN + 0] ) {
+        if (session->driver.ubx.port_id != buf[UBX_PREFIX_LEN + 0]) {
             session->driver.ubx.port_id = buf[UBX_PREFIX_LEN + 0];
             GPSD_LOG(LOG_INF, &session->context->errout,
                      "UBX: CFG-PRT: port %d\n", session->driver.ubx.port_id);
@@ -5348,8 +5359,10 @@ static gps_mask_t ubx_parse(struct gps_device_t * session, unsigned char *buf,
         mask = ubx_msg_log_info(session, &buf[UBX_PREFIX_LEN], data_len);
         break;
     case UBX_LOG_RETRIEVEPOS:
-        GPSD_LOG(LOG_PROG, &session->context->errout, "UBX: LOG-RETRIEVEPOS\n");
-        mask = ubx_msg_log_retrievepos(session, &buf[UBX_PREFIX_LEN], data_len);
+        GPSD_LOG(LOG_PROG, &session->context->errout,
+                 "UBX: LOG-RETRIEVEPOS\n");
+        mask = ubx_msg_log_retrievepos(session, &buf[UBX_PREFIX_LEN],
+                                       data_len);
         break;
     case UBX_LOG_RETRIEVEPOSEXTRA:
         GPSD_LOG(LOG_PROG, &session->context->errout,
@@ -5381,7 +5394,7 @@ static gps_mask_t ubx_parse(struct gps_device_t * session, unsigned char *buf,
         mask = ubx_msg_mon_hw(session, &buf[UBX_PREFIX_LEN], data_len);
         break;
     case UBX_MON_HW2:
-         // Deprecated in protVer 32 (9-series, 10-series)
+        // Deprecated in protVer 32 (9-series, 10-series)
         GPSD_LOG(LOG_PROG, &session->context->errout, "UBX: MON-HW2\n");
         break;
     case UBX_MON_HW3:
@@ -5658,8 +5671,8 @@ static gps_mask_t ubx_parse(struct gps_device_t * session, unsigned char *buf,
 
     // undocumented
     // case UBX_SEC_SESSID:
-    //     GPSD_LOG(LOG_PROG, &session->context->errout, "UBX-SEC-SESSID\n");
-    //     break;
+    // GPSD_LOG(LOG_PROG, &session->context->errout, "UBX-SEC-SESSID\n");
+    // break;
     case UBX_SEC_SIGN:
         GPSD_LOG(LOG_PROG, &session->context->errout, "UBX: SEC_SIGN\n");
         break;
@@ -5711,14 +5724,14 @@ static gps_mask_t ubx_parse(struct gps_device_t * session, unsigned char *buf,
                  msgid, len);
     }
 #ifdef __UNUSED
-    // debug
-    GPSD_LOG(LOG_PROG, &session->context->errout,
-             "UBX: msgid x%04x end x%04x last x%04x iTOW %lld last %lld\n",
-             msgid,
-             session->driver.ubx.end_msgid,
-             session->driver.ubx.last_msgid,
-             (long long)session->driver.ubx.iTOW,
-             (long long)session->driver.ubx.last_iTOW);
+        // debug
+        GPSD_LOG(LOG_PROG, &session->context->errout,
+                 "UBX: msgid x%04x end x%04x last x%04x iTOW %lld last %lld\n",
+                 msgid,
+                 session->driver.ubx.end_msgid,
+                 session->driver.ubx.last_msgid,
+                 (long long)session->driver.ubx.iTOW,
+                 (long long)session->driver.ubx.last_iTOW);
 #endif
 
     // iTOW drives the cycle start/end detection
@@ -5763,8 +5776,8 @@ static gps_mask_t ubx_parse(struct gps_device_t * session, unsigned char *buf,
     } else {
         // no time
         /* debug
-        GPSD_LOG(LOG_ERROR, &session->context->errout,
-                 "UBX: No time, msgid %x\n", msgid);
+         *  GPSD_LOG(LOG_ERROR, &session->context->errout,
+         *        "UBX: No time, msgid %x\n", msgid);
          */
     }
 
@@ -5812,7 +5825,7 @@ static gps_mask_t ubx_parse(struct gps_device_t * session, unsigned char *buf,
                 if (j < (int)sizeof(nmea_off)) {
                     msg[0] = 0xf0;          // class, NMEA
                     msg[2] = 0x00;          // rate, off
-                    msg[1] = nmea_off[j];    // msg id to turn off
+                    msg[1] = nmea_off[j];   // msg id to turn off
                     (void)ubx_write(session, UBX_CLASS_CFG, 0x01, msg, 3);
                 }
             }
@@ -5821,15 +5834,15 @@ static gps_mask_t ubx_parse(struct gps_device_t * session, unsigned char *buf,
         switch (session->queue) {
         case 0:
             /* need to doi this right away, so there are UBX message
-            * to push this queue forward */
+             * to push this queue forward */
             if (!session->context->passive) {
                 // turn on common UBX-NAV
                 unsigned i;
 
-                msg[0] = 0x01;          // class, UBX-NAV
-                msg[2] = 0x01;          // rate, one
+                msg[0] = 0x01;              // class, UBX-NAV
+                msg[2] = 0x01;              // rate, one
                 for (i = 0; i < ROWS(ubx_nav_on); i++) {
-                    msg[1] = ubx_nav_on[i];          // msg id to turn on
+                    msg[1] = ubx_nav_on[i]; // msg id to turn on
                     (void)ubx_write(session, UBX_CLASS_CFG, 0x01, msg, 3);
                 }
             }
@@ -5882,9 +5895,9 @@ static gps_mask_t ubx_parse(struct gps_device_t * session, unsigned char *buf,
         case 75:
             if (!session->context->passive &&
                 15 <= session->driver.ubx.protver) {
-                msg[0] = 0x01;          // class
-                msg[1] = 0x26;          // msg id  = UBX-NAV-TIMELS
-                msg[2] = 0xff;          // about every 4 mins if nav rate is 1Hz
+                msg[0] = 0x01;         // class
+                msg[1] = 0x26;         // msg id  = UBX-NAV-TIMELS
+                msg[2] = 0xff;         // about every 4 mins if nav rate is 1Hz
                 (void)ubx_write(session, UBX_CLASS_CFG, 0x01, msg, 3);
             }
             break;
@@ -5917,10 +5930,10 @@ static gps_mask_t ubx_parse(struct gps_device_t * session, unsigned char *buf,
 
                 /* protver 14 or less
                  * turn off 15 and above UBX-NAV.  Do we need to? */
-                msg[0] = 0x01;          // class, UBX-NAV
-                msg[2] = 0x00;          // rate, off
+                msg[0] = 0x01;                 // class, UBX-NAV
+                msg[2] = 0x00;                 // rate, off
                 for (i = 0; i < ROWS(ubx_15_nav_on); i++) {
-                    msg[1] = ubx_15_nav_on[i];          // msg id to turn off
+                    msg[1] = ubx_15_nav_on[i]; // msg id to turn off
                     (void)ubx_write(session, UBX_CLASS_CFG, 0x01, msg, 3);
                 }
             }
@@ -5934,10 +5947,10 @@ static gps_mask_t ubx_parse(struct gps_device_t * session, unsigned char *buf,
                  * Soturn off 14 and below UBX-NAV */
                 unsigned i;
 
-                msg[0] = 0x01;          // class, UBX-NAV
-                msg[2] = 0x00;          // rate, off
+                msg[0] = 0x01;                 // class, UBX-NAV
+                msg[2] = 0x00;                 // rate, off
                 for (i = 0; i < ROWS(ubx_14_nav_on); i++) {
-                    msg[1] = ubx_14_nav_on[i];          // msg id to turn off
+                    msg[1] = ubx_14_nav_on[i]; // msg id to turn off
                     (void)ubx_write(session, UBX_CLASS_CFG, 0x01, msg, 3);
                 }
             }
@@ -6008,7 +6021,7 @@ static void ubx_event_hook(struct gps_device_t *session, event_t event)
             // Turn off UBX output, turn on NMEA on this port.
             ubx_mode(session, MODE_BINARY);
         } else {
-            //* Turn off NMEA output, turn on UBX on this port.
+            // * Turn off NMEA output, turn on UBX on this port.
             ubx_mode(session, MODE_NMEA);
         }
     } else if (event == EVENT_DEACTIVATE) {
@@ -6098,28 +6111,29 @@ static gps_mask_t ubx_cfg_prt(struct gps_device_t *session, speed_t speed,
      *                 (1<<6) | // charLen = 11 = 8 bit
      *                 (1<<11); // parity = 10x = none
      */
-    usart_mode |= (1<<4);       // reserved1 Antaris 4 compatibility bit
-    usart_mode |= (1<<7);       // high bit of charLen
+    // reserved1 Antaris 4 compatibility bit
+    usart_mode |= (1 << 4);
+    usart_mode |= (1 << 7);                // high bit of charLen
 
     // u-blox 5+ binary only supports 8N1
     switch (parity) {
     case (int)'E':
     case 2:
-        usart_mode |= (1<<7);           // 7E
+        usart_mode |= (1 << 7);            // 7E
         break;
     case (int)'O':
     case 1:
-        usart_mode |= (1<<9) | (1<<7);  // 7O
+        usart_mode |= (1 << 9) | (1 << 7); // 7O
         break;
     case (int)'N':
     case 0:
     default:
-        usart_mode |= (1<<11) | (3<<6); // 8N
+        usart_mode |= (1 << 11) | (3 << 6); // 8N
         break;
     }
 
     if (2 == stopbits) {
-        usart_mode |= (1<<13);
+        usart_mode |= (1 << 13);
     }
 
     putle32(buf, 4, usart_mode);
@@ -6186,22 +6200,22 @@ static gps_mask_t ubx_cfg_prt(struct gps_device_t *session, speed_t speed,
         // enable NMEA first, in case we over-run receiver input buffer.
 
         // turn on rate one NMEA
-        msg[0] = 0xf0;          // class, NMEA
-        msg[2] = 0x01;          // rate, one
+        msg[0] = 0xf0;               // class, NMEA
+        msg[2] = 0x01;               // rate, one
         for (i = 0; i < sizeof(nmea_on); i++) {
-            msg[1] = nmea_on[i];          // msg id to turn on
+            msg[1] = nmea_on[i];     // msg id to turn on
             (void)ubx_write(session, UBX_CLASS_CFG, 0x01, msg, 3);
         }
 
         // Now turn off UBX-NAV, one at a time.
-        msg[0] = 0x01;          // class, UBX-NAV
-        msg[2] = 0x00;          // rate off
+        msg[0] = 0x01;               // class, UBX-NAV
+        msg[2] = 0x00;               // rate off
         for (i = 0; i < sizeof(ubx_nav_off); i++) {
-            msg[1] = ubx_nav_off[i];          // msg id to turn on
+            msg[1] = ubx_nav_off[i]; // msg id to turn on
             (void)ubx_write(session, UBX_CLASS_CFG, 0x01, msg, 3);
         }
 
-    } else {    // MODE_BINARY
+    } else {                         // MODE_BINARY
 
         /*
          * Just enabling the UBX protocol for output is not enough to
@@ -6252,7 +6266,7 @@ static bool ubx_speed(struct gps_device_t *session,
     return true;
 }
 
-/* change the sample rate of the GPS */
+// change the sample rate of the GPS
 static bool ubx_rate(struct gps_device_t *session, double cycletime)
 {
     /* Minimum measurement cycle time currently known from documentation
@@ -6264,14 +6278,14 @@ static bool ubx_rate(struct gps_device_t *session, double cycletime)
     int64_t measRate = (int64_t)(cycletime * MS_IN_SEC);
     // Message to be sent to device
     unsigned char msg[6] = {
-        0x00, 0x00,     // U2: Measurement rate (ms), will be set below
-        0x01, 0x00,     // U2: Navigation rate (cycles), set to 1
-        0x00, 0x00,     // U2: Alignment to reference time: 0 = UTC
+        0x00, 0x00,       // U2: Measurement rate (ms), will be set below
+        0x01, 0x00,       // U2: Navigation rate (cycles), set to 1
+        0x00, 0x00,       // U2: Alignment to reference time: 0 = UTC
     };
 
     // check max
     if (65535 < measRate) {
-        measRate = 65535;   // milli seconds
+        measRate = 65535; // milli seconds
     } else if (min_cycle > measRate) {
         /* Clamp cycle time to lowest bound given in documentation.
          * protVer >= 24 has 25 ms min.
