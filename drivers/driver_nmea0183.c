@@ -3824,17 +3824,20 @@ static gps_mask_t processPERCGPsts(unsigned count UNUSED, char *field[],
  *
  * $PERC,GPver,<model>,<part_num>,<hw_rev>,<serial>*XX
  *
- * Field 1: model - "GRU 04 01" or "GRU 04 02"
- * Field 2: part_num - "NCD 901 65/1" or "NCD 901 78/1"
- * Field 3: hw_rev - Hardware revision (e.g., "R1E")
- * Field 4: serial - Serial number
+ * Field 0: $PERC
+ * Field 1: GPver
+ * Field 2: model - "GRU 04 01" or "GRU 04 02"
+ * Field 3: part_num - "NCD 901 65/1" or "NCD 901 78/1"
+ * Field 4: hw_rev - Hardware revision (e.g., "R1E")
+ * Field 5: serial - Serial number
  */
 static gps_mask_t processPERCGPver(unsigned count UNUSED, char *field[],
                                    struct gps_device_t *session)
 {
     gps_mask_t mask = ONLINE_SET;
-    char new_serial[32];
-    char old_subtype[64];
+    // Yes, redundant.  ClusterFuzz can't tell these are set before use.
+    char new_serial[sizeof(session->gpsdata.dev.sernum)] = "";
+    char old_subtype[sizeof(session->subtype)] = "";
 
     // field[0]="PERC", field[1]="GPver", data starts at field[2]
     // Save old subtype for comparison
@@ -6520,7 +6523,7 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
         // Ericsson receiver status
         {"PERC", "GPsts", 4, false, processPERCGPsts},
         // Ericsson version info
-        {"PERC", "GPver", 4, false, processPERCGPver},
+        {"PERC", "GPver", 6, false, processPERCGPver},
         {"PGRMB", NULL, 0,  false, NULL},            // ignore Garmin DGPS
                                                      // Beacon Info
         {"PGRMC", NULL, 0,  false, NULL},            // ignore Garmin Sensor
