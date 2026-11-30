@@ -5222,6 +5222,17 @@ static gps_mask_t ubx_parse(struct gps_device_t * session, unsigned char *buf,
 
     // the packet at least contains a head long enough for an empty message
     if (UBX_PREFIX_LEN > len) {
+        GPSD_LOG(LOG_ERROR, &session->context->errout,
+                 "UBX: sentence too short %zu\n", len );
+        return 0;
+    }
+    /* ClusterFuzz deep links, bypassing UBX validity checks, so duplicate
+     * sentence leader chack */
+    if (0xb5 != buf[0] ||
+        'b' != buf[1]) {
+        // Only happens when idiots deep link.
+        GPSD_LOG(LOG_ERROR, &session->context->errout,
+                 "UBX: missing sentence leader 0xb5 b\n");
         return 0;
     }
 
@@ -5231,6 +5242,16 @@ static gps_mask_t ubx_parse(struct gps_device_t * session, unsigned char *buf,
     // extract message id and length
     msgid = getbes16(buf, 2);
     data_len = (size_t) getles16(buf, 4);
+
+    // check buffer length against the data_len
+    if ((len - 8) != data_len) {
+        // Only happens when idiots deep link.
+        GPSD_LOG(LOG_ERROR, &session->context->errout,
+                 "UBX: data_len (%zu) != len (%zu) - 8\n",
+                 data_len, len);
+        return 0;
+    }
+
 
     /* FIXME: make each case just call one function.
      / then this switch can be turned into a table. */
