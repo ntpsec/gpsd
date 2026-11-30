@@ -6553,10 +6553,10 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
                                         struct gps_device_t *session);
     static struct {
         char *name;
-        char *name1;                              // 2nd field to match, as is
-                                                  // $PSTI,030
-        int nf;                                   // minimum number of fields
-                                                  // required to parse
+        // 2nd field to match, as is $PSTI,030
+        char *name1;
+        // minimum number of fields required to parse
+        int nf;
         bool cycle_continue;                      // cycle continuer?
         nmea_decoder decoder;
     } nmea_phrase[NMEA_NUM] = {
@@ -6579,19 +6579,19 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
         {"PERC", "GPsts", 4, false, processPERCGPsts},
         // Ericsson version info
         {"PERC", "GPver", 6, false, processPERCGPver},
-        {"PGRMB", NULL, 0,  false, NULL},            // ignore Garmin DGPS
-                                                     // Beacon Info
-        {"PGRMC", NULL, 0,  false, NULL},            // ignore Garmin Sensor
-                                                     // Config
+        // ignore Garmin DGPS Beacon Info
+        {"PGRMB", NULL, 0,  false, NULL},
+        // ignore Garmin Sensor Config
+        {"PGRMC", NULL, 0,  false, NULL},
         {"PGRME", NULL, 7,  false, processPGRME},
         {"PGRMF", NULL, 15, false, processPGRMF},    // Garmin GPS Fix Data
-        {"PGRMH", NULL, 0,  false, NULL},            // ignore Garmin Aviation
-                                                     // Height
-        {"PGRMI", NULL, 0,  false, NULL},            // ignore Garmin Sensor
-                                                     // Init
+        // ignore Garmin Aviation Height
+        {"PGRMH", NULL, 0,  false, NULL},
+        // ignore Garmin Sensor Init
+        {"PGRMI", NULL, 0,  false, NULL},
         {"PGRMM", NULL, 2,  false, processPGRMM},    // Garmin Map Datum
-        {"PGRMO", NULL, 0,  false, NULL},            // ignore Garmin Sentence
-                                                     // Enable
+        // ignore Garmin Sentence Enable
+        {"PGRMO", NULL, 0,  false, NULL},
         {"PGRMT", NULL, 10, false, processPGRMT},    // Garmin Sensor Info
         {"PGRMV", NULL, 4,  false, processPGRMV},    // Garmin 3D Velocity Info
         {"PGRMZ", NULL, 4,  false, processPGRMZ},
@@ -6611,26 +6611,26 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
          * 4. The mode is changed back to NMEA, resulting in an
          *    infinite loop.
          */
-        {"AAM", NULL, 0,  false, NULL},              // ignore Waypoint Arrival
-                                                     // Alarm
+        // ignore Waypoint Arrival Alarm
+        {"AAM", NULL, 0,  false, NULL},
         {"ACCURACY", NULL, 1,  true, processACCURACY},
         {"ACN", NULL, 0,  false, NULL},              // Alert Command, 4.10+
         {"ALC", NULL, 0,  false, NULL},              // Cyclic Alert List, 4.10+
         {"ALF", NULL, 0,  false, NULL},              // Alert Sentence, 4.10+
         {"ALM", NULL, 0,  false, NULL},              // GPS Almanac Data
         {"APB", NULL, 0,  false, NULL},              // Autopilot Sentence B
-        {"ACF", NULL, 0,  false, NULL},              // Alert Command Refused,
-                                                     // 4.10+
+        // Alert Command Refused, 4.10+
+        {"ACF", NULL, 0,  false, NULL},
         {"AVR", NULL, 0,  false, NULL},              // Same as $PTNL,AVR
-        {"BOD", NULL, 0,  false, NULL},              // Bearing Origin to
-                                                     // Destination
+        // Bearing Origin to Destination
+        {"BOD", NULL, 0,  false, NULL},
         // Bearing & Distance to Waypoint, Great Circle
         {"BWC", NULL, 12, false, processBWC},
         {"DBT", NULL, 7,  false, processDBT},        // depth
         {"DPT", NULL, 4,  false, processDPT},        // depth
         {"DTM", NULL, 2,  false, processDTM},        // datum
-        {"EPV", NULL, 0,  false, NULL},              // Command/report Prop
-                                                     // Value, 4.10+
+        // Command/report Prop Value, 4.10+
+        {"EPV", NULL, 0,  false, NULL},
         {"GBS", NULL, 7,  false, processGBS},        // GNSS Sat Fault Detection
         {"GGA", NULL, 13, false, processGGA},        // GPS fix data
         {"GGK", NULL, 0,  false, NULL},              // Same as $PTNL,GGK
@@ -6650,23 +6650,23 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
         // INFO,928404541,1.0.2.0,2.2.2.0,-377462659,2.0.0.0,-53643429,
         // Inertial Sense Inc,2025-01-10,16:06:13.50,GPX -1,4,0, *7D
         {"INFO", NULL, 14,  false, processINFO},
-        {"HCR", NULL, 0,  false, NULL},              // Heading Correction,
-                                                     // 4.10+
+        // Heading Correction, 4.10+
+        {"HCR", NULL, 0,  false, NULL},
         // Heading, Deviation and Variation
         {"HDG", NULL, 6,  false, processHDG},
         {"HDM", NULL, 3,  false, processHDM},        // $APHDM, Magnetic Heading
         {"HDT", NULL, 1,  false, processHDT},        // Heading true
         // Hell Andle, Roll Period, Roll Amplitude.  NMEA 4.10+
         {"HRM", NULL, 0,  false, NULL},
-        {"HRP", NULL, 0, false, NULL},               // Serpentrio Headinf,
-                                                     // Roll, Pitch
+        // Serpentrio Headinf, Roll, Pitch
+        {"HRP", NULL, 0, false, NULL},
         {"HWBIAS", NULL, 0, false, NULL},            // Unknown HuaWei sentence
         {"LLK", NULL, 0, false, NULL},               // Leica local pos and GDOP
         {"LLQ", NULL, 0, false, NULL},               // Leica local pos and
                                                      // quality
         {"MLA", NULL, 0,  false, NULL},              // GLONASS Almana Data
-        {"MOB", NULL, 0,  false, NULL},              // Man Overboard, NMEA
-                                                     // 4.10+
+        // Man Overboard, NMEA 4.10+
+        {"MOB", NULL, 0,  false, NULL},
         {"MSS", NULL, 0,  false, NULL},              // beacon receiver status
         {"MTW", NULL, 3,  false, processMTW},        // Water Temperature
         {"MWD", NULL, 0,  false, processMWD},        // Wind Direction and Speed
@@ -6725,45 +6725,44 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
         {"PQTMCFGEINSMSGERROR", NULL, 1, false, processPQxERR},     // Error
         {"PQTMCFGEINSMSGOK", NULL, 1, false, processPQxOK},         // OK
         {"PQTMCFGORIENTATIONERROR", NULL, 1, false, processPQxERR}, // Error
-        {"PQTMCFGORIENTATION", NULL, 3, false, NULL},               // Orientation
+        // Orientation
+        {"PQTMCFGORIENTATION", NULL, 3, false, NULL},
         {"PQTMCFGORIENTATIONOK", NULL, 1, false, processPQxOK},     // OK
         {"PQTMCFGWHEELTICKERROR", NULL, 1, false, processPQxERR},   // Error
         {"PQTMCFGWHEELTICKOK", NULL, 1, false, processPQxOK},       // OK
-        {"PQTMGPS", NULL, 14, false, processPQTMGPS},               // GPS
-                                                                    // Status
-        {"PQTMIMU", NULL, 10, false, processPQTMIMU},               // IMU Raw
-                                                                    // Data
-        {"PQTMINS", NULL, 11, false, processPQTMINS},               // INS
-                                                                    // Results
-        {"PQTMEPE", NULL, 6, false, processPQTMEPE},                // LC29H
-                                                                    // pos error
+        // GPS/ Status
+        {"PQTMGPS", NULL, 14, false, processPQTMGPS},
+        // IMU Raw Data
+        {"PQTMIMU", NULL, 10, false, processPQTMIMU},
+        // INS Results
+        {"PQTMINS", NULL, 11, false, processPQTMINS},
+        // LC29H pos error
+        {"PQTMEPE", NULL, 7, false, processPQTMEPE},
         {"PQTMQMPTERROR", NULL, 1, false, processPQxERR},           // Error
-        {"PQTMQMPT", NULL, 2, false, NULL},                         // Meters /
-                                                                    // tick
-        {"PQTMVEHMSG", NULL, 2, false, NULL},                       // Vehicle
-                                                                    // Info
-        {"PQTMVER", NULL, 4, false, processPQTMVER},                // Firmware
-                                                                    // info
+        // Meters / tick
+        {"PQTMQMPT", NULL, 2, false, NULL},
+        // Vehicle Info
+        {"PQTMVEHMSG", NULL, 2, false, NULL},
+        // Firmware info
+        {"PQTMVER", NULL, 4, false, processPQTMVER},
 
         {"PQVERNO", NULL, 5, false, processPQVERNO},                // Version
         // smart watch sensors, Yes: space!
         {"PRHS ", NULL, 2,  false, processPRHS},
-        {"PRWIZCH", NULL, 0, false, NULL},                          // Rockwell
-                                                                    // Channel
-                                                                    // Status
-        {"PSRF140", NULL, 0, false, NULL},                          // SiRF
-                                                                    // ephemeris
-        {"PSRF150", NULL, 0, false, NULL},                          // SiRF flow
-                                                                    // control
-        {"PSRF151", NULL, 0, false, NULL},                          // SiRF
-                                                                    // Power
-        {"PSRF152", NULL, 0, false, NULL},                          // SiRF
-                                                                    // ephemeris
-        {"PSRF155", NULL, 0, false, NULL},                          // SiRF
-                                                                    // proprietary
-        {"PSRFEPE", NULL, 7, false, processPSRFEPE},                // SiRF
-                                                                    // Estimated
-                                                                    // Errors
+        // Rockwell Channel Status
+        {"PRWIZCH", NULL, 0, false, NULL},
+        // SiRF ephemeris
+        {"PSRF140", NULL, 0, false, NULL},
+        // SiRF flow control
+        {"PSRF150", NULL, 0, false, NULL},
+        // SiRF Power
+        {"PSRF151", NULL, 0, false, NULL},
+        // SiRF ephemeris
+        {"PSRF152", NULL, 0, false, NULL},
+        // SiRF proprietary
+        {"PSRF155", NULL, 0, false, NULL},
+        // SiRF Estimated Errors
+        {"PSRFEPE", NULL, 7, false, processPSRFEPE},
 
         /* Serpentrio
          * $PSSN,HRP  -- Heading Pitch, Roll
@@ -6823,31 +6822,31 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
         {"PTNI", NULL, 0, false, NULL},
 
         {"PTKM", NULL, 0, false, NULL},              // Robertson RGC12 Gyro
-        {"PTNLRBA", NULL, 2, false, processPTNLRBA}, // Trimble/Ericsson antenna
-                                                     // status
+        // Trimble/Ericsson antenna status
+        {"PTNLRBA", NULL, 2, false, processPTNLRBA},
         {"PTNLRHVR", NULL, 0, false, NULL},          // Trimble Software Version
-        {"PTNLRNM", NULL, 1, false, processPTNLRNM}, // Trimble receiver
-                                                     // navigation mode
-        {"PTNLRPT", NULL, 0, false, NULL},           // Trimble Serial Port
-                                                     // COnfig
+        // Trimble receiver navigation mode
+        {"PTNLRNM", NULL, 1, false, processPTNLRNM},
+        // Trimble Serial Port Config
+        {"PTNLRPT", NULL, 0, false, NULL},
         {"PTNLRSVR", NULL, 0, false, NULL},          // Trimble Firmware Version
-        {"PTNLRTP", NULL, 3, false, processPTNLRTP}, // Trimble/Ericsson
-                                                     // temperature
-        {"PTNLRXO", NULL, 2, false, processPTNLRXO}, // Trimble/Ericsson
-                                                     // oscillator status
+        {"PTNLRTP", NULL, 3, false, processPTNLRTP},
+        // Trimble/Ericsson temperature
+        {"PTNLRXO", NULL, 2, false, processPTNLRXO},
+        // Trimble/Ericsson oscillator status
         {"PTNLRZD", NULL, 0, false, NULL},           // Extended Time and Date
         {"PTNTA", NULL, 8, false, processTNTA},
         {"PTNTHTM", NULL, 9, false, processTNTHTM},
         {"PUBX", NULL, 0, false, NULL},              // u-blox and Antaris
         {"QSM", NULL, 3, false, NULL},               // QZSS DC Report
-        {"RBD", NULL, 0, false, NULL},               // Serpentrio rover-base
-                                                     // direction
-        {"RBP", NULL, 0, false, NULL},               // Serpentrio rover-base
-                                                     // position
-        {"RBV", NULL, 0, false, NULL},               // Serpentrio rover-base
-                                                     // velocity
-        {"RLM", NULL, 0, false, NULL},               // Return Link Message,
-                                                     // NMEA 4.10+
+        // Serpentrio rover-base direction
+        {"RBD", NULL, 0, false, NULL},
+        // Serpentrio rover-base position
+        {"RBP", NULL, 0, false, NULL}, 
+        // Serpentrio rover-base velocity
+        {"RBV", NULL, 0, false, NULL}, 
+        // Return Link Message, NMEA 4.10+
+        {"RLM", NULL, 0, false, NULL},
         // ignore Recommended Minimum Navigation Info, waypoint
         {"RMB", NULL, 0,  false, NULL},              // Recommended Min Nav Info
         {"RMC", NULL, 8,  false, processRMC},        // Recommended Minimum Data
@@ -6859,26 +6858,26 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
         {"RTE", NULL, 0,  false, NULL},              // ignore Routes
         // UNICORE, Sensor Status invalid sender (SN)
         {"SNRSTAT", NULL, 5,  false, processSNRSTAT},
-        {"SM1", NULL, 0, false, NULL},               // SafteyNET, All Ships,
-                                                     // NMEA 4.10+
-        {"SM2", NULL, 0, false, NULL},               // SafteyNET, Coastal, NMEA
-                                                     // 4.10+
-        {"SM3", NULL, 0, false, NULL},               // SafteyNET, Circular,
-                                                     // NMEA 4.10+
-        {"SM4", NULL, 0, false, NULL},               // SafteyNET, Rectangular,
-                                                     // NMEA 4.10+
-        {"SMB", NULL, 0, false, NULL},               // SafteyNET, Msg Body,
-                                                     // NMEA 4.10+
-        {"SPW", NULL, 0, false, NULL},               // Security Password, NMEA
-                                                     // 4.10+
-        {"SNC", NULL, 0, false, NULL},               // Serpentrio NTRIP client
-                                                     // status
+        // SafteyNET, All Ships, NMEA 4.10+
+        {"SM1", NULL, 0, false, NULL},
+        // SafteyNET, Coastal, NMEA 4.10+
+        {"SM2", NULL, 0, false, NULL},
+        // SafteyNET, Circular, NMEA 4.10+
+        {"SM3", NULL, 0, false, NULL},
+        // SafteyNET, Rectangular, NMEA 4.10+
+        {"SM4", NULL, 0, false, NULL},
+        // SafteyNET, Msg Body, NMEA 4.10+
+        {"SMB", NULL, 0, false, NULL},
+        // Security Password, NMEA 4.10+
+        {"SPW", NULL, 0, false, NULL},
+        // Serpentrio NTRIP client status
+        {"SNC", NULL, 0, false, NULL},
         {"STI", NULL, 2,  false, processSTI},        // $STI  Skytraq
-        {"TFM", NULL, 0, false, NULL},               // Serpentrio Coord
-                                                     // Transform
+        // Serpentrio Coord Transform
+        {"TFM", NULL, 0, false, NULL},
         {"THS", NULL, 0,  false, processTHS},        // True Heading and Status
-        {"TRL", NULL, 0, false, NULL},               // AIS Xmit offline, NMEA
-                                                     // 4.10+
+        // AIS Xmit offline, NMEA 4.10+
+        {"TRL", NULL, 0, false, NULL},
         {"TXT", NULL, 2,  false, processTXT},
         {"TXTbase", NULL, 0,  false, NULL},          // RTCM 1029 TXT
         {"VBW", NULL, 0,  false, NULL},              // Dual Ground/Water Speed
@@ -7003,7 +7002,7 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
             '\x0d' != e[2]) {
             // trailing trash
             session->lexer.type = BAD_PACKET;
-            GPSD_LOG(LOG_ERROR, &session->context->errout,
+            GPSD_LOG(LOG_WARN, &session->context->errout,
                      "bad terminator x%02x\n", e[2]);
             e[2] = '\0';
         }
