@@ -287,7 +287,6 @@ mainpage = "https://gpsd.io"
 projectpage = "https://gitlab.com/gpsd/gpsd"
 scpupload = "garyemiller@dl.sv.nongnu.org:/releases/gpsd/"
 sitename = "GPSD"
-sitesearch = "gpsd.io"
 tiplink = "<a href='https://www.patreon.com/esr'>" \
           "leave a remittance at Patreon</a>"
 tipwidget = '<p><a href="https://www.patreon.com/esr">' \
@@ -2396,7 +2395,6 @@ substmap = (
     ('@SCPUPLOAD@',  scpupload),
     ('@SHAREPATH@',  installdir('sharedir', add_destdir=False)),
     ('@SITENAME@',   sitename),
-    ('@SITESEARCH@', sitesearch),
     ('@SUPPORT@',    'https://gpsd.io/SUPPORT.html'),
     ('@TIPLINK@',    tiplink),
     ('@TIPWIDGET@',  tipwidget),
