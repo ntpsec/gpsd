@@ -864,6 +864,73 @@ static gps_mask_t ubx_msg_cfg_esrc(struct gps_device_t *session,
     return 0;
 }
 
+// UBX-CFG-PM2 flags
+static const struct flist_t fpm2_flags[] = {
+    {0, 0x0e, "Internal"},
+    {0, 0x10, "EXXINT0"},
+    {0x01, 0x10, "EXXINT1"},
+    {0x20, 0x20, "extIntWake"},
+    {0x40, 0x40, "extIntBackup"},
+    {0x100, 0x300, "limitPeakCur"},
+    {0x200, 0x300, "reserved"},
+    {0x300, 0x300, "reserved"},
+    {0x000, 0x400, "WaitForFix"},
+    {0x400, 0x400, "WaitForTime"},
+    {0x800, 0x800, "updateRTC"},
+    {0x1000, 0x1000, "updateEPH"},
+    {0x10000, 0x10000, "doNotEnterOff"},
+    {0x00000, 0x60000, "ON/OFF"},
+    {0x20000, 0x60000, "cyclic"},
+    {0, 0, NULL}
+};
+
+/* UBX-CFG-PM2
+ * Extended Power Management message
+ * in u-blox 6, 7, 8, 9 and 10. Not in ADR */
+static gps_mask_t ubx_msg_cfg_pm2(struct gps_device_t *session,
+                                   unsigned char *buf, size_t data_len)
+{
+    unsigned version, flags;
+    unsigned updatePeriod, samplePeriod, gridOffset, onTime, minAcqTime;
+    char buf2[80];
+
+    if (44 > data_len) {
+        GPSD_LOG(LOG_WARN, &session->context->errout,
+                 "UBX: CFG-PM2, runt payload len %zd", data_len);
+        return 0;
+    }
+
+    version = getub(buf, 0);        // version
+
+    if (1 != version) {
+        GPSD_LOG(LOG_WARN, &session->context->errout,
+                 "UBX: CFG-PM2, unknown version %u\n", version);
+        return 0;
+    }
+
+    // res1 = getub(buf, 1);
+    // res2 = getub(buf, 2);
+    // res3 = getub(buf, 3);
+    flags = getleu32(buf, 4);
+    updatePeriod = getleu32(buf, 8);
+    samplePeriod = getleu32(buf, 12);
+    gridOffset = getleu32(buf, 16);
+    onTime = getleu16(buf, 20);
+    minAcqTime = getleu16(buf, 22);
+    // bytes 22 to 44 reserved
+
+    GPSD_LOG(LOG_PROG, &session->context->errout,
+             "UBX: CFG-PM2: flags x%x updatePeriod %u samplePeriod %u "
+            "gridOffset %u onTime %u minAcqTime %u\n",
+            flags, updatePeriod, samplePeriod, gridOffset,
+            onTime, minAcqTime);
+    GPSD_LOG(LOG_IO, &session->context->errout,
+             "UBX: CFG-PM2: flags (%s)\n",
+             flags2str(flags, fpm2_flags, buf2, sizeof(buf2)));
+
+    return 0;
+}
+
 // UBX-CFG-RATE
 // Deprecated in u-blox 10
 static gps_mask_t ubx_msg_cfg_rate(struct gps_device_t *session,
@@ -5315,8 +5382,7 @@ static gps_mask_t ubx_parse(struct gps_device_t *session, unsigned char *buf,
     case UBX_CFG_PM2:
         /* Extended Power Management message
          * in u-blox 6, 7, 8, 9 and 10. Not in ADR */
-        GPSD_LOG(LOG_WARN, &session->context->errout,
-                 "UBX: CFG-PM2 undecoded\n");
+        mask = ubx_msg_cfg_pm2(session, &buf[UBX_PREFIX_LEN], data_len);
         break;
     case UBX_CFG_PRT:
         // deprecated in u-blox 10
@@ -5749,7 +5815,7 @@ static gps_mask_t ubx_parse(struct gps_device_t *session, unsigned char *buf,
 
     default:
         GPSD_LOG(LOG_WARN, &session->context->errout,
-                 "UBX: unknown packet id x%04hx (length %zd)\n",
+                 "UBX: unknown packet id x%04x (length %zd)\n",
                  msgid, len);
     }
 #ifdef __UNUSED
