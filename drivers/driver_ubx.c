@@ -65,7 +65,7 @@
  * A ubx packet looks like this:
  * leader: 0xb5 0x62
  * message class: 1 byte
- * message type: 1 byte
+ * message id: 1 byte
  * length of payload: 2 bytes
  * payload: variable length
  * checksum: 2 bytes
@@ -5231,8 +5231,10 @@ static gps_mask_t ubx_parse(struct gps_device_t *session, unsigned char *buf,
     gps_mask_t mask = 0;
     unsigned char min_protver = 0;
 
-    // the packet at least contains a head long enough for an empty message
-    if (UBX_PREFIX_LEN > len) {
+    /* the packet at least contains a head long enough for an empty message
+     * 0xb5, 0x62, message class, message id, length of payload: 2 bytes
+     * payload: variable lengthm checksum: 2 bytes */
+    if ((UBX_PREFIX_LEN + 2) > len) {
         GPSD_LOG(LOG_ERROR, &session->context->errout,
                  "UBX: sentence too short %zu\n", len );
         return 0;
@@ -5240,7 +5242,7 @@ static gps_mask_t ubx_parse(struct gps_device_t *session, unsigned char *buf,
     /* ClusterFuzz deep links, bypassing UBX validity checks, so duplicate
      * sentence leader chack */
     if (0xb5 != buf[0] ||
-        'b' != buf[1]) {
+        0x62 != buf[1]) {
         // Only happens when idiots deep link.
         GPSD_LOG(LOG_ERROR, &session->context->errout,
                  "UBX: missing sentence leader 0xb5 b\n");
@@ -5263,6 +5265,27 @@ static gps_mask_t ubx_parse(struct gps_device_t *session, unsigned char *buf,
         return 0;
     }
 
+    /* check the "checksum".  Again.  Yes, it was checked in
+     * gpsd/packet.c, but ClusterFuzz deep links past that check. */
+    {
+        // UBX use a TCP like checksum
+        unsigned char ck_a = 0;
+        unsigned char ck_b = 0;
+        unsigned idx;
+
+        for (idx = 2; idx < (len - 2); idx++) {
+            ck_a += buf[idx];
+            ck_b += ck_a;
+        }
+        if (ck_a != buf[len - 2] ||
+            ck_b != buf[len - 1]) {
+            GPSD_LOG(LOG_ERROR, &session->context->errout,
+                     "UBX bad checksum x%02x%02x over length %zu,"
+                     " expecting 0x%02x%02x\n",
+                     ck_a, ck_b, len, buf[len - 2], buf[len - 1]);
+            return 0;
+        }
+    }
 
     /* FIXME: make each case just call one function.
      *  / then this switch can be turned into a table. */
@@ -5288,6 +5311,12 @@ static gps_mask_t ubx_parse(struct gps_device_t *session, unsigned char *buf,
     case UBX_CFG_NAVX5:
         // deprecated in u-blox 10
         GPSD_LOG(LOG_PROG, &session->context->errout, "UBX: CFG-NAVX5\n");
+        break;
+    case UBX_CFG_PM2:
+        /* Extended Power Management message
+         * in u-blox 6, 7, 8, 9 and 10. Not in ADR */
+        GPSD_LOG(LOG_WARN, &session->context->errout,
+                 "UBX: CFG-PM2 undecoded\n");
         break;
     case UBX_CFG_PRT:
         // deprecated in u-blox 10
