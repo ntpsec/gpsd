@@ -35,8 +35,8 @@ gps_mask_t generic_parse_input(struct gps_device_t *session)
         char buf[1024];
 
         // don't log any binary!
-        (void)gps_visibilize(buf, sizeof(buf), sentence, slen);
-        GPSD_LOG(LOG_IO, &session->context->errout, "<= GPS: \"%s\"\n", buf);
+        GPSD_LOG(LOG_IO, &session->context->errout, "<= GPS: \"%s\"\n",
+                 gps_visibilize(buf, sizeof(buf), sentence, slen));
 
         if (0 == (st = nmea_parse(sentence, session))) {
             GPSD_LOG(LOG_WARN, &session->context->errout,
@@ -1308,6 +1308,7 @@ const struct gps_type_t driver_isync = {
 /**************************************************************************
 *
 * AIVDM - ASCII armoring of binary AIS packets
+* FIXME:  Move into drivers/drivar_ais.c
 *
 **************************************************************************/
 
@@ -1333,24 +1334,43 @@ const struct gps_type_t driver_isync = {
             };
 #endif  // __UNUSED_DEBUG__
         int nfrags, ifrag, nfields = 0;
-        /* maximum ength of IEC 61162 message is 79 chars
-         * we will copy fields here, NUL separated */
+        /* Maximum ength of IEC 61162 message is 79 chars.
+         * But we have seen 136.
+         * We will copy fields here, NUL separated */
         unsigned char fieldcopy[200];
         /* pointer to fields in fieldcopy, so only 80 fields possible
          * if buf is all commas, then there as many fields as chars. */
         unsigned char *field[200];
         unsigned char *data, *cp;
+        char buf2[1024];             // debug buffer
         int pad;
         struct aivdm_context_t *ais_context;
         int i;
 
-        if (0 == buflen) {
+        if (12 >= buflen ||
+            136 < buflen) {
+            session->lexer.type = BAD_PACKET;
+            GPSD_LOG(LOG_WARN, &session->context->errout,
+                     "AIVDM: bad sized packet of %zd+ chars rejected.\n",
+                     buflen);
+            return false;
+        }
+
+        if ('!' != buf[0] ||
+            !ISUPPER(buf[1]) ||
+            !ISUPPER(buf[2])) {
+            session->lexer.type = BAD_PACKET;
+            // Should not happen, but fuzzers deep link past packet.c checks
+            GPSD_LOG(LOG_WARN, &session->context->errout,
+                     "AIVDM: bad talker x%02x x%02x  x%02x\n",
+                     buf[0], buf[1], buf[2]);
             return false;
         }
 
         // we may need to dump the raw packet
         GPSD_LOG(LOG_PROG, &session->context->errout,
-                 "AIVDM packet length %zd: %s\n", buflen, buf);
+                 "AIVDM packet length %zd: %s\n", buflen,
+                 gps_visibilize(buf2, sizeof(buf2), (char *)buf, buflen));
 
         // first clear the result, making sure we don't return garbage
         memset(ais, 0, sizeof(*ais));
