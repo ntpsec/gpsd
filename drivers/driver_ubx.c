@@ -959,6 +959,63 @@ static gps_mask_t ubx_msg_cfg_rate(struct gps_device_t *session,
     return 0;
 }
 
+// UBX-CFG-TMODE2 modes
+static const struct vlist_t vtmode2_modes[] = {
+    {0, "Disabled"},
+    {1, "Survey-in"},
+    {2, "Fixed Mode"},
+    {0, NULL},
+};
+
+// UBX-CFG-TMODE2 flags
+static const struct flist_t ftmode2_flags[] = {
+    {0, 1, "ecef"},
+    {1, 1, "lla"},
+    {2, 2, "altInv"},
+    {0, 0, NULL}
+};
+
+/* UBX-CFG-TMODE2
+ * Time Mode Settings 2
+ * in u-blox 6, 7, 8, and 9. timing products onely */
+static gps_mask_t ubx_msg_cfg_tmode2(struct gps_device_t *session,
+                                     unsigned char *buf, size_t data_len)
+{
+    unsigned timeMode, flags, fixedPosAcc, svinMinDur, svinAccLimit;
+    int ecefXOrLat, ecefYOrLon, ecefZOrAlt;
+    char buf2[80];
+
+    if (28 > data_len) {
+        GPSD_LOG(LOG_WARN, &session->context->errout,
+                 "UBX: CFG-TMODE2, runt payload len %zd", data_len);
+        return 0;
+    }
+
+    timeMode = getub(buf, 0);
+
+    // res1 = getub(buf, 1);
+    flags = getleu16(buf, 2);
+    ecefXOrLat = getles32(buf, 4);
+    ecefYOrLon = getles32(buf, 8);
+    ecefZOrAlt = getles32(buf, 12);
+    fixedPosAcc = getleu32(buf, 16);
+    svinMinDur = getleu32(buf, 20);
+    svinAccLimit = getleu32(buf, 16);
+
+    GPSD_LOG(LOG_PROG, &session->context->errout,
+             "UBX: CFG-TMODE2: timeMode %u flags x%x ecefXOrLat %d "
+             " ecefYOrLon %d ecefZOrAlt %d fixedPosAcc %u "
+             "svinMinDur %u svinAccLimit %u\n",
+             timeMode, flags, ecefXOrLat, ecefYOrLon, ecefZOrAlt,
+             fixedPosAcc, svinMinDur, svinAccLimit);
+    GPSD_LOG(LOG_INFO, &session->context->errout,
+             "UBX: CFG-TMODE2: timeMode (%s) flags (%s)\n",
+             val2str(timeMode, vtmode2_modes),
+             flags2str(flags, ftmode2_flags, buf2, sizeof(buf2)));
+
+    return 0;
+}
+
 /* UBX-CFG-VALGET
  * Present in protVer 24 and up
  */
@@ -5395,6 +5452,9 @@ static gps_mask_t ubx_parse(struct gps_device_t *session, unsigned char *buf,
     case UBX_CFG_RATE:
         // deprecated in u-blox 10
         mask = ubx_msg_cfg_rate(session, &buf[UBX_PREFIX_LEN], data_len);
+        break;
+    case UBX_CFG_TMODE2:
+        mask = ubx_msg_cfg_tmode2(session, &buf[UBX_PREFIX_LEN], data_len);
         break;
     case UBX_CFG_VALGET:
         min_protver = 24;
