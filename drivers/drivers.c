@@ -1312,9 +1312,9 @@ const struct gps_type_t driver_isync = {
 *
 **************************************************************************/
 
-    static bool aivdm_decode(unsigned char *buf, size_t buflen,
-                             struct gps_device_t *session, struct ais_t *ais,
-                             int debug)
+    static gps_mask_t aivdm_decode(const unsigned char *buf, size_t buflen,
+                                   struct gps_device_t *session,
+                                   struct ais_t *ais, int debug)
     {
 #ifdef __UNUSED_DEBUG__
             static char *sixbits[64] = {
@@ -1333,7 +1333,8 @@ const struct gps_type_t driver_isync = {
                 "111100", "111101", "111110", "111111",
             };
 #endif  // __UNUSED_DEBUG__
-        int nfrags, ifrag, nfields = 0;
+        int nfrags, ifrag = 0;
+        unsigned nfields = 0;
         /* Maximum ength of IEC 61162 message is 79 chars.
          * But we have seen 136.
          * We will copy fields here, NUL separated */
@@ -1345,7 +1346,11 @@ const struct gps_type_t driver_isync = {
         char buf2[1024];             // debug buffer
         int pad;
         struct aivdm_context_t *ais_context;
+        // size_t u;
+        size_t u;
         int i;
+        unsigned csum = 0;
+        unsigned got_csum = 0;
 
         if (12 >= buflen ||
             136 < buflen) {
@@ -1353,7 +1358,7 @@ const struct gps_type_t driver_isync = {
             GPSD_LOG(LOG_WARN, &session->context->errout,
                      "AIVDM: bad sized packet of %zd+ chars rejected.\n",
                      buflen);
-            return false;
+            return 0;
         }
 
         if ('!' != buf[0] ||
@@ -1364,13 +1369,14 @@ const struct gps_type_t driver_isync = {
             GPSD_LOG(LOG_WARN, &session->context->errout,
                      "AIVDM: bad talker x%02x x%02x  x%02x\n",
                      buf[0], buf[1], buf[2]);
-            return false;
+            return 0;
         }
 
         // we may need to dump the raw packet
         GPSD_LOG(LOG_PROG, &session->context->errout,
                  "AIVDM packet length %zd: %s\n", buflen,
-                 gps_visibilize(buf2, sizeof(buf2), (char *)buf, buflen));
+                 gps_visibilize(buf2, sizeof(buf2),
+                                (const char *)buf, buflen));
 
         // first clear the result, making sure we don't return garbage
         memset(ais, 0, sizeof(*ais));
@@ -1379,7 +1385,7 @@ const struct gps_type_t driver_isync = {
         if (buflen > (sizeof(fieldcopy) - 1)) {
             GPSD_LOG(LOG_ERROR, &session->context->errout,
                      "overlong AIVDM packet.\n");
-            return false;
+            return 0;
         }
 
         // avoid reoccuring CVE here
@@ -1388,36 +1394,70 @@ const struct gps_type_t driver_isync = {
 
         // extract packet fields
         field[nfields++] = fieldcopy;
-        for (i = 0; i < (int)buflen; i++) {
-            unsigned char c = buf[i];
+        for (u = 0; u < buflen; u++) {
+            unsigned char c = buf[u];
 
             if (!ISASCII(c)) {
                 /* discard sentences with high-half characters in them,
                  * they're corrupted. */
                 GPSD_LOG(LOG_ERROR, &session->context->errout,
                          "corrupted AIVDM packet.\n");
-                return false;
+                return 0;
             }
-            if (((unsigned char)',' == c) ||
-                ((unsigned char)'*' == c)) {
+            if ((unsigned char)'*' == c) {
+                // got checksum
+                got_csum = 1;
                 c = '\0';
-                field[nfields++] = &fieldcopy[i] + 1;
+                field[nfields++] = &fieldcopy[u] + 1;
             }
-            fieldcopy[i] = c;
+            if (0 < got_csum) {
+                got_csum++;
+                if (4 < got_csum) {
+                    fieldcopy[u] = '\0';
+                    // ignore trailing trash
+                    break;
+                }
+            } else {
+                csum ^= c;
+            }
+            if ((unsigned char)',' == c) {
+                c = '\0';
+                field[nfields++] = &fieldcopy[u] + 1;
+            }
+            fieldcopy[u] = c;
         }
 #ifdef __UNDEF_DEBUG_
-            for (int nf = 0; nf < nfields; nf++) {
-                GPSD_LOG(LOG_DATA, &session->context->errout,
+            for (unsigned nf = 0; nf < nfields; nf++) {
+                GPSD_LOG(LOG_SHOUT, &session->context->errout,
                          "field [%d] [%s]\n", nf, field[nf]);
             }
 #endif
 
         // discard sentences with exiguous commas; catches run-ons
-        if (7 > nfields) {
-            GPSD_LOG(LOG_ERROR, &session->context->errout,
-                     "malformed AIVDM packet.\n");
-            return false;
+        if (8 > nfields) {
+            // including checksum field, always at least 8
+            GPSD_LOG(LOG_WARN, &session->context->errout,
+                     "malformed AIVDM packet. nfields %u csum x%02x\n",
+                     nfields,  csum);
+            return 0;
         }
+        // missing checksum?
+        if (!got_csum) {
+            GPSD_LOG(LOG_WARN, &session->context->errout,
+                     "malformed AIVDM packet. nfields %u csum missing\n",
+                     nfields);
+            return 0;
+        }
+        if (!ISXDIGIT(field[nfields - 1][0]) ||
+            !ISXDIGIT(field[nfields - 1][1])) {
+            GPSD_LOG(LOG_WARN, &session->context->errout,
+                     "malformed AIVDM packet. nfields %u invalod csum %s\n",
+                     nfields,
+                     gps_visibilize(buf2, sizeof(buf2),
+                                    (const char *) field[nfields - 1], 2));
+            return 0;
+        }
+        // FIXME: actually check the checksum
 
         switch (field[4][0]) {
         case '\0':
@@ -1437,7 +1477,7 @@ const struct gps_type_t driver_isync = {
             if (strcmp((char *)field[4], (char *)"12") == 0) {
                 GPSD_LOG(LOG_INF, &session->context->errout,
                          "ignoring bogus AIS channel '12'.\n");
-                return false;
+                return 0;
             }
             FALLTHROUGH
         case 'A':
@@ -1453,11 +1493,11 @@ const struct gps_type_t driver_isync = {
         case 'C':
             GPSD_LOG(LOG_INF, &session->context->errout,
                      "ignoring AIS channel C (secure AIS).\n");
-            return false;
+            return 0;
         default:
             GPSD_LOG(LOG_ERROR, &session->context->errout,
                      "invalid AIS channel 0x%0X .\n", field[4][0]);
-            return false;
+            return 0;
         }
 
         nfrags = atoi((char *)field[1]); // number of fragments to expect
@@ -1478,11 +1518,11 @@ const struct gps_type_t driver_isync = {
 
         // check fragment ordering
         if (ifrag != ais_context->decoded_frags + 1) {
-            GPSD_LOG(LOG_ERROR, &session->context->errout,
+            GPSD_LOG(LOG_WARN, &session->context->errout,
                      "invalid fragment #%d received, expected #%d.\n",
                      ifrag, ais_context->decoded_frags + 1);
             if (1 != ifrag) {
-                return false;
+                return 0;
             }
             /* else, ifrag==1: Just discard all that was previously decoded and
              * simply handle that packet */
@@ -1513,12 +1553,12 @@ const struct gps_type_t driver_isync = {
             if (sizeof(ais_context->bits) <=
                 (ais_context->bitlen + 6)) {
                 // FIXME?  Maybe move above the previous for() ??
-                GPSD_LOG(LOG_INF, &session->context->errout,
+                GPSD_LOG(LOG_WARN, &session->context->errout,
                          "overlong AIVDM payload ignored.\n");
                 (void)memset(ais_context->bits, '\0',
                              sizeof(ais_context->bits));
                 ais_context->bitlen = 0;
-                return false;
+                return 0;
             }
             for (i = 5; i >= 0; i--) {
                 if ((ch >> i) & 0x01) {
@@ -1530,13 +1570,17 @@ const struct gps_type_t driver_isync = {
         }
         ais_context->bitlen -= pad;
         if (ais_context->bitlen >= sizeof(ais_context->bits)) {
-            GPSD_LOG(LOG_INF, &session->context->errout,
+            GPSD_LOG(LOG_WARN, &session->context->errout,
                      "invalid bitlen AIVDM payload ignored.\n");
             (void)memset(ais_context->bits, '\0',
                          sizeof(ais_context->bits));
             ais_context->bitlen = 0;
-            return false;
+            return 0;
         }
+#ifdef __UNUSED_DEBUG__
+        GPSD_LOG(LOG_SHOUT, &session->context->errout,
+                 "ifrag %d nfrags %d\n", ifrag, nfrags);
+#endif  // __UNUSED_DEBUG__
 
         // time to pass buffered-up data to where it's actually processed?
         if (ifrag == nfrags) {
@@ -1553,28 +1597,28 @@ const struct gps_type_t driver_isync = {
             ais_context->decoded_frags = 0;
 
             // decode the assembled binary packet
-            return ais_binary_decode(&session->context->errout,
-                                     ais,
-                                     ais_context->bits,
-                                     ais_context->bitlen,
-                                     &ais_context->type24_queue);
+            if (ais_binary_decode(&session->context->errout,
+                                  ais,
+                                  ais_context->bits,
+                                  ais_context->bitlen,
+                                  &ais_context->type24_queue)) {
+                return ONLINE_SET | AIS_SET;
+            } // else
+            return ONLINE_SET;
         }
 
         // we're still waiting on another sentence
         ais_context->decoded_frags++;
-        return false;
+        return ONLINE_SET;
     }
 
     static gps_mask_t aivdm_analyze(struct gps_device_t *session)
     {
         if (session->lexer.type == AIVDM_PACKET) {
-            if (aivdm_decode(session->lexer.outbuffer, session->lexer.outbuflen,
-                             session, &session->gpsdata.ais,
-                             session->context->errout.debug)) {
-                return ONLINE_SET | AIS_SET;
-            }
-            // else
-            return ONLINE_SET;
+            return aivdm_decode(session->lexer.outbuffer,
+                                session->lexer.outbuflen,
+                                session, &session->gpsdata.ais,
+                                session->context->errout.debug);
         }
         if (session->lexer.type == NMEA_PACKET) {
             return nmea_parse((char *)session->lexer.outbuffer, session);
