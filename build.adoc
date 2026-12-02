@@ -159,6 +159,12 @@ On Gentoo systems those packages are named:
 |dev-python/pycairo
 |============================================================================
 
+On SLES/openSUSE systems those packages are named:
+|============================================================================
+|python3-gobject
+|python3-gobject-cairo
+|============================================================================
+
 The ubxtool and zerk clients will only be usable in direct-serial mode
 if this Python extension is installed:
 
@@ -171,12 +177,22 @@ On Gentoo systems that package is named:
 |dev-python/pyserial
 |============================================================================
 
+On SLES/openSUSE systems that package is named:
+|============================================================================
+|python3-pyserial
+|============================================================================
+
 The *gpsplot( client requires Matplotlib to do its job of creating dynamic
 plots.
 
 On Gentoo systems that package is named:
 |============================================================================
 |dev-python/matplotlib
+|============================================================================
+
+On SLES/openSUSE systems that package is named:
+|============================================================================
+|python3-matplotlib
 |============================================================================
 
 === Scons
@@ -246,6 +262,14 @@ The development Fedora/RHEL packages are:
 |ncurses-devel        | curses screen-painting library, used by cgps and gpsmon
 |==============================================================================
 
+The development SLES/openSUSE packages are:
+
+|==============================================================================
+|ncurses-devel        | curses screen-painting library, used by cgps and gpsmon
+|libusb-1_0-devel     | userspace USB programming library development files
+|dbus-1-devel         | D-Bus Development package
+|==============================================================================
+
 You can build libQgpsmm if you have Qt (specifically QtCore and
 QtNetwork modules) version 5.8 or higher. You will also need a C++
 compiler supported by Qt. Please refer to Qt's documentation at
@@ -289,6 +313,9 @@ Under Ubuntu and most other Debian-derived distributions, an easy way
 to pick up the prerequisites is: "apt-get build-dep gpsd".  Note
 that your sources.list will need "deb-src" lines for this, not
 just "deb" lines.
+
+On openSUSE, the equivalent is "zypper source-install --build-deps-only
+gpsd", with the source repository enabled.
 
 If you are custom-building a Linux kernel for embedded deployment, you
 will need some subset of the following modules:
