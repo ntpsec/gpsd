@@ -12,6 +12,7 @@
 
 #include "../include/gpsd_config.h"    // must be before all includes
 
+#include <assert.h>        // for assert()
 #include <errno.h>
 #include <math.h>
 #include <stdbool.h>
@@ -265,6 +266,115 @@ const char *val2str(unsigned long val, const struct vlist_t *vlist)
         vlist++;
     }
     return "Unk";
+}
+
+/*
+ * gpsd_atoi(const char *s, bool *ok)
+ *
+ * Convert string s into an integer.
+ *         string contains ONLY "-", "0" to "9", and ends in NUL
+ *         No whitespace, no plus sign (+), no other characters
+ *
+ * Why not atoi()?
+ *    POSIX allows leading whitespace, or leading +.  NMEA does not
+ *    POSIX allows atoi() to return undefined on illagal input.
+ *    OSS Fuzz claims to have tickled undefined atoi() behvior in gpsd code.
+ *
+ * Return:  Good conversion:  integer of s, *ok = true
+ *          Bad conversion:  0, *bool = false
+ */
+int gpsd_atoi(const char *s, bool *ok)
+{
+    int value = 0;
+    bool negative = false;
+
+    assert(NULL != ok);
+
+    *ok = false;
+
+    if ('-' == *s) {
+        negative = true;
+        s++;
+    }
+    if (!ISDIGIT(*s)) {
+        // empty or bad string
+        return 0;
+    }
+
+    for (; ISDIGIT(*s); s++) {
+        int digit;
+
+        if (!ISDIGIT(*s)) {
+            return 0;
+        }
+        digit = *s - '0';
+
+        if (negative) {
+            if (value < (INT_MIN + digit) / 10) {
+                // would overflow
+                return 0;
+            }
+            value = value * 10 - digit;
+        } else {
+            if (value > (INT_MAX - digit) / 10) {
+                // would overflow
+                return 0;
+            }
+            value = value * 10 + digit;
+        }
+    }
+
+    if ('\0' != *s) {
+        // trailing non-digit
+        return 0;
+    }
+
+    *ok = true;
+    return value;
+}
+
+/*
+ * gpsd_atou(const char *s, bool *ok)
+ *
+ * Convert string s into an unsigned integer.
+ *         string contains ONLY "0" to "9", and ends in NUL
+ *         No whitespace, no plus sign (+), no minus (-),  no other characters
+ *
+ * Why not atou()?
+ *    atou(): no such function
+ *
+ * Return:  Good conversion:  integer of s, *ok = true
+ *          Bad conversion:  0, *bool = false
+ */
+int gpsd_atou(const char *s, bool *ok)
+{
+    unsigned value = 0;
+
+    assert(NULL != ok);
+
+    *ok = false;
+
+    for (; ; s++) {
+        int digit;
+
+        if (!ISDIGIT(*s)) {
+            break;
+        }
+        digit = *s - '0';
+        if (value > (UINT_MAX - digit) / 10) {
+            // would overflow
+            return 0;
+        }
+        value = value * 10 + digit;
+    }
+
+    if ('\0' != *s) {
+        // trailing non-digit
+        return 0;
+    }
+
+    *ok = true;
+    return value;
 }
 
 /*

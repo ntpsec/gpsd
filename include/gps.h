@@ -3108,6 +3108,8 @@ extern const char *char2str(unsigned char, const struct clist_t *);
 extern const char *flags2str(unsigned long flags, const struct flist_t *flist,
                              char *buffer, size_t buflen);
 extern const char *val2str(unsigned long val, const struct vlist_t *vlist);
+extern int gpsd_atoi(const char *, bool *);
+extern int gpsd_atou(const char *, bool *);
 extern double safe_atof(const char *);
 extern time_t mkgmtime(struct tm *);
 extern timespec_t iso8601_to_timespec(const char *);
