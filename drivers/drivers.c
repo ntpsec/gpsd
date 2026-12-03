@@ -1454,6 +1454,7 @@ const struct gps_type_t driver_isync = {
         }
 
         // actually check the checksum
+        // IEC 61162-1 says 0-9, A-F.  No lower case.  We allow it.
         ok = false;
         expected_csum = hex2byte(field[7], &ok);
         if (!ok ||

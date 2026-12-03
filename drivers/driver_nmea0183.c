@@ -3114,7 +3114,7 @@ static gps_mask_t processPDTINFO(unsigned count UNUSED, char *field[],
 }
 
 /* Ashtech sentences take this format:
- * $PASHDR,type[,val[,val]]*CS
+ * $PASHR,type[,val[,val]]*CS
  * type is an alphabetic subsentence type
  *
  * Oxford Technical Solutions (OxTS) also uses the $PASHR sentence,
@@ -3256,7 +3256,8 @@ static gps_mask_t processPASHR(unsigned count UNUSED, char *field[],
         mask |= SATELLITE_SET | USED_IS;
 
     } else if (0 == strcmp("T", field[3])) {   // Assume OxTS PASHR
-        // FIXME: decode OxTS $PASHDR, time is wrong, breaks cycle order
+        //  $PASHR,HHMMSS.SSS,HHH.HH,T,RRR.RR,PPP.PP,aaa.aa,r.rrr,p.ppp,h.hhh,Q1,Q2*CS
+        // FIXME: decode OxTS $PASHR, time is wrong, breaks cycle order
         if (0 == merge_hhmmss(field[1], session)) {
             // register_fractional_time(field[0], field[1], session);
             // mask |= TIME_SET; confuses cycle order
@@ -6898,6 +6899,7 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
             e[2] = '\0';
         }
         byteToHex(csum_s, csum);
+        // IEC 61162-1 says 0-9, A-F.  No lower case.  We allow it.
         if (csum_s[0] != TOUPPER(e[0]) ||
             csum_s[1] != TOUPPER(e[1])) {
             // Bad Checksum
