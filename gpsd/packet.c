@@ -367,82 +367,6 @@ static unsigned long greis_hex2bin(char c)
 
 #endif  // GREIS_ENABLE
 
-/* nmea_checksum(*errout, buf) -- check NMEA checksum for message in buffer.
- * Also handles !AI checksums.
- *
- * Return: True = Checksum good
- *         False -- checksum bad
- */
-static bool nmea_checksum(const struct gpsd_errout_t *errout,
-                          const char *buf, const char *endp)
-{
-    bool checksum_ok = true;
-    const char *end;
-    unsigned n, csum = 0;
-    char csum_s[3] = { '0', '0', '0' };
-
-    /* These have no checksum:
-     *  GPS-320FW emits $PLCS
-     *  MTK-3301 emits $POLYN
-     *  Skytraq S2525F8-BD-RTK emits $STI
-     *  Telit SL869 emits $GPTXT
-     *  Ashtech (old!) $PASHR,MCA and $PASHR,PBN with no checksum
-     * All undocumented,  Let them fail, except $STI.
-     */
-    if (str_starts_with(buf, "$STI,")) {
-        // Let this one go...
-        return true;
-    }
-
-    /* Some messages, like !AIVMD, !AIVMO, can have "stuff" after the
-     * checksum.  Some messages can have "*" in the body of a message.
-     * At least one GPS (the Firefly 1a) emits \r\r\n at the end.
-     *
-     * So scan backwards until we find the *.  Use the 2 chars to the
-     * right as the checksum.
-     */
-    for (end = endp - 1; buf < end; end--) {
-        if ('*' == *end) {
-            break;
-        }
-    }
-
-    if ('*' != *end) {
-        // no asterisk found
-        return false;
-    }
-
-    if (end + 2 >= endp) {
-        // not enough room for the two-hex-digit checksum
-        return false;
-    }
-
-    /* Verify checksum is 2 hex digits.  Irnoge trailing stuff.
-     * Magellan EC-10X has lower case hex in checksum. It is rare.  */
-    if (!ISXDIGIT(end[1]) ||
-        !ISXDIGIT(end[2])) {
-            GPSD_LOG(LOG_WARN, errout,
-                     "bad char in NMEA checksum; x%02x x%02x\n",
-                     end[1], end[2]);
-        return false;
-    }
-
-    // compute the checksum
-    for (n = 1; buf + n < end; n++) {
-        csum ^= buf[n];
-    }
-    (void)snprintf(csum_s, sizeof(csum_s), "%02X", csum);
-    checksum_ok = (csum_s[0] == TOUPPER(end[1]) &&
-                   csum_s[1] == TOUPPER(end[2]));
-    if (!checksum_ok) {
-        GPSD_LOG(LOG_WARN, errout,
-                 "bad checksum in NMEA packet; got %c%c expected %s.\n",
-                 end[1], end[2], csum_s);
-    }
-
-    return checksum_ok;
-}
-
 // Convert SPARTN TF015 (Embedded Auth Len) to bytes
 static unsigned spartn_auth_len(unsigned index)
 {
@@ -2499,13 +2423,6 @@ void packet_parse(struct gps_lexer_t *lexer)
         switch (lexer->state) {
         case AIS_RECOGNIZED:
             acc_dis = ACCEPT;
-            if (!nmea_checksum(&lexer->errout,
-                               (const char *)lexer->inbuffer,
-                               (const char *)lexer->inbufptr)) {
-                packet_type = BAD_PACKET;
-                lexer->state = GROUND_STATE;
-                break;
-            }
             packet_type = AIVDM_PACKET;
             break;
 
