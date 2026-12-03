@@ -76,9 +76,14 @@ const char *gps_hexdump(char *scbuf, size_t scbuflen,
     return scbuf;
 }
 
-static int hex2bin(const char *s)
+/* hex2byte() convert two hex chars from s[0] and s[1], to unsigned
+ *
+ * return: converted value as unsigned, *ok == true
+ *         If invalid char found, *ok == false
+ */
+unsigned hex2byte(const unsigned char *s, bool *ok)
 {
-    int a, b;
+    unsigned a, b;
 
     a = s[0] & 0xff;
     b = s[1] & 0xff;
@@ -93,7 +98,8 @@ static int hex2bin(const char *s)
                (a <= '9')) {
         a -= '0';
     } else {
-        return -1;
+        *ok = false;
+        return 0;
     }
 
     if ((b >= 'a') &&
@@ -106,31 +112,36 @@ static int hex2bin(const char *s)
                (b <= '9')) {
         b -= '0';
     } else {
-        return -1;
+        *ok = false;
+        return 0;
     }
 
+    *ok = true;
     return ((a << 4) + b);
 }
 
 // hex2bin source string to destination - destination can be same as source
-ssize_t gps_hexpack(const char *src, unsigned char *dst, size_t len)
+ssize_t gps_hexpack(const char *src, unsigned char *dst, size_t dst_len)
 {
     ssize_t i, j;
 
+    (void)memset(dst, '\0', dst_len);
     j = strnlen(src, BUFSIZ) / 2;
     if ((1 > j) ||
-        ((size_t)j > len)) {
+        ((size_t)j > dst_len)) {
         return -2;
     }
 
     for (i = 0; i < j; i++) {
-        int k;
-        if (-1 == (k = hex2bin(src + i * 2))) {
+        unsigned k;
+        bool ok;
+
+        k = hex2byte((const unsigned char *)src + i * 2, &ok);
+        if (!ok) {
             return -1;
         }
         dst[i] = (char)(k & 0xff);
     }
-    (void)memset(dst + i, '\0', (size_t)(len - i));
     return j;
 }
 

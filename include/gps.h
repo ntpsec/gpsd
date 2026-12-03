@@ -125,6 +125,7 @@ extern "C" {
  *       add path_obf devconfig_t.
  * 17    Release 3.28
  * 17.1  3.28.1~dev
+ *       Move hex2bin() here, and rename to hex2byte()
  */
 
 // API version should match in SConscript
@@ -3041,6 +3042,7 @@ extern int gps_close(struct gps_data_t *);
 extern int gps_send(struct gps_data_t *, const char *, ... );
 extern int gps_read(struct gps_data_t *, char *message, int message_len);
 extern const char *gps_hexdump(char *, size_t, const unsigned char *, size_t);
+extern unsigned hex2byte(const unsigned char *, bool *);
 extern ssize_t gps_hexpack(const char *, unsigned char *, size_t);
 extern int gps_unpack(const char *, struct gps_data_t *);
 extern bool gps_waiting(const struct gps_data_t *, int);
