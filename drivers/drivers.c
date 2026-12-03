@@ -1333,7 +1333,7 @@ const struct gps_type_t driver_isync = {
                 "111100", "111101", "111110", "111111",
             };
 #endif  // __UNUSED_DEBUG__
-        int nfrags, ifrag = 0;
+        unsigned nfrags = 0, ifrag = 0, seq_id = 0;
         unsigned nfields = 0;
         /* Maximum ength of IEC 61162 message is 79 chars.
          * But we have seen 136.
@@ -1344,9 +1344,8 @@ const struct gps_type_t driver_isync = {
         unsigned char *field[200];
         unsigned char *data, *cp;
         char buf2[1024];             // debug buffer
-        int pad;
+        unsigned pad;
         struct aivdm_context_t *ais_context;
-        // size_t u;
         size_t u;
         int i;
         unsigned csum = 0;
@@ -1508,18 +1507,53 @@ const struct gps_type_t driver_isync = {
             return 0;
         }
 
-        nfrags = atoi((char *)field[1]); // number of fragments to expect
-        ifrag = atoi((char *)field[2]);  // fragment id
+        // number of fragments to expect
+        nfrags = gpsd_atou((char *)field[1], &ok);
+        if (!ok ||
+            0 == nfrags ||
+            9 < nfrags) {
+            GPSD_LOG(LOG_INF, &session->context->errout,
+                     "AIVDM: invalid nfrags %s\n", field[1]);
+            return ONLINE_SET;
+        }
+        ifrag = gpsd_atou((char *)field[2], &ok);  // fragment id
+        if (!ok ||
+            0 == ifrag ||
+            9 < ifrag) {
+            GPSD_LOG(LOG_INF, &session->context->errout,
+                     "AIVDM: invalid ifrag %s\n", field[2]);
+            return ONLINE_SET;
+        }
+        if (1 < nfrags) {
+            seq_id = gpsd_atou((char *)field[3], &ok);
+            if (!ok ||
+                9 < seq_id) {
+                GPSD_LOG(LOG_INF, &session->context->errout,
+                         "AIVDM: invalid seq_id %s\n", field[3]);
+                return ONLINE_SET;
+            }
+        }
         data = field[5];
+        u = strnlen((const char *)field[5], 65);
+        if (65 == u) {
+            // IEC 61162-1:2007(E) says 62 max
+            GPSD_LOG(LOG_INF, &session->context->errout,
+                     "AIVDM: data field too long %s\n", field[5]);
+            return ONLINE_SET;
+        }
 
-        pad = 0;
-        if (ISDIGIT(field[6][0])) {
-            pad = field[6][0] - '0';     // number padding bits ASCII encoded
+        // number padding bits ASCII encoded
+        pad = gpsd_atou((char *)field[6], &ok);  // fragment id
+        if (!ok ||
+            5 < pad) {
+            GPSD_LOG(LOG_INF, &session->context->errout,
+                     "AIVDM: invalid pad %s\n", field[6]);
+            return ONLINE_SET;
         }
         GPSD_LOG(LOG_PROG, &session->context->errout,
-                 "AIVDM: nfrags %d ifrag %d decoded_frags %d data %s pad %d "
-                 "bitlen %zu datalen %zu\n",
-                 nfrags, ifrag, ais_context->decoded_frags, data, pad,
+                 "AIVDM: nfrags %u ifrag %u decoded_frags %u seq_id %u "
+                 "data %s pad %u bitlen %zu datalen %zu\n",
+                 nfrags, ifrag, ais_context->decoded_frags, seq_id, data, pad,
                  ais_context->bitlen, strnlen((char *)data, 256));
 
         // assemble the binary data
