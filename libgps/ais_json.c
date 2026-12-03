@@ -1,15 +1,15 @@
 /****************************************************************************
-
-NAME
-   ais_json.c - deserialize AIS JSON
-
-DESCRIPTION
-   This module uses the generic JSON parser to get data from AIS
-representations to libgps structures.
-
-This file is Copyright by the GPSD project
-SPDX-License-Identifier: BSD-2-clause
-***************************************************************************/
+ *
+ *  NAME
+ *  ais_json.c - deserialize AIS JSON
+ *
+ *  DESCRIPTION
+ *  This module uses the generic JSON parser to get data from AIS
+ *  representations to libgps structures.
+ *
+ *  This file is Copyright by the GPSD project
+ *  SPDX-License-Identifier: BSD-2-clause
+ ***************************************************************************/
 
 #include "../include/gpsd_config.h"  // must be before all includes
 
@@ -25,7 +25,7 @@ SPDX-License-Identifier: BSD-2-clause
 #include "../include/libgps.h"
 
 static void lenhex_unpack(const char *from,
-                          size_t * plen, char *to, size_t maxlen)
+                          size_t *plen, char *to, size_t maxlen)
 {
     const char *colon = strchr(from, ':');
 
@@ -47,28 +47,28 @@ int json_ais_read(const char *buf,
         {"class",          t_check,    .dflt.check = "AIS"}, \
         {"type",           t_uinteger, .addr.uinteger = &ais->type}, \
         {"device",         t_string,   .addr.string = path, \
-                                          .len = pathlen}, \
+         .len = pathlen}, \
         {"repeat",         t_uinteger, .addr.uinteger = &ais->repeat}, \
         {"scaled",         t_boolean,  .addr.boolean = &scaled, \
-                                          .dflt.boolean = false}, \
+         .dflt.boolean = false}, \
         {"mmsi",           t_uinteger, .addr.uinteger = &ais->mmsi},
 
 #define AIS_TYPE6 \
-        {"seqno",         t_uinteger,  .addr.uinteger = &ais->type6.seqno,\
-                                       .dflt.uinteger = 0},\
-        {"dest_mmsi",     t_uinteger,  .addr.uinteger = &ais->type6.dest_mmsi,\
-                                       .dflt.uinteger = 0},\
-        {"retransmit",    t_boolean,   .addr.boolean = &ais->type6.retransmit,\
-                                       .dflt.boolean = false},\
-        {"dac",           t_uinteger,  .addr.uinteger = &ais->type6.dac,\
-                                       .dflt.uinteger = 0},\
-        {"fid",           t_uinteger,  .addr.uinteger = &ais->type6.fid,\
-                                       .dflt.uinteger = 0},
+        {"seqno",         t_uinteger,  .addr.uinteger = &ais->type6.seqno, \
+         .dflt.uinteger = 0}, \
+        {"dest_mmsi",     t_uinteger,  .addr.uinteger = &ais->type6.dest_mmsi, \
+         .dflt.uinteger = 0}, \
+        {"retransmit",    t_boolean,   .addr.boolean = &ais->type6.retransmit, \
+         .dflt.boolean = false}, \
+        {"dac",           t_uinteger,  .addr.uinteger = &ais->type6.dac, \
+         .dflt.uinteger = 0}, \
+        {"fid",           t_uinteger,  .addr.uinteger = &ais->type6.fid, \
+         .dflt.uinteger = 0},
 #define AIS_TYPE8 \
-        {"dac",           t_uinteger,  .addr.uinteger = &ais->type8.dac,\
-                                       .dflt.uinteger = 0},\
-        {"fid",           t_uinteger,  .addr.uinteger = &ais->type8.fid,\
-                                       .dflt.uinteger = 0},
+        {"dac",           t_uinteger,  .addr.uinteger = &ais->type8.dac, \
+         .dflt.uinteger = 0}, \
+        {"fid",           t_uinteger,  .addr.uinteger = &ais->type8.fid, \
+         .dflt.uinteger = 0},
 
     int status;
 
@@ -105,7 +105,7 @@ int json_ais_read(const char *buf,
         }
     } else if (strstr(buf, "\"type\":5,") != NULL) {
         status = json_read_object(buf, json_ais5, endptr);
-        if (status == 0) {
+        if (0 == status) {
             // no need to set zeros, again.
             // ais->type5.month = AIS_MONTH_NOT_AVAILABLE;
             // ais->type5.day = AIS_DAY_NOT_AVAILABLE;
@@ -122,7 +122,7 @@ int json_ais_read(const char *buf,
         if (strstr(buf, "\"dac\":1,") != NULL) {
             if (strstr(buf, "\"fid\":12,") != NULL) {
                 status = json_read_object(buf, json_ais6_fid12, endptr);
-                if (status == 0) {
+                if (0 == status) {
                     // no need to set zeros, again.
                     // ais->type6.dac1fid12.lmonth = AIS_MONTH_NOT_AVAILABLE;
                     // ais->type6.dac1fid12.lday = AIS_DAY_NOT_AVAILABLE;
@@ -144,18 +144,15 @@ int json_ais_read(const char *buf,
                                  &ais->type6.dac1fid12.nminute);
                 }
                 structured = true;
-            }
-            else if (strstr(buf, "\"fid\":15,") != NULL) {
+            } else if (strstr(buf, "\"fid\":15,") != NULL) {
                 status = json_read_object(buf, json_ais6_fid15, endptr);
                 structured = true;
-            }
-            else if (strstr(buf, "\"fid\":16,") != NULL) {
+            } else if (strstr(buf, "\"fid\":16,") != NULL) {
                 status = json_read_object(buf, json_ais6_fid16, endptr);
                 structured = true;
-            }
-            else if (strstr(buf, "\"fid\":18,") != NULL) {
+            } else if (strstr(buf, "\"fid\":18,") != NULL) {
                 status = json_read_object(buf, json_ais6_fid18, endptr);
-                if (status == 0) {
+                if (0 == status) {
                     // no need to set zeros, again.
                     // ais->type6.dac1fid18.month = AIS_MONTH_NOT_AVAILABLE;
                     // ais->type6.dac1fid18.day = AIS_DAY_NOT_AVAILABLE;
@@ -168,10 +165,9 @@ int json_ais_read(const char *buf,
                                  &ais->type6.dac1fid18.minute);
                 }
                 structured = true;
-            }
-            else if (strstr(buf, "\"fid\":20,") != NULL) {
+            } else if (strstr(buf, "\"fid\":20,") != NULL) {
                 status = json_read_object(buf, json_ais6_fid20, endptr);
-                if (status == 0) {
+                if (0 == status) {
                     // no need to set zeros, again.
                     // ais->type6.dac1fid20.month = AIS_MONTH_NOT_AVAILABLE;
                     // ais->type6.dac1fid20.day = AIS_DAY_NOT_AVAILABLE;
@@ -184,14 +180,12 @@ int json_ais_read(const char *buf,
                                  &ais->type6.dac1fid20.minute);
                 }
                 structured = true;
-            }
-            else if (strstr(buf, "\"fid\":25,") != NULL) {
+            } else if (strstr(buf, "\"fid\":25,") != NULL) {
                 status = json_read_object(buf, json_ais6_fid25, endptr);
                 structured = true;
-            }
-            else if (strstr(buf, "\"fid\":28,") != NULL) {
+            } else if (strstr(buf, "\"fid\":28,") != NULL) {
                 status = json_read_object(buf, json_ais6_fid28, endptr);
-                if (status == 0) {
+                if (0 == status) {
                     // no need to set zeros, again.
                     // ais->type6.dac1fid28.month = AIS_MONTH_NOT_AVAILABLE;
                     // ais->type6.dac1fid28.day = AIS_DAY_NOT_AVAILABLE;
@@ -204,29 +198,25 @@ int json_ais_read(const char *buf,
                                  &ais->type6.dac1fid28.minute);
                 }
                 structured = true;
-            }
-            else if (strstr(buf, "\"fid\":30,") != NULL) {
+            } else if (strstr(buf, "\"fid\":30,") != NULL) {
                 status = json_read_object(buf, json_ais6_fid30, endptr);
                 structured = true;
-            }
-            else if (strstr(buf, "\"fid\":32,") != NULL ||
-                     strstr(buf, "\"fid\":14,") != NULL) {
+            } else if (strstr(buf, "\"fid\":32,") != NULL ||
+                       strstr(buf, "\"fid\":14,") != NULL) {
                 status = json_read_object(buf, json_ais6_fid32, endptr);
                 structured = true;
             }
-        }
-        else if (strstr(buf, "\"dac\":235,") != NULL ||
-                 strstr(buf, "\"dac\":250,") != NULL) {
+        } else if (strstr(buf, "\"dac\":235,") != NULL ||
+                   strstr(buf, "\"dac\":250,") != NULL) {
             if (strstr(buf, "\"fid\":10,") != NULL) {
                 status = json_read_object(buf, json_ais6_fid10, endptr);
                 structured = true;
             }
-        }
-        else if (strstr(buf, "\"dac\":200,") != NULL) {
+        } else if (strstr(buf, "\"dac\":200,") != NULL) {
             if (strstr(buf, "\"fid\":21,") != NULL) {
                 status = json_read_object(buf, json_ais6_fid21, endptr);
                 structured = true;
-                if (status == 0) {
+                if (0 == status) {
                     // no need to set zeros, again.
                     // ais->type6.dac200fid21.month = AIS_MONTH_NOT_AVAILABLE;
                     // ais->type6.dac200fid21.day = AIS_DAY_NOT_AVAILABLE;
@@ -238,11 +228,10 @@ int json_ais_read(const char *buf,
                                  &ais->type6.dac200fid21.hour,
                                  &ais->type6.dac200fid21.minute);
                 }
-            }
-            else if (strstr(buf, "\"fid\":22,") != NULL) {
+            } else if (strstr(buf, "\"fid\":22,") != NULL) {
                 status = json_read_object(buf, json_ais6_fid22, endptr);
                 structured = true;
-                if (status == 0) {
+                if (0 == status) {
                     // no need to set zeros, again.
                     // ais->type6.dac200fid22.month = AIS_MONTH_NOT_AVAILABLE;
                     // ais->type6.dac200fid22.day = AIS_DAY_NOT_AVAILABLE;
@@ -254,17 +243,17 @@ int json_ais_read(const char *buf,
                                  &ais->type6.dac200fid22.hour,
                                  &ais->type6.dac200fid22.minute);
                 }
-            }
-            else if (strstr(buf, "\"fid\":55,") != NULL) {
+            } else if (strstr(buf, "\"fid\":55,") != NULL) {
                 status = json_read_object(buf, json_ais6_fid55, endptr);
                 structured = true;
             }
         }
         if (!structured) {
             status = json_read_object(buf, json_ais6, endptr);
-            if (status == 0)
+            if (0 == status) {
                 lenhex_unpack(data, &ais->type6.bitcount,
                               ais->type6.bitdata, sizeof(ais->type6.bitdata));
+            }
         }
         ais->type6.structured = structured;
     } else if (strstr(buf, "\"type\":7,") != NULL
@@ -275,7 +264,7 @@ int json_ais_read(const char *buf,
         if (strstr(buf, "\"dac\":1,") != NULL) {
             if (strstr(buf, "\"fid\":11,") != NULL) {
                 status = json_read_object(buf, json_ais8_fid11, endptr);
-                if (status == 0) {
+                if (0 == status) {
                     // ais->type8.dac1fid11.day = AIS_DAY_NOT_AVAILABLE;
                     ais->type8.dac1fid11.hour = AIS_HOUR_NOT_AVAILABLE;
                     ais->type8.dac1fid11.minute = AIS_MINUTE_NOT_AVAILABLE;
@@ -285,10 +274,9 @@ int json_ais_read(const char *buf,
                                  &ais->type8.dac1fid11.minute);
                 }
                 structured = true;
-            }
-            else if (strstr(buf, "\"fid\":13,") != NULL) {
+            } else if (strstr(buf, "\"fid\":13,") != NULL) {
                 status = json_read_object(buf, json_ais8_fid13, endptr);
-                if (status == 0) {
+                if (0 == status) {
                     // no need to set zeros, again.
                     // ais->type8.dac1fid13.fmonth = AIS_MONTH_NOT_AVAILABLE;
                     // ais->type8.dac1fid13.fday = AIS_DAY_NOT_AVAILABLE;
@@ -311,28 +299,23 @@ int json_ais_read(const char *buf,
                                  &ais->type8.dac1fid13.tminute);
                 }
                 structured = true;
-            }
-            else if (strstr(buf, "\"fid\":15,") != NULL) {
+            } else if (strstr(buf, "\"fid\":15,") != NULL) {
                 status = json_read_object(buf, json_ais8_fid15, endptr);
                 structured = true;
-            }
-            else if (strstr(buf, "\"fid\":16,") != NULL) {
+            } else if (strstr(buf, "\"fid\":16,") != NULL) {
                 status = json_read_object(buf, json_ais8_fid16, endptr);
-                if (status == 0) {
-                        structured = true;
+                if (0 == status) {
+                    structured = true;
                 }
-            }
-            else if (strstr(buf, "\"fid\":17,") != NULL) {
+            } else if (strstr(buf, "\"fid\":17,") != NULL) {
                 status = json_read_object(buf, json_ais8_fid17, endptr);
                 structured = true;
-            }
-            else if (strstr(buf, "\"fid\":19,") != NULL) {
+            } else if (strstr(buf, "\"fid\":19,") != NULL) {
                 status = json_read_object(buf, json_ais8_fid19, endptr);
                 structured = true;
-            }
-            else if (strstr(buf, "\"fid\":23,") != NULL) {
+            } else if (strstr(buf, "\"fid\":23,") != NULL) {
                 status = json_read_object(buf, json_ais8_fid23, endptr);
-                if (status == 0) {
+                if (0 == status) {
                     // no need to set zeros, again.
                     /* ais->type8.dac200fid23.start_year =
                      *     AIS_YEAR_NOT_AVAILABLE;
@@ -340,36 +323,36 @@ int json_ais_read(const char *buf,
                      *    AIS_MONTH_NOT_AVAILABLE; */
                     // ais->type8.dac200fid23.start_day = AIS_DAY_NOT_AVAILABLE;
                     ais->type8.dac200fid23.start_hour = AIS_HOUR_NOT_AVAILABLE;
-                    ais->type8.dac200fid23.start_minute = AIS_MINUTE_NOT_AVAILABLE;
+                    ais->type8.dac200fid23.start_minute =
+                        AIS_MINUTE_NOT_AVAILABLE;
                     /* ais->type8.dac200fid23.end_year =
                      *     AIS_YEAR_NOT_AVAILABLE;
                      * ais->type8.dac200fid23.end_month =
                      *     AIS_MONTH_NOT_AVAILABLE; */
                     // ais->type8.dac200fid23.end_day = AIS_DAY_NOT_AVAILABLE;
                     ais->type8.dac200fid23.end_hour = AIS_HOUR_NOT_AVAILABLE;
-                    ais->type8.dac200fid23.end_minute = AIS_MINUTE_NOT_AVAILABLE;
+                    ais->type8.dac200fid23.end_minute =
+                        AIS_MINUTE_NOT_AVAILABLE;
                     (void)sscanf(start, "%09u-%02u-%02uT%02u:%02u",
-                             &ais->type8.dac200fid23.start_year,
-                             &ais->type8.dac200fid23.start_month,
-                             &ais->type8.dac200fid23.start_day,
-                             &ais->type8.dac200fid23.start_hour,
-                             &ais->type8.dac200fid23.start_minute);
+                                 &ais->type8.dac200fid23.start_year,
+                                 &ais->type8.dac200fid23.start_month,
+                                 &ais->type8.dac200fid23.start_day,
+                                 &ais->type8.dac200fid23.start_hour,
+                                 &ais->type8.dac200fid23.start_minute);
                     (void)sscanf(end, "%09u-%02u-%02uT%02u:%02u",
-                             &ais->type8.dac200fid23.end_year,
-                             &ais->type8.dac200fid23.end_month,
-                             &ais->type8.dac200fid23.end_day,
-                             &ais->type8.dac200fid23.end_hour,
-                             &ais->type8.dac200fid23.end_minute);
+                                 &ais->type8.dac200fid23.end_year,
+                                 &ais->type8.dac200fid23.end_month,
+                                 &ais->type8.dac200fid23.end_day,
+                                 &ais->type8.dac200fid23.end_hour,
+                                 &ais->type8.dac200fid23.end_minute);
                 }
                 structured = true;
-            }
-            else if (strstr(buf, "\"fid\":24,") != NULL) {
+            } else if (strstr(buf, "\"fid\":24,") != NULL) {
                 status = json_read_object(buf, json_ais8_fid24, endptr);
                 structured = true;
-            }
-            else if (strstr(buf, "\"fid\":27,") != NULL) {
+            } else if (strstr(buf, "\"fid\":27,") != NULL) {
                 status = json_read_object(buf, json_ais8_fid27, endptr);
-                if (status == 0) {
+                if (0 == status) {
                     // no need to set zeros, again.
                     // ais->type8.dac1fid27.month = AIS_MONTH_NOT_AVAILABLE;
                     // ais->type8.dac1fid27.day = AIS_DAY_NOT_AVAILABLE;
@@ -382,14 +365,12 @@ int json_ais_read(const char *buf,
                                  &ais->type8.dac1fid27.minute);
                 }
                 structured = true;
-            }
-            else if (strstr(buf, "\"fid\":29,") != NULL) {
+            } else if (strstr(buf, "\"fid\":29,") != NULL) {
                 status = json_read_object(buf, json_ais8_fid29, endptr);
                 structured = true;
-            }
-            else if (strstr(buf, "\"fid\":31,") != NULL) {
+            } else if (strstr(buf, "\"fid\":31,") != NULL) {
                 status = json_read_object(buf, json_ais8_fid31, endptr);
-                if (status == 0) {
+                if (0 == status) {
                     // ais->type8.dac1fid31.day = AIS_DAY_NOT_AVAILABLE;
                     ais->type8.dac1fid31.hour = AIS_HOUR_NOT_AVAILABLE;
                     ais->type8.dac1fid31.minute = AIS_MINUTE_NOT_AVAILABLE;
@@ -400,9 +381,8 @@ int json_ais_read(const char *buf,
                 }
                 structured = true;
             }
-        }
-        else if (strstr(buf, "\"dac\":200,") != NULL &&
-                 strstr(buf,"data")==NULL) {
+        } else if (strstr(buf, "\"dac\":200,") != NULL &&
+                   strstr(buf,"data") == NULL) {
             if (strstr(buf, "\"fid\":10,") != NULL) {
                 status = json_read_object(buf, json_ais8_fid10, endptr);
                 structured = true;
@@ -414,9 +394,10 @@ int json_ais_read(const char *buf,
         }
         if (!structured) {
             status = json_read_object(buf, json_ais8, endptr);
-            if (status == 0)
+            if (0 == status) {
                 lenhex_unpack(data, &ais->type8.bitcount,
                               ais->type8.bitdata, sizeof(ais->type8.bitdata));
+            }
         }
         ais->type8.structured = structured;
     } else if (strstr(buf, "\"type\":9,") != NULL) {
@@ -433,9 +414,10 @@ int json_ais_read(const char *buf,
         status = json_read_object(buf, json_ais16, endptr);
     } else if (strstr(buf, "\"type\":17,") != NULL) {
         status = json_read_object(buf, json_ais17, endptr);
-        if (status == 0)
+        if (0 == status) {
             lenhex_unpack(data, &ais->type17.bitcount,
                           ais->type17.bitdata, sizeof(ais->type17.bitdata));
+        }
     } else if (strstr(buf, "\"type\":18,") != NULL) {
         status = json_read_object(buf, json_ais18, endptr);
     } else if (strstr(buf, "\"type\":19,") != NULL) {
@@ -452,14 +434,16 @@ int json_ais_read(const char *buf,
         status = json_read_object(buf, json_ais24, endptr);
     } else if (strstr(buf, "\"type\":25,") != NULL) {
         status = json_read_object(buf, json_ais25, endptr);
-        if (status == 0)
+        if (0 == status) {
             lenhex_unpack(data, &ais->type25.bitcount,
                           ais->type25.bitdata, sizeof(ais->type25.bitdata));
+        }
     } else if (strstr(buf, "\"type\":26,") != NULL) {
         status = json_read_object(buf, json_ais26, endptr);
-        if (status == 0)
+        if (0 == status) {
             lenhex_unpack(data, &ais->type26.bitcount,
                           ais->type26.bitdata, sizeof(ais->type26.bitdata));
+        }
     } else if (strstr(buf, "\"type\":27,") != NULL) {
         status = json_read_object(buf, json_ais27, endptr);
     } else {
