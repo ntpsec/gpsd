@@ -1019,7 +1019,7 @@ static gps_mask_t processDBT(unsigned count UNUSED, char *field[],
     return mask;
 }
 
-static gps_mask_t processDPT(unsigned count UNUSED, char *field[],
+static gps_mask_t processDPT(unsigned count, char *field[],
                              struct gps_device_t *session)
 {
     /*
@@ -1033,7 +1033,7 @@ static gps_mask_t processDPT(unsigned count UNUSED, char *field[],
      * $SDDBT and $SDDPT should agree, but often don't.
      *
      */
-    double offset;
+    double offset, range = NAN;
     gps_mask_t mask = ONLINE_SET;
 
     if ('\0' == field[1][0]) {
@@ -1047,11 +1047,14 @@ static gps_mask_t processDPT(unsigned count UNUSED, char *field[],
         session->newdata.depth -= offset;
     }
     mask |= ALTITUDE_SET;
+    if (4 <= count) {
+        range = safe_atof(field[3]);
+    }
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
-             "NMEA0183: %s depth %.1f offset %s max %s\n",
+             "NMEA0183: %s depth %.1f offset %.1f range %.1f\n",
              field[0],
-             session->newdata.depth, field[2], field[3]);
+             session->newdata.depth, offset, range);
     return mask;
 }
 
@@ -3165,6 +3168,7 @@ static gps_mask_t processPASHR(unsigned count UNUSED, char *field[],
 {
     gps_mask_t mask = ONLINE_SET;
     char ts_buf[TIMESPEC_LEN];
+    bool ok = false;
 
     if ('\0' == field[1][0]) {
         GPSD_LOG(LOG_WARN, &session->context->errout,
@@ -3294,9 +3298,18 @@ static gps_mask_t processPASHR(unsigned count UNUSED, char *field[],
         session->gpsdata.skyview_time.tv_nsec = 0;
         mask |= SATELLITE_SET | USED_IS;
 
+    } else if (0 == strcmp("XMG", field[1])) {  // Exception Message
+        unsigned code = gpsd_atou(field[2], &ok);
+
+        GPSD_LOG(LOG_DATA, &session->context->errout,
+                 "NMEA0183: PASHR,XMG: code %02u desc %s\n",
+                 code, field[3]);
     } else if (0 == strcmp("T", field[3])) {   // Assume OxTS PASHR
-        //  $PASHR,HHMMSS.SSS,HHH.HH,T,RRR.RR,PPP.PP,aaa.aa,r.rrr,p.ppp,h.hhh,Q1,Q2*CS
-        // FIXME: decode OxTS $PASHR, time is wrong, breaks cycle order
+        /* the T is optional
+         *  $PASHR,HHMMSS.SSS,HHH.HH,T,RRR.RR,PPP.PP,aaa.aa,r.rrr,p.ppp,h.hhh,Q1,Q2*CS
+         * FIXME: decode OxTS $PASHR, time is wrong, breaks cycle order
+         * Novatel says 14 fields, including checksum
+         */
         if (0 == merge_hhmmss(field[1], session)) {
             // register_fractional_time(field[0], field[1], session);
             // mask |= TIME_SET; confuses cycle order
@@ -6568,7 +6581,7 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
         // Bearing & Distance to Waypoint, Great Circle
         {"BWC", NULL, 12, false, processBWC},
         {"DBT", NULL, 7,  false, processDBT},        // depth
-        {"DPT", NULL, 4,  false, processDPT},        // depth
+        {"DPT", NULL, 3,  false, processDPT},        // depth
         {"DTM", NULL, 2,  false, processDTM},        // datum
         // Command/report Prop Value, 4.10+
         {"EPV", NULL, 0,  false, NULL},
