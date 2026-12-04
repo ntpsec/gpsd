@@ -33,6 +33,11 @@
 
 #include "../include/timespec.h"
 
+#if 0    // debug
+    #undef LOG_WARN
+    #define LOG_WARN LOG_SHOUT
+#endif
+
 /*
  * byteToHex() - convert a byte to two hex chars
  *
@@ -2920,6 +2925,37 @@ static gps_mask_t processINFO(unsigned count UNUSED, char *field[],
     return ONLINE_SET;
 }
 
+static gps_mask_t processMSS(unsigned count UNUSED, char *field[],
+                             struct gps_device_t *session)
+{
+    /* MSS – MSK receiver signal status
+     * $--MSS,x.x,x.x,x.x,x.x,x*hh<CR><LF>
+     * 1 - Signal strength (SS), dB/1 µV/m
+     * 2 - Signal-to-noise ratio (SNR), dB
+     * 3 - Beacon frequency, 283,5 – 325,0 kHz
+     * 4 - Beacon bit rate (25, 50, 100, 200) bits/s
+     * 5 - Channel number
+     * *hh          mandatory nmea_checksum
+     */
+    gps_mask_t mask = ONLINE_SET;
+    bool ok = false;
+
+    double ss = safe_atof(field[1]);
+    double snr = safe_atof(field[2]);
+    double freq = safe_atof(field[3]);
+    unsigned rate = gpsd_atou(field[4], &ok);
+    unsigned chan = gpsd_atou(field[5], &ok);
+    if (!ok ||
+        0 == chan) {
+        chan = 1;
+    }
+
+    GPSD_LOG(LOG_PROG, &session->context->errout,
+             "NMEA0183: %s ss %.1f snr %.1f ss %.1f rate %u chan %u\n",
+             field[0], ss, snr, freq, rate, chan);
+    return mask;
+}
+
 static gps_mask_t processMTW(unsigned count UNUSED, char *field[],
                              struct gps_device_t *session)
 {
@@ -3106,7 +3142,7 @@ static gps_mask_t processPDTINFO(unsigned count UNUSED, char *field[],
                    "SW %s,HW %s",
                    field[4], field[3]);
 
-    GPSD_LOG(LOG_WARN, &session->context->errout,
+    GPSD_LOG(LOG_INF, &session->context->errout,
              "NMEA0183: PDTINFO: subtype %s subtype1 %s\n",
              session->subtype, session->subtype1);
 
@@ -3130,7 +3166,10 @@ static gps_mask_t processPASHR(unsigned count UNUSED, char *field[],
     gps_mask_t mask = ONLINE_SET;
     char ts_buf[TIMESPEC_LEN];
 
-    if (0 == strcmp("ACK", field[1])) {
+    if ('\0' == field[1][0]) {
+        GPSD_LOG(LOG_WARN, &session->context->errout,
+                 "NMEA0183: PASHR missing type.\n");
+    } else if (0 == strcmp("ACK", field[1])) {
         // ACK
         GPSD_LOG(LOG_DATA, &session->context->errout, "NMEA0183: PASHR,ACK\n");
         return ONLINE_SET;
@@ -3271,6 +3310,9 @@ static gps_mask_t processPASHR(unsigned count UNUSED, char *field[],
                  "NMEA0183: PASHR (OxTS) time %s, heading %lf.\n",
                  timespec_str(&session->newdata.time, ts_buf, sizeof(ts_buf)),
                  session->gpsdata.attitude.heading);
+    } else {
+        GPSD_LOG(LOG_WARN, &session->context->errout,
+                 "NMEA0183: PASHR unknown type %s\n", field[1]);
     }
     return mask;
 }
@@ -3427,16 +3469,23 @@ static gps_mask_t processPERCGPctr(unsigned count UNUSED, char *field[],
  * Enabled via command: $PERC,GPdbg,1*43
  * Provides real-time satellite tracking status beyond standard GPGSV.
  */
-static gps_mask_t processPERCGPdbg(unsigned count UNUSED, char *field[],
+static gps_mask_t processPERCGPdbg(unsigned count, char *field[],
                                    struct gps_device_t *session)
 {
     gps_mask_t mask = ONLINE_SET;
-    int type, page_count, page_num, i;
+    unsigned type, page_count, page_num, i;
+    bool ok = false;
 
     // field[0]="PERC", field[1]="GPdbg", data starts at field[2]
-    type = atoi(field[2]);
+    type = gpsd_atou(field[2], &ok);
 
     if (type == 1) {
+        if (19 != count) {
+            GPSD_LOG(LOG_WARN, &session->context->errout,
+                     "NMEA0183: %.10s: %.80s need 19, got %u fields\n",
+                     field[0], field[1], count);
+            return mask;
+        }
         // Satellite tracking debug
         page_count = atoi(field[3]);
         page_num = atoi(field[4]);
@@ -3495,8 +3544,8 @@ static gps_mask_t processPERCGPdbg(unsigned count UNUSED, char *field[],
                  counter);
     } else {
         GPSD_LOG(LOG_WARN, &session->context->errout,
-                 "NMEA0183: PERC,GPdbg: unknown type=%d\n",
-                 type);
+                 "NMEA0183: PERC,GPdbg: unknown type=%u count %u\n",
+                 type, count);
     }
 
     // Debug data is logged but not stored in gps_data_t API structures.
@@ -6448,7 +6497,7 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
         // 2nd field to match, as is $PSTI,030
         char *name1;
         // minimum number of fields required to parse
-        int nf;
+        unsigned nf;
         bool cycle_continue;                      // cycle continuer?
         nmea_decoder decoder;
     } nmea_phrase[NMEA_NUM] = {
@@ -6460,7 +6509,7 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
         // Ericsson control/heartbeat
         {"PERC", "GPctr", 6, false, processPERCGPctr},
         // Ericsson debug output
-        {"PERC", "GPdbg", 19, false, processPERCGPdbg},
+        {"PERC", "GPdbg", 12, false, processPERCGPdbg},
         // Ericsson oscillator phase/freq
         {"PERC", "GPppf", 5, false, processPERCGPppf},
         // Ericsson GPS time reference
@@ -6559,7 +6608,7 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
         {"MLA", NULL, 0,  false, NULL},              // GLONASS Almana Data
         // Man Overboard, NMEA 4.10+
         {"MOB", NULL, 0,  false, NULL},
-        {"MSS", NULL, 0,  false, NULL},              // beacon receiver status
+        {"MSS", NULL, 6,  false, processMSS},        // beacon receiver status
         {"MTW", NULL, 3,  false, processMTW},        // Water Temperature
         {"MWD", NULL, 0,  false, processMWD},        // Wind Direction and Speed
         {"MWV", NULL, 0,  false, processMWV},        // Wind Speed and Angle
@@ -6788,7 +6837,8 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
 
     unsigned count;
     gps_mask_t mask = 0;
-    unsigned i, thistag = 0, lasttag;
+    unsigned thistag = 0, lasttag;
+    unsigned u;
     char *p, *e;
     char ts_buf1[TIMESPEC_LEN];
     char ts_buf2[TIMESPEC_LEN];
@@ -6932,8 +6982,8 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
         count = NMEA_MAX_FLD;
     } else {
         // point remaining fields at empty string, just in case
-        for (i = count; i < NMEA_MAX_FLD; i++) {
-            session->nmea.field[i] = "";
+        for (u = count; u < NMEA_MAX_FLD; u++) {
+            session->nmea.field[u] = "";
         }
     }
 
@@ -6949,12 +6999,12 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
 #endif // __UNUSED
 
     // dispatch on field zero, the sentence tag
-    for (i = 0; i < NMEA_NUM; ++i) {
+    for (u = 0; u < NMEA_NUM; u++) {
         char *s = session->nmea.field[0];
 
         // CODACY #350416, wants explicit numeric end check
-        if ((NMEA_NUM - 1) <= i ||
-            NULL == nmea_phrase[i].name) {
+        if ((NMEA_NUM - 1) <= u ||
+            NULL == nmea_phrase[u].name) {
             mask = ONLINE_SET;
             GPSD_LOG(LOG_DATA, &session->context->errout,
                      "NMEA0183: Unknown sentence type %s\n",
@@ -6962,46 +7012,46 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
             break;
         }
         // strnlen() to shut up codacy
-        if (3 == strnlen(nmea_phrase[i].name, 4) &&
+        if (3 == strnlen(nmea_phrase[u].name, 4) &&
             !skytraq_sti) {
             // $STI is special
             s += 2;             // skip talker ID
         }
-        if (0 != strcmp(nmea_phrase[i].name, s)) {
+        if (0 != strcmp(nmea_phrase[u].name, s)) {
             // no match
             continue;
         }
-        if (NULL != nmea_phrase[i].name1 &&
-            0 != strcmp(nmea_phrase[i].name1, session->nmea.field[1])) {
+        if (NULL != nmea_phrase[u].name1 &&
+            0 != strcmp(nmea_phrase[u].name1, session->nmea.field[1])) {
             // no match on field 2.  As in $PSTI,030,
             continue;
         }
         // got a match
-        if (NULL == nmea_phrase[i].decoder) {
+        if (NULL == nmea_phrase[u].decoder) {
             // no decoder for this sentence
             mask = ONLINE_SET;
-            GPSD_LOG(LOG_DATA, &session->context->errout,
+            GPSD_LOG(LOG_WARN, &session->context->errout,
                      "NMEA0183: No decoder for sentence type %s\n",
                      session->nmea.field[0]);
             break;
         }
-        if (count < (unsigned)nmea_phrase[i].nf) {
+        if (count < nmea_phrase[u].nf) {
             // sentence too short
             mask = ONLINE_SET;
-            GPSD_LOG(LOG_DATA, &session->context->errout,
-                     "NMEA0183: Sentence %s too short\n",
-                     session->nmea.field[0]);
+            GPSD_LOG(LOG_WARN, &session->context->errout,
+                     "NMEA0183: Sentence %s too short, count %u, need %d\n",
+                     session->nmea.field[0], count, nmea_phrase[u].nf);
             break;
         }
-        mask = (nmea_phrase[i].decoder)(count, session->nmea.field,
+        mask = (nmea_phrase[u].decoder)(count, session->nmea.field,
                                         session);
-        session->nmea.cycle_continue = nmea_phrase[i].cycle_continue;
+        session->nmea.cycle_continue = nmea_phrase[u].cycle_continue;
         /*
          * Must force this to be nz, as we're going to rely on a zero
          * value to mean "no previous tag" later.
          */
         // FIXME: this fails on Skytrak, $PSTI,xx, many different xx
-        thistag = i + 1;
+        thistag = u + 1;
         break;
     }
 
@@ -7133,7 +7183,7 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
          session->nmea.cycle_continue) &&
         (true == session->nmea.cycle_enders[thistag]) &&
         !session->nmea.gsx_more) {
-        if (NULL == nmea_phrase[i].name1) {
+        if (NULL == nmea_phrase[u].name1) {
             GPSD_LOG(LOG_PROG, &session->context->errout,
                      "NMEA0183: %s ends a reporting cycle.\n",
                      session->nmea.field[0]);
