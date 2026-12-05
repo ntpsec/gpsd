@@ -911,6 +911,30 @@ static int nmeaid_to_prn(char *talker, int nmea_satnum,
 *
 **************************************************************************/
 
+static gps_mask_t processAAM(unsigned count UNUSED, char *field[],
+                            struct gps_device_t *session)
+{
+    /*
+     * $--AAM, A, A,x.x, N, c--c*hh<CR><LF>
+     *
+     * 1 - A = arrival circle entered; V = not entered
+     * 2 - A = perpendicular passed at waypoint; V = not passed
+     * 3 - Arrival circle radius
+     * 4 - N, nautical miles
+     * 5 - Waypoint ID
+     */
+    gps_mask_t mask = ONLINE_SET;
+    double radius = safe_atof(field[4]);
+
+    GPSD_LOG(LOG_DATA, &session->context->errout,
+             "NMEA0183: %s: %sarrived, %spassed radius %.1f\n",
+             field[0],
+             'A' == field[1][0] ? "" : "not ",
+             'A' == field[2][0] ? "" : "not ",
+             radius);
+    return mask;
+}
+
 static gps_mask_t processACCURACY(unsigned count UNUSED, char *field[],
                                   struct gps_device_t *session)
 {
@@ -5573,7 +5597,7 @@ static gps_mask_t processPSTMCPU(unsigned count UNUSED, char *field[],
 
 /* decoce $PSTMANTENNASTATUS antenna status
  * Private STM
- * Also used bysome Quectel.
+ * Also used by some Quectel.
  * Present in ST Teseo liv4f
  *
  */
@@ -5625,10 +5649,12 @@ static gps_mask_t processPSTMANTENNASTATUS(unsigned count UNUSED,
     };
 
     gps_mask_t mask = ONLINE_SET;
-    int ant_status = atoi(field[1]);
-    int op_mode = atoi(field[2]);
-    int rf_path = atoi(field[3]);
-    int pwr_switch = atoi(field[4]);
+    bool ok = false;
+    bool op_ok = false;
+    unsigned ant_status = gpsd_atou(field[1], &ok);
+    unsigned op_mode = gpsd_atou(field[2], &op_ok);
+    unsigned rf_path = gpsd_atou(field[3], &ok);
+    unsigned pwr_switch = gpsd_atou(field[4], &ok);
 
     switch (ant_status) {
     case 0:
@@ -5642,8 +5668,9 @@ static gps_mask_t processPSTMANTENNASTATUS(unsigned count UNUSED,
         break;
     default:
         session->newdata.ant_stat = ANT_UNK;
-        GPSD_LOG(LOG_PROG, &session->context->errout,
-                 "NMEA0183: ant_stat: UNKNOWN(%d)\n", ant_status);
+        GPSD_LOG(LOG_WARN, &session->context->errout,
+                 "NMEA0183: %s: ant_stat: invalid %u\n",
+                field[0],  ant_status);
         break;
     }
 
@@ -5651,7 +5678,7 @@ static gps_mask_t processPSTMANTENNASTATUS(unsigned count UNUSED,
         mask |= STATUS_SET;
     }
 
-    if (0 > op_mode ||
+    if (!op_ok ||
         1 < op_mode) {
         GPSD_LOG(LOG_WARN, &session->context->errout,
                  "NMEA0183: malformed PSTMANTENNASTATUS op_mode: %s\n",
@@ -5659,12 +5686,12 @@ static gps_mask_t processPSTMANTENNASTATUS(unsigned count UNUSED,
     }
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
-             "NMEA0183: PSTMANTENNASTATUS ant_status:%d op_mode:%d "
-             "rf_path:%d pwr_switch:%d\n",
+             "NMEA0183: PSTMANTENNASTATUS ant_status:%u op_mode:%u "
+             "rf_path:%u pwr_switch:%u\n",
              ant_status, op_mode, rf_path, pwr_switch);
     GPSD_LOG(LOG_IO, &session->context->errout,
-             "NMEA0183: PSTMANTENNASTATUS ant_status:%s(%d) op_mode:%s(%d) "
-             "rf_path:%s(%d) pwer_switch:%s(%d)\n",
+             "NMEA0183: PSTMANTENNASTATUS ant_status:%s(%u) op_mode:%s(%u) "
+             "rf_path:%s(%u) pwer_switch:%s(%u)\n",
              val2str(session->newdata.ant_stat, vant_status),
              session->newdata.ant_stat,
              val2str(op_mode, vop_mode), op_mode,
@@ -6669,7 +6696,7 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
          *    infinite loop.
          */
         // ignore Waypoint Arrival Alarm
-        {"AAM", NULL, 0,  false, NULL},
+        {"AAM", NULL, 0,  false, processAAM},
         {"ACCURACY", NULL, 1,  true, processACCURACY},
         {"ACN", NULL, 0,  false, NULL},              // Alert Command, 4.10+
         {"ALC", NULL, 0,  false, NULL},              // Cyclic Alert List, 4.10+
@@ -6859,7 +6886,7 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
         {"PSTM", NULL, 0, false, NULL},
         // STM messages
         {"PSTMCPU", NULL, 4, false, processPSTMCPU},
-        {"PSTMANTENNASTATUS", NULL, 4, false, processPSTMANTENNASTATUS},
+        {"PSTMANTENNASTATUS", NULL, 5, false, processPSTMANTENNASTATUS},
         {"PSTMVER", NULL, 1, false, processPSTMVER},
 
         /* Kongsberg Seatex AS. Seapath 320
