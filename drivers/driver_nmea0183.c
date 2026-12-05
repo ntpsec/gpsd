@@ -3486,74 +3486,123 @@ static gps_mask_t processPERCGPdbg(unsigned count, char *field[],
                                    struct gps_device_t *session)
 {
     gps_mask_t mask = ONLINE_SET;
-    unsigned type, page_count, page_num, i;
+    unsigned type, page_count, page_num, u;
     bool ok = false;
 
     // field[0]="PERC", field[1]="GPdbg", data starts at field[2]
     type = gpsd_atou(field[2], &ok);
 
-    if (type == 1) {
-        if (19 != count) {
+    if (1 == type) {
+        unsigned expected = 12;
+
+        // Satellite tracking debug
+        page_count = gpsd_atou(field[3], &ok);
+        if (!ok) {
             GPSD_LOG(LOG_WARN, &session->context->errout,
-                     "NMEA0183: %.10s: %.80s need 19, got %u fields\n",
-                     field[0], field[1], count);
+                     "NMEA0183: %.10s,%.10s type 1 invalid page count %s\n",
+                     field[0], field[1], field[3]);
             return mask;
         }
-        // Satellite tracking debug
-        page_count = atoi(field[3]);
-        page_num = atoi(field[4]);
+        page_num = strtoul(field[4], NULL, 16);   // ms
+        if (!ok) {
+            GPSD_LOG(LOG_WARN, &session->context->errout,
+                     "NMEA0183: %.10s,%.80s type 1 invalid page number %s\n",
+                     field[0], field[1], field[4]);
+            return mask;
+        }
 
-        if (page_num == 10) {
+        if (10 == page_num) {
+            expected = 19;
+        } else if (2047 == page_num) {
+            expected = 14;
+        }
+        if (expected > count) {
+            GPSD_LOG(LOG_WARN, &session->context->errout,
+                     "NMEA0183: %.10s,%.80s type 1 got %u fields "
+                     "expected %u\n",
+                     field[0], field[1], count, expected);
+            return mask;
+        }
+        if (10 == page_num) {
             // Page 10: Special format with timing/phase data
-            // field[5]=bitmask (hex), field[6+]=timing fields
+            // As of December 2026, no sample of this.
+            unsigned flags = (unsigned)strtol(field[3], NULL, 16);
+            unsigned sats_used = gpsd_atou(field[5], &ok);
+            unsigned sats_seen = gpsd_atou(field[6], &ok);
+            unsigned fix_type = gpsd_atou(field[7], &ok);
+            unsigned rtk_status = gpsd_atou(field[8], &ok);
+            unsigned err = gpsd_atou(field[9], &ok);
+            double temp1 = safe_atof(field[15]);
+            double temp2 = safe_atof(field[16]);
+            unsigned fault = (unsigned)strtol(field[17], NULL, 16);
             GPSD_LOG(LOG_DATA, &session->context->errout,
-                     "NMEA0183: PERC,GPdbg: type=1 page=%d/%d bitmask=%s "
-                     "timing=[%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s]\n",
-                     page_num, page_count, field[5],
-                     field[6], field[7], field[8], field[9], field[10],
-                     field[11], field[12], field[13], field[14], field[15],
-                     field[16], field[17], field[18], field[19]);
+                     "NMEA0183: PERC,GPdbg: type=1 page=%u/%u flags x%04x "
+                     "used %u seen %u fix_type %u rtk_status %u err %u "
+                     "timing [%s,%s] state [%s,%s] "
+                     "sensors [%s,%s] temp1 %.1f temp2 %.1f fault x%x\n",
+                     page_num, page_count, flags,
+                     sats_used, sats_seen, fix_type, rtk_status, err,
+                     field[9], field[10], field[11], field[12],
+                     field[13], field[14], temp1, temp2, fault);
+        } else if (2047 == page_num) {
+            // Page 2047: Special format Receiver Telemetry Summery
+            unsigned sats_used = gpsd_atou(field[5], &ok);
+            unsigned sats_seen = gpsd_atou(field[6], &ok);
+            unsigned pps1 = gpsd_atou(field[7], &ok);
+            unsigned pps2 = gpsd_atou(field[8], &ok);
+            GPSD_LOG(LOG_DATA, &session->context->errout,
+                     "NMEA0183: PERC,GPdbg: type=1 page=%u/%u "
+                     "used %u seen %u pps1 %u pps2 %u "
+                     "[%s,%s,%s,%s,%s,%s,%s]\n",
+                     page_num, page_count,
+                     sats_used, sats_seen, pps1, pps2,
+                     field[9], field[10], field[11], field[12],
+                     field[13], field[14], field[15]);
         } else {
-            // Pages 1-3: Satellite tracking data
-            // Format: PRN(3)+SNR(2)+Status(2) = 7 digits per satellite
-            // Count non-empty satellite fields
+            /* Pages 1-3: Satellite tracking data
+             * Format: PRN(3)+SNR(2)+Status(2) = 7 digits per satellite
+             *  status 0 = healthy/used, 1 == tracked/not used,
+             *  5 = not-tracked or used
+             * Count non-empty satellite fields
+             */
             int sv_count = 0;
-            for (i = 5; i < NMEA_MAX_FLD && field[i][0] != '\0'; i++) {
+            for (u = 5; u < NMEA_MAX_FLD && field[u][0] != '\0'; u++) {
                 sv_count++;
             }
 
             GPSD_LOG(LOG_DATA, &session->context->errout,
-                     "NMEA0183: PERC,GPdbg: type=1 page=%d/%d sv_count=%d\n",
+                     "NMEA0183: PERC,GPdbg: type 1 page %u/%u sv_count %d\n",
                      page_num, page_count, sv_count);
 
             // Log individual satellites (up to 7 per page)
             // FIXME: save them in skyview[]
-            for (i = 5; i < 5 + 7 && field[i][0] != '\0'; i++) {
-                int prn = 0, snr = 0, status = 0;
-                if (7 <= strnlen(field[i], 8)) {
+            for (u = 5; u < 5 + 7 && field[u][0] != '\0'; u++) {
+                unsigned prn = 0, snr = 0, status = 0;
+                if (7 <= strnlen(field[u], 8)) {
                     // Parse PPPSSXX format
                     char prn_str[4], snr_str[3], status_str[3];
 
-                    strlcpy(prn_str, field[i], sizeof(prn_str));
-                    strlcpy(snr_str, field[i] + 3, sizeof(snr_str));
-                    strlcpy(status_str, field[i] + 5, sizeof(status_str));
+                    strlcpy(prn_str, field[u], sizeof(prn_str));
+                    strlcpy(snr_str, field[u] + 3, sizeof(snr_str));
+                    strlcpy(status_str, field[u] + 5, sizeof(status_str));
 
-                    prn = atoi(prn_str);
-                    snr = atoi(snr_str);
-                    status = (int)strtol(status_str, NULL, 16);
+                    prn = gpsd_atou(prn_str, &ok);
+                    snr = gpsd_atou(snr_str, &ok);
+                    status = (unsigned)strtol(status_str, NULL, 16);
 
                     GPSD_LOG(LOG_DATA, &session->context->errout,
-                             "NMEA0183: PERC,GPdbg:   sv%d: PRN=%d SNR=%d "
-                             "status=0x%02x\n",
-                             i - 4, prn, snr, status);
+                             "NMEA0183: PERC,GPdbg: sv%u: PRN %02u SNR %02u "
+                             "status x%02x (%s)\n",
+                             u - 4, prn, snr, status,
+                             0 == status ? "used" : "");
                 }
             }
         }
-    } else if (type == 2) {
-        // Status counter debug
+    } else if (2 == type) {
+        // Status counter debug.  As of Dec 2026, no samples
         int counter = atoi(field[3]);
         GPSD_LOG(LOG_DATA, &session->context->errout,
-                 "NMEA0183: PERC,GPdbg: type=2 counter=%d\n",
+                 "NMEA0183: PERC,GPdbg: type 2 counter %d\n",
                  counter);
     } else {
         GPSD_LOG(LOG_WARN, &session->context->errout,
@@ -3625,8 +3674,9 @@ static gps_mask_t processPERCGPppf(unsigned count UNUSED, char *field[],
  *
  * Field 1: tow_sec - GPS Time of Week in seconds (0-604799)
  * Field 2: gps_week - GPS week number
- * Field 3: param - Constant parameter (always 00050, likely cable delay in ns)
+ * Field 3: delay - Cable delay in ns)
  * Field 4: sv_count - Number of satellites used in solution
+ *                     Or leap secconds?
  * Field 5: pps_flag - PPS quality indicator (0=OK/locked, 3=not locked)
  * Field 6: reserved - Reserved field (always 0)
  *
@@ -3637,8 +3687,8 @@ static gps_mask_t processPERCGPppr(unsigned count UNUSED, char *field[],
                                    struct gps_device_t *session)
 {
     gps_mask_t mask = ONLINE_SET;
-    unsigned int tow_sec, gps_week, param, sv_count, pps_flag, reserved;
     timespec_t ts_tow;
+    bool ok = false;
 
     static const struct vlist_t vpercgpppr_pps[] = {
         {0, "locked"},
@@ -3647,18 +3697,18 @@ static gps_mask_t processPERCGPppr(unsigned count UNUSED, char *field[],
     };
 
     // field[0]="PERC", field[1]="GPppr", data starts at field[2]
-    tow_sec = atoi(field[2]);
-    gps_week = atoi(field[3]);
-    param = atoi(field[4]);
-    sv_count = atoi(field[5]);
-    pps_flag = atoi(field[6]);
+    unsigned tow_sec = gpsd_atou(field[2], &ok);
+    unsigned gps_week = gpsd_atou(field[3], &ok);
+    unsigned delay = gpsd_atou(field[4], &ok);
+    unsigned sv_count = gpsd_atou(field[5], &ok);
+    unsigned pps_flag = gpsd_atou(field[6], &ok);
     // field[7] is reserved (always 0)
-    reserved = atoi(field[7]);
+    unsigned reserved = gpsd_atou(field[7], &ok);
 
     GPSD_LOG(LOG_DATA, &session->context->errout,
-             "NMEA0183: PERC,GPppr: week=%u tow=%u param=%u sats=%u "
-             "pps_flag=%s reserved=%d(%u)\n",
-             gps_week, tow_sec, param, sv_count,
+             "NMEA0183: PERC,GPppr: week %u tow %u delay %u sats %u "
+             "pps_flag %s(%d) reserved %u\n",
+             gps_week, tow_sec, delay, sv_count,
              val2str(pps_flag, vpercgpppr_pps), pps_flag, reserved);
 
     // Convert GPS week + TOW to Unix timestamp
@@ -3674,7 +3724,7 @@ static gps_mask_t processPERCGPppr(unsigned count UNUSED, char *field[],
     /* Cable delay parameter (constant 50ns on GRU 04??)
      * Logged for reference - no suitable API field for cable delay */
     GPSD_LOG(LOG_DATA, &session->context->errout,
-             "NMEA0183: Cable delay compensation: %u\n", param);
+             "NMEA0183: Cable delay compensation: %u\n", delay);
 
     // Save PPS lock status to oscillator structure
     // pps_flag: 0 = locked/OK, 3 = not locked
@@ -3885,7 +3935,7 @@ static gps_mask_t processPTNLRNM(unsigned count UNUSED, char *field[],
  * $PTNLRBA,<status>,<flag>*XX
  *
  * Field 1: status - Antenna status (1=OK, 0=fault)
- * Field 2: flag - Additional status flag
+ * Field 2: fault - Hardware status flag
  *
  * Monitors antenna connection health. Important for timing applications
  * as antenna problems directly affect signal quality and position accuracy.
@@ -3894,7 +3944,7 @@ static gps_mask_t processPTNLRBA(unsigned count UNUSED, char *field[],
                                  struct gps_device_t *session)
 {
     gps_mask_t mask = ONLINE_SET;
-    int status, flag;
+    bool ok = false, ok1 = false;
 
     static const struct vlist_t vptnlrba_status[] = {
         {0, "Fault"},
@@ -3903,12 +3953,12 @@ static gps_mask_t processPTNLRBA(unsigned count UNUSED, char *field[],
     };
 
     // field[0]="PTNLRBA", data starts at field[1]
-    status = atoi(field[1]);
-    flag = atoi(field[2]);
+    unsigned status = gpsd_atou(field[1], &ok);
+    unsigned faults = gpsd_atou(field[2], &ok1);
 
     GPSD_LOG(LOG_DATA, &session->context->errout,
-             "NMEA0183: PTNLRBA: antenna_status=%s(%d) flag=%d\n",
-             val2str(status, vptnlrba_status), status, flag);
+             "NMEA0183: PTNLRBA: antenna_status=%s(%u) faults %u\n",
+             val2str(status, vptnlrba_status), status, faults);
 
     // Save antenna status to fix structure
     if (1 == status) {
@@ -5694,6 +5744,59 @@ static gps_mask_t processPSTMVER(unsigned count UNUSED, char *field[],
 }
 
 // Recommend Minimum Course Specific GPS/TRANSIT Data
+static gps_mask_t processRMB(unsigned count UNUSED, char *field[],
+                             struct gps_device_t *session)
+{
+
+    /*
+     *--RMB, A, x.x, a, c--c, c--c, llll.ll, a, yyyyy.yy,a,x.x, x.x,
+     *    x.x, A, a *hh<CR><LF>
+     *  1 - Status, A = data valid V = warning
+     *  2 - Cross track error  nautical miles
+     *  3 - Direction to steer L/R
+     *  4 - Origin waypoint ID
+     *  5 - Destination waypoint ID
+     *  6 - Destination waypoint latitude, N/S
+     *  7 - Destination waypoint longitude, E/W
+     *  8 - Range to destination, nautical miles
+     *  9 - Bearing to destination, degrees true
+     *  10 - Destination closing velocity, knots
+     *  11 - Arrival status
+     *       A = arrival circle, entered or passed V = not entered or passed
+     *  12 - Status
+     *  13 - Mode indicator
+    */
+
+    gps_mask_t mask = ONLINE_SET;
+    char status = field[2][0];
+
+    /* NMEA says only A, and V are valid
+     */
+    switch (status) {
+    default:
+        FALLTHROUGH
+    case 'V':
+        // Invalid
+        status = 'V';   // treat missing as bad
+        break;
+    case 'A':
+        // Valid Data
+        if (0 == do_lat_lon(&field[6], &session->newdata)) {
+        }
+        break;
+    }
+
+    GPSD_LOG(LOG_PROG, &session->context->errout,
+             "NMEA0183: %s: Origin %s  Dest: %s lat %.2f lon %.2f "
+             "status %c\n",
+             field[0], field[4], field[5],
+             session->newdata.latitude,
+             session->newdata.longitude,
+             status);
+    return mask;
+}
+
+// Recommend Minimum Course Specific GPS/TRANSIT Data
 static gps_mask_t processRMC(unsigned count, char *field[],
                              struct gps_device_t *session)
 {
@@ -6802,8 +6905,8 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
         // Return Link Message, NMEA 4.10+
         {"RLM", NULL, 0, false, NULL},
         // ignore Recommended Minimum Navigation Info, waypoint
-        {"RMB", NULL, 0,  false, NULL},              // Recommended Min Nav Info
-        {"RMC", NULL, 8,  false, processRMC},        // Recommended Minimum Data
+        {"RMB", NULL, 13, false, processRMB},        // Recommended Min Nav Info
+        {"RMC", NULL, 8,  false, processRMC},        // Recommended Min Data
         {"ROT", NULL, 3,  false, processROT},        // Rate of Turn
         {"RPM", NULL, 0,  false, NULL},              // ignore Revolutions
         {"RRT", NULL, 0, false, NULL},               // Report Route Transfer,
