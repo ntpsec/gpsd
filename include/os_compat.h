@@ -135,6 +135,57 @@ int os_daemon(int nochdir, int noclose);
 
 #endif  // !HAVE_STPNCPY
 
+#ifndef HAVE_STPSCPY
+
+#include <errno.h>       // for E2BIG
+#include <sys/types.h>   // for ssize_t
+
+/*
+ * Simplified strscpy() implementation.
+ * Originally froma linux kernel:: tools/testing/selftests/bpf/bpf_util.h
+ *
+ * Linux man page for strlcpy() says:
+ *
+ * "These functions are vulnerable to denial of service (DoS) attacks,
+ * since they read the entire source string."
+ *
+ * "strscpy(9) is a better function for copying with truncation, as it
+ * doesn’t have that issue.  It’s not provided by libc, so users
+ * should write their own implementation.
+ *
+ * And it returns the real size really copied, or -E2BIG
+ */
+static inline ssize_t strscpy(char *dest, const char *src, size_t count)
+{
+    long res = 0;
+
+    if (0 == count) {
+        return -E2BIG;
+    }
+
+    while (1 < count) {
+        char c;
+
+        c = src[res];
+        dest[res] = c;
+        if (!c) {
+            // Got NUL
+            return res;
+        }
+        res++;
+        count--;
+    }
+
+    // Force NUL-termination.
+    dest[res] = '\0';
+
+    // Return -E2BIG if the source didn't stop
+    return src[res] ? -E2BIG : res;
+}
+
+
+#endif // !HAVE_STPSCPY
+
 // Provide missing signal numbers for non-POSIX builds
 
 #ifndef SIGHUP
