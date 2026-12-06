@@ -3605,39 +3605,42 @@ static gps_mask_t processPERCGPdbg(unsigned count, char *field[],
              * Format: PRN(3)+SNR(2)+Status(2) = 7 digits per satellite
              *  status 0 = healthy/used, 1 == tracked/not used,
              *  5 = not-tracked or used
-             * Count non-empty satellite fields
              */
-            int sv_count = 0;
-            for (u = 5; u < NMEA_MAX_FLD && field[u][0] != '\0'; u++) {
-                sv_count++;
-            }
 
             GPSD_LOG(LOG_DATA, &session->context->errout,
-                     "NMEA0183: PERC,GPdbg: type 1 page %u/%u sv_count %d\n",
-                     page_num, page_count, sv_count);
+                     "NMEA0183: PERC,GPdbg: type 1 page %u/%u count %u\n",
+                     page_num, page_count, count);
 
-            // Log individual satellites (up to 7 per page)
+            /* Log individual satellites (up to 7 per page)
+             * In practice we see varying numbers up to 7 */
             // FIXME: save them in skyview[]
-            for (u = 5; u < 5 + 7 && field[u][0] != '\0'; u++) {
+            for (u = 5; u < count && field[u][0] != '\0'; u++) {
                 unsigned prn = 0, snr = 0, status = 0;
-                if (7 <= strnlen(field[u], 8)) {
-                    // Parse PPPSSXX format
-                    char prn_str[4], snr_str[3], status_str[3];
+                char prn_str[4], snr_str[3];
 
-                    strlcpy(prn_str, field[u], sizeof(prn_str));
-                    strlcpy(snr_str, field[u] + 3, sizeof(snr_str));
-                    strlcpy(status_str, field[u] + 5, sizeof(status_str));
-
-                    prn = gpsd_atou(prn_str, &ok);
-                    snr = gpsd_atou(snr_str, &ok);
-                    status = (unsigned)strtol(status_str, NULL, 16);
-
-                    GPSD_LOG(LOG_DATA, &session->context->errout,
-                             "NMEA0183: PERC,GPdbg: sv%u: PRN %02u SNR %02u "
-                             "status x%02x (%s)\n",
-                             u - 4, prn, snr, status,
-                             0 == status ? "used" : "");
+                // Parse PPPSSXX format
+                if (7 != strnlen(field[u], 8)) {
+                    continue;
                 }
+
+                (void)strlcpy(prn_str, field[u], sizeof(prn_str));
+                (void)strlcpy(snr_str, field[u] + 3, sizeof(snr_str));
+
+                prn = gpsd_atou(prn_str, &ok);
+                if (!ok) {
+                    continue;
+                }
+                snr = gpsd_atou(snr_str, &ok);
+                if (!ok) {
+                    continue;
+                }
+                status = (unsigned)strtol(field[u] + 5, NULL, 16);
+
+                GPSD_LOG(LOG_DATA, &session->context->errout,
+                         "NMEA0183: PERC,GPdbg: sv%u: PRN %02u SNR %02u "
+                         "status x%02x (%s)\n",
+                         u - 4, prn, snr, status,
+                         0 == status ? "used" : "");
             }
         }
     } else if (2 == type) {
