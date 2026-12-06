@@ -12,6 +12,18 @@
  * So every firmware seems to have a different opinion on how
  * to implement the messages.
  *
+ * Update: In 2020, SCOTUS rule ruled documents incorporated into U.S.
+ *         regulations and having the full force of law can not be
+ *         copyrighted. --
+ *         Georgia vs Public Resource.Org, Inc.  (590 U.S. 295)(2020)
+ *
+ * IEC 61162-1:2007, and other IEC documents, are available here:
+ *   https://law.resource.org/pub/us/cfr/ibr/inc/iec/
+ *
+ * The 2007 version is a unique exception because it was incorporated
+ * by reference into the U.S. Code of Federal Regulations (CFR), allowing
+ * public-access archives to host it legally.
+ *
  * This file is Copyright by the GPSD project
  * SPDX-License-Identifier: BSD-2-clause
  */

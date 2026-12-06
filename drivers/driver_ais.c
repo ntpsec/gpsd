@@ -12,7 +12,15 @@
  *  - IMO236 met/hydro message: Type=8, DAC=1, FI=11
  *  - IMO289 met/hydro message: Type=8, DAC=1, FI=31
  *
- * This file is Copyright 2010 by the GPSD project
+ * Update: In 2020, SCOTUS rule documents incorporated into U.S.
+ *         regulations and having the full force of law and can not be
+ *         copyrighted. --
+ *         Georgia vs Public Resource.Org, Inc.  (590 U.S. 295)(2020)
+ *
+ * IEC 62287-1:2006, and other IEC documents, are available here:
+ *   https://law.resource.org/pub/us/cfr/ibr/inc/iec/
+ *
+ * This file is Copyright by the GPSD project
  * SPDX-License-Identifier: BSD-2-clause
  */
 
