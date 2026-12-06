@@ -3125,46 +3125,52 @@ static gps_mask_t processPAIR001(unsigned count UNUSED, char *field[],
 }
 
 // PAIR010 -- Request Aiding
-static gps_mask_t processPAIR010(unsigned count UNUSED, char *field[],
+static gps_mask_t processPAIR010(unsigned count, char *field[],
                                  struct gps_device_t *session)
 {
-    int type;
-    const char *types[] = {
-        "EPO data",
-        "Time",
-        "Location",
-        "Unknown",             // gpsd only
+    static const struct vlist_t vtype[] = {
+        {0, "EPO data"},
+        {1, "Time"},
+        {2, "Location"},
+        {0, NULL},
     };
 
     int system;
-    const char *systems[] = {
-        "GPS",
-        "GLONASS",
-        "Galileo",
-        "BDS",
-        "QZSS",
-        "Unknown",  // gpsd only
+    static const struct vlist_t vsystem[] = {
+        {-1, "All"},
+        {0, "GPS"},
+        {1, "GLONASS"},
+        {2, "Galileo"},
+        {3, "BDS"},
+        {4, "QZSS"},
+        {0, NULL},
     };
-    int wn;         // week number
-    int tow;        // time of week
+    bool ok;
 
-    type = atoi(field[1]);
-    if (0 > type ||
+    unsigned type = gpsd_atou(field[1], &ok);
+    if (!ok ||
         2 < type) {
         // WTF?
         type = 3;
     }
-    system = atoi(field[2]);
-    if (0 > system ||
-        4 < system) {
+    system = gpsd_atoi(field[2], &ok);
+    if (!ok) {
         // WTF?
-        system = 5;
+        system = -1;
     }
-    wn = atoi(field[3]);
-    tow = atoi(field[4]);
-    GPSD_LOG(LOG_WARN, &session->context->errout,
-             "NMEA0183: PAIR010: Need %s for %s.  WN %d TOW %d\n",
-             types[type], systems[system], wn, tow);
+    if (5 > count) {
+        GPSD_LOG(LOG_WARN, &session->context->errout,
+                 "NMEA0183: %s: Need %s for %s\n",
+                 field[0], val2str(type, vtype), val2str(system, vsystem));
+    } else {
+        // 5 <= count
+        unsigned wn = gpsd_atou(field[3], &ok);
+        unsigned tow = gpsd_atou(field[4], &ok);
+        GPSD_LOG(LOG_WARN, &session->context->errout,
+                 "NMEA0183: %s: Need %s for %s WN %u TOW %u\n",
+                 field[0], val2str(type, vtype), val2str(system, vsystem),
+                 wn, tow);
+    }
 
     return ONLINE_SET;
 }
@@ -6347,7 +6353,7 @@ static gps_mask_t processTXT(unsigned count, char *field[],
     if (4 == count) {
         // maximum text length unknown
         GPSD_LOG(LOG_WARN, &session->context->errout,
-                 "NMEA0183: %.10s: %.10s %.10s %.10s\n",
+                 "NMEA0183: %.10s: %.30s %.30s %.30s\n",
                  field[0], field[1], field[2], field[3]);
         return mask;
     } // else
@@ -6382,6 +6388,66 @@ static gps_mask_t processTXT(unsigned count, char *field[],
         GPSD_LOG(LOG_WARN, &session->context->errout,
                  "NMEA0183: %.10s: undocumented\n", field[0]);
     }
+    return mask;
+}
+
+// $xxVHW -- Water Speed and Heading
+static gps_mask_t processVHW(unsigned count UNUSED, char *field[],
+                             struct gps_device_t *session)
+{
+    /*
+     * $SDVHW,236.0,T,234.7,M,6.2,N,11.6,K*75
+     *
+     * 1, 2 - Heading, degrees true
+     * 3, 4 - Heading, degrees magnetic
+     * 5, 6 - Speed, knots
+     * 7, 8 - Speed, km/h
+     * 9  - Checksum
+     */
+    gps_mask_t mask = ONLINE_SET;
+    double headingt, headingm, speedk, speedkm;
+
+    if ('T' != field[2][0] ||
+        'M' != field[4][0] ||
+        'N' != field[6][0] ||
+        'K' != field[8][0]) {
+        GPSD_LOG(LOG_WARN, &session->context->errout,
+                 "NMEA0183: %s unknown units %s %s %s %s\n",
+                 field[0], field[2], field[4], field[6], field[8]);
+        return mask;
+    }
+    headingt = safe_atof(field[1]);
+    if ((0.0 > headingt) ||
+        (360.0 < headingt)) {
+        // bad data
+        headingt = NAN;
+    }
+
+    headingm = safe_atof(field[3]);
+    if ((0.0 > headingm) ||
+        (360.0 < headingm)) {
+        // bad data
+        headingt = NAN;
+        return mask;
+    }
+
+    speedk = safe_atof(field[5]);
+    if (0.0 > speedk) {
+        // bad data
+        speedk = NAN;
+    }
+
+    speedkm = safe_atof(field[7]);
+    if (0.0 > speedkm) {
+        // bad data
+        speedkm = NAN;
+    }
+
+    GPSD_LOG(LOG_PROG, &session->context->errout,
+             "NMEA0183: %s headingt %0.1f headingm %0.1f speedk %0.1f "
+             "speedkm %0.1f\n",
+             field[0], headingt, headingm, speedk, speedkm);
+
     return mask;
 }
 
@@ -6786,7 +6852,7 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
         {"PASHR", NULL, 3, false, processPASHR},
         // Airoha proprietary
         {"PAIR001", NULL, 3, false, processPAIR001}, // ACK/NAK
-        {"PAIR010", NULL, 5, false, processPAIR010}, // Request Aiding
+        {"PAIR010", NULL, 3, false, processPAIR010}, // Request Aiding
 
         // Unicore proprietary
         {"PDTINFO", NULL, 6, false, processPDTINFO}, // Product ID
@@ -6991,7 +7057,7 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
         {"VBW", NULL, 0,  false, NULL},              // Dual Ground/Water Speed
         {"VDO", NULL, 0,  false, NULL},              // Own Vessel's Information
         {"VDR", NULL, 0,  false, NULL},              // Set and Drift
-        {"VHW", NULL, 0,  false, NULL},              // Water Speed and Heading
+        {"VHW", NULL, 9,  false, processVHW},        // Water Speed and Heading
         {"VLW", NULL, 0,  false, NULL},              // Dual ground/water
                                                      // distance
         {"VTG", NULL, 5,  false, processVTG},        // Course/speed over ground
