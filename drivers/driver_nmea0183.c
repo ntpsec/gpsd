@@ -6314,7 +6314,12 @@ static gps_mask_t processTXT(unsigned count, char *field[],
      *
      * ST microelectronic Teseo LIV4F.  Only two fields
      *
-     * $$GPTXT,DEFAULT PVT CONFIGURATION*2A
+     * $GPTXT,DEFAULT PVT CONFIGURATION*2A
+     *
+     * SEANEXX RX210 four fields!
+     *
+     * $PTFTTXT,FT-TEC Electronics GmbH,uptime: 00:09:00.0009,
+     *          connection: 00:08:59.0249*53
      */
     gps_mask_t mask = ONLINE_SET;
     int msgType = 0;
@@ -6326,10 +6331,17 @@ static gps_mask_t processTXT(unsigned count, char *field[],
                  "NMEA0183: %.10s: %.80s\n",
                  field[0], field[1]);
         return mask;
-    }
+    } // else
+    if (4 == count) {
+        // maximum text length unknown
+        GPSD_LOG(LOG_WARN, &session->context->errout,
+                 "NMEA0183: %.10s: %.10s %.10s %.10s\n",
+                 field[0], field[1], field[2], field[3]);
+        return mask;
+    } // else
     if (5 <= count) {
         return mask;
-    }
+    } // else
 
     msgType = atoi(field[3]);
 
@@ -6897,7 +6909,7 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
          * $PSXN,24,roll-rate,pitch-rate,yaw-rate,vertical-vel*csum
          */
         {"PSXN", NULL, 0, false, NULL},
-        {"PTFTTXT", NULL, 0, false, NULL},           // unknown uptime
+        {"PTFTTXT", NULL, 4, false, processTXT},
 
         /* Trimble Proprietary
          * $PTNL,AVR
