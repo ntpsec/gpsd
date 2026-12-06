@@ -3623,8 +3623,10 @@ static gps_mask_t processPERCGPdbg(unsigned count, char *field[],
                     continue;
                 }
 
-                (void)strlcpy(prn_str, field[u], sizeof(prn_str));
-                (void)strlcpy(snr_str, field[u] + 3, sizeof(snr_str));
+                if (2 != strscpy(prn_str, field[u], sizeof(prn_str)) ||
+                    2 != strscpy(snr_str, field[u] + 3, sizeof(snr_str))) {
+                    continue;
+                }
 
                 prn = gpsd_atou(prn_str, &ok);
                 if (!ok) {
