@@ -447,7 +447,7 @@
         if (0xe1 == buf[0]) {   // Development statistics messages
             if (2 > len) {
                 // too short
-                GPSD_LOG(LOG_INF, &device->context->errout,
+                GPSD_LOG(LOG_WARN, &device->context->errout,
                          "SiRF: DBG (0xe1) runt len %zu\n", len);
                 return 0;
             }
@@ -480,7 +480,7 @@
 
         if (5 > len) {
             // too short
-            GPSD_LOG(LOG_INF, &device->context->errout,
+            GPSD_LOG(LOG_WARN, &device->context->errout,
                      "SiRF: EID (0x0a) runt len %zu\n", len);
             return 0;
         }
@@ -519,7 +519,8 @@
         case 12:
             // ErrId_RXM_ValidDurationExceeded
             GPSD_LOG(LOG_PROG, &device->context->errout,
-                     "SiRF: EID 0x0a type 12: RXM_ValidDurationExceeded PRN %u\n",
+                     "SiRF: EID 0x0a type 12: RXM_ValidDurationExceeded "
+                     "PRN %u\n",
                      getbeu32(buf, 5));
             break;
 
@@ -607,7 +608,7 @@
         double gps_tow = 0.0;
 
         if (56 != len) {
-            GPSD_LOG(LOG_INF, &session->context->errout,
+            GPSD_LOG(LOG_WARN, &session->context->errout,
                      "SiRF: NLMD (0x0a) runt len %zu\n", len);
             return 0;
         }
@@ -631,7 +632,7 @@
         gps_mask_t mask = 0;
 
         if (3 > len) {
-            GPSD_LOG(LOG_INF, &session->context->errout,
+            GPSD_LOG(LOG_WARN, &session->context->errout,
                      "SiRF: MID (0x33) runt len %zu\n", len);
             return 0;
         }
@@ -732,7 +733,7 @@
         int debug_base = LOG_PROG;
 
         if (126 > len) {
-            GPSD_LOG(LOG_INF, &session->context->errout,
+            GPSD_LOG(LOG_WARN, &session->context->errout,
                      "SiRF: MID 67,1 runt len %zu\n", len);
             return 0;
         }
@@ -850,8 +851,8 @@
         // distance traveled error in m * 100
         distance_travel_error = getbeu16(buf, 84) / 100.0;
 
-        ehpe = getbeu32(buf, 86);            // Estimated horizontal position
-                                             // error * 100
+        // Estimated horizontal position error * 100
+        ehpe = getbeu32(buf, 86);
         // Estimated vertical position error * 100
         session->newdata.epv = getbeu32(buf, 90) / 100.0;
         // Estimated horizontal velocity error * 100
@@ -887,7 +888,8 @@
                      timespec_str(&now, ts_buf, sizeof(ts_buf)));
             GPSD_LOG(debug_base, &session->context->errout,
                      "SiRF V: MND 67,1 UTC time %s leaps %u, datum %s\n",
-                     timespec_str(&session->newdata.time, ts_buf, sizeof(ts_buf)),
+                     timespec_str(&session->newdata.time, ts_buf,
+                                  sizeof(ts_buf)),
                      session->context->leap_seconds,
                      session->newdata.datum);
             GPSD_LOG(debug_base, &session->context->errout,
@@ -899,7 +901,8 @@
             GPSD_LOG(debug_base, &session->context->errout,
                      "SiRF V: MND 67,1 solution_info %08x\n", solution_info);
             GPSD_LOG(debug_base, &session->context->errout,
-                     "SiRF V: MND 67,1 lat %.7f lon %.7f altHAE %.2f altMSL %.2f\n",
+                     "SiRF V: MND 67,1 lat %.7f lon %.7f altHAE %.2f "
+                     "altMSL %.2f\n",
                      session->newdata.latitude, session->newdata.longitude,
                      session->newdata.altHAE, session->newdata.altMSL);
             GPSD_LOG(debug_base, &session->context->errout,
@@ -1199,7 +1202,7 @@
             if (0x08000 == (status & 0x08000)) {
                 session->gpsdata.skyview[st].used = true;
             }
-            GPSD_LOG(LOG_IO, &session->context->errout,
+            GPSD_LOG(LOG_PROG, &session->context->errout,
                      "SiRF V: MID 67,16 sat_info %04x gnssId %u svId %3u "
                      "o %2u PRN %3u az %4.1f "
                      "el %5.1f ss %5.1f\n",
@@ -1222,7 +1225,7 @@
         gps_mask_t mask = 0;
 
         if (2 > len) {
-            GPSD_LOG(LOG_INF, &session->context->errout,
+            GPSD_LOG(LOG_WARN, &session->context->errout,
                      "SiRF: MID (0x43) runt len %zu\n", len);
             return 0;
         }
@@ -1234,8 +1237,8 @@
             return sirf_msg_67_16(session, buf, len);
         default:
             GPSD_LOG(LOG_PROG, &session->context->errout,
-                     "SiRF V: unused MID 67 (0x43), SID: %d, len %ld\n", buf[1],
-                     (long)len);
+                     "SiRF V: unused MID 67 (0x43), SID: %d, len %ld\n",
+                     buf[1], (long)len);
         }
         return mask;
     }
@@ -1265,7 +1268,7 @@
         unsigned char prn, mode, timeout, flags;
 
         if (13 != len) {
-            GPSD_LOG(LOG_INF, &session->context->errout,
+            GPSD_LOG(LOG_WARN, &session->context->errout,
                      "SiRF: MID (0x32) runt len %zu\n", len);
             return 0;
         }
@@ -1291,7 +1294,7 @@
         uint16_t ttff_nav;
 
         if (2 > len) {
-            GPSD_LOG(LOG_INF, &session->context->errout,
+            GPSD_LOG(LOG_WARN, &session->context->errout,
                      "SiRF: MID (0xe1) runt len %zu\n", len);
             return 0;
         }
@@ -1357,7 +1360,7 @@
         unsigned int temp = 0;
 
         if (2 > len) {
-            GPSD_LOG(LOG_INF, &session->context->errout,
+            GPSD_LOG(LOG_WARN, &session->context->errout,
                      "SiRF: MID (0x5d) runt len %zu\n", len);
             return 0;
         }
@@ -1424,8 +1427,8 @@
                  * FreeBSD,
                  * where time_t is int */
                 (void)snprintf(output, sizeof(output),
-                               ", GPS Week %u, tow %u, time %lld, time_status %u "
-                               "ClockOffset %d, Temp %.1f",
+                               ", GPS Week %u, tow %u, time %lld, time_status "
+                               "%u ClockOffset %d, Temp %.1f",
                                gps_week, gps_tow, (long long)now.tv_sec,
                                time_status,
                                clock_offset, temp * 0.54902);
@@ -1455,7 +1458,7 @@
         unsigned char *cp;
 
         if (1 > len) {
-            GPSD_LOG(LOG_INF, &session->context->errout,
+            GPSD_LOG(LOG_WARN, &session->context->errout,
                      "SiRF: MID (0x06) runt len %zu\n", len);
             return 0;
         }
@@ -1521,7 +1524,7 @@
         const unsigned int numwords = 10;
 
         if (43 != len) {
-            GPSD_LOG(LOG_INF, &session->context->errout,
+            GPSD_LOG(LOG_WARN, &session->context->errout,
                      "SiRF: MID (0x08) runt len %zu\n", len);
             return 0;
         }
@@ -1534,8 +1537,8 @@
             words[i] = (uint32_t)getbeu32(buf, 4 * i + 3);
         }
 
-        GPSD_LOG(LOG_DATA, &session->context->errout,
-                 "SiRF: NavData chan %u svid %u\n", chan, svid);
+        GPSD_LOG(LOG_PROG, &session->context->errout,
+                 "SiRF: MID (0x08) NavData chan %u svid %u\n", chan, svid);
 
         // SiRF recommends at least 57600 for SiRF IV nav data
         if (57600 > session->gpsdata.dev.baudrate) {
@@ -1547,13 +1550,15 @@
                          "WARNING: SiRF: link too slow.\n");
             } else {
                 GPSD_LOG(LOG_WARN, &session->context->errout,
-                         "WARNING: SiRF: link too slow, disabling subframes.\n");
-                (void)sirf_write(session, disablesubframe, sizeof(disablesubframe));
+                         "WARNING: SiRF: link too slow, disabling "
+                         "subframes.\n");
+                (void)sirf_write(session, disablesubframe,
+                                 sizeof(disablesubframe));
             }
         }
 
-        return gpsd_interpret_subframe_raw(session, GNSSID_GPS, 0, svid, words,
-                                           numwords);
+        return gpsd_interpret_subframe_raw(session, GNSSID_GPS, 0, svid,
+                                           words, numwords);
     }
 
 // max channels allowed in old MID 4 SiRF format
@@ -1571,7 +1576,7 @@
         gps_mask_t mask = 0;
 
         if (188 != len) {
-            GPSD_LOG(LOG_INF, &session->context->errout,
+            GPSD_LOG(LOG_WARN, &session->context->errout,
                      "SiRF: MID (0x04) runt len %zu\n", len);
             return 0;
         }
@@ -1579,8 +1584,9 @@
         hsec = getbeu32(buf, 3);
         ts_tow.tv_sec = hsec / 100;
         ts_tow.tv_nsec = (long)((hsec % 100) * 10000000LL);
-        session->gpsdata.skyview_time = gpsd_gpstime_resolv(session,
-                                                            (unsigned short)getbes16(buf, 1), ts_tow);
+        session->gpsdata.skyview_time =
+            gpsd_gpstime_resolv(session, (unsigned short)getbes16(buf, 1),
+                                ts_tow);
 
         gpsd_zero_satellites(&session->gpsdata);
         for (i = st = nsv = 0; i < SIRF_CHANNELS; i++) {
@@ -1616,7 +1622,8 @@
                    session->gpsdata.skyview[st].elevation != 0;
 #ifdef __UNUSED__
                 GPSD_LOG(LOG_PROG, &session->context->errout,
-                         "SiRF: MTD 4 PRN=%2d El=%3.2f Az=%3.2f ss=%3d stat=%04x %c\n",
+                         "SiRF: MTD 4 PRN=%2d El=%3.2f Az=%3.2f ss=%3d "
+                         "stat=%04x %c\n",
                          prn,
                          getub(buf, off + 2) / 2.0,
                          (getub(buf, off + 1) * 3) / 2.0,
@@ -1659,7 +1666,7 @@
                                   sizeof(ts_buf)),
                      session->context->leap_seconds);
         }
-        GPSD_LOG(LOG_DATA, &session->context->errout,
+        GPSD_LOG(LOG_PROG, &session->context->errout,
                  "SiRF: MTD 0x04: visible=%d mask={SATELLITE}\n",
                  session->gpsdata.satellites_visible);
         return mask | SATELLITE_SET;
@@ -1727,7 +1734,7 @@
 
         // later versions are 47 bytes long
         if (41 > len) {
-            GPSD_LOG(LOG_INF, &session->context->errout,
+            GPSD_LOG(LOG_WARN, &session->context->errout,
                      "SiRF: MID (0x02) runt len %zu\n", len);
             return 0;
         }
@@ -1791,33 +1798,37 @@
             GPSD_LOG(LOG_PROG, &session->context->errout,
                      "SiRF: MND 0x02 NTPD no fix, mode: %d\n",
                      session->newdata.mode);
+            mask |= STATUS_SET | MODE_SET;
         } else {
             GPSD_LOG(LOG_PROG, &session->context->errout,
                      "SiRF: MND 0x02 NTPD valid time, seen %#02x time %s "
                      "leap %d nav_mode2 %#x\n",
                      session->driver.sirf.time_seen,
-                     timespec_str(&session->newdata.time, ts_buf, sizeof(ts_buf)),
+                     timespec_str(&session->newdata.time, ts_buf,
+                                  sizeof(ts_buf)),
                      session->context->leap_seconds,
                      nav_mode2);
-        }
-        mask |= TIME_SET | STATUS_SET | MODE_SET | USED_IS;
-        if (3 <= session->gpsdata.satellites_visible) {
-            mask |= NTPTIME_IS;
-        }
+            mask |= TIME_SET | STATUS_SET | MODE_SET | USED_IS;
+            if (3 <= session->gpsdata.satellites_visible) {
+                mask |= NTPTIME_IS;
+            }
 
-        GPSD_LOG(LOG_PROG, &session->context->errout,
-                 "SiRF: MND 0x02: Navtype %#0x, Status %d mode %d "
-                 "gps_week %u iTOW %u\n",
-                 navtype, session->newdata.status, session->newdata.mode,
-                 gps_week, iTOW);
-        GPSD_LOG(LOG_DATA, &session->context->errout,
-                 "SiRF: MND 0x02: time %s ecef x: %.2f y: %.2f z: %.2f "
-                 "mode %d status %d hdop %.2f used %d\n",
-                 timespec_str(&session->newdata.time, ts_buf, sizeof(ts_buf)),
-                 session->newdata.ecef.x,
-                 session->newdata.ecef.y, session->newdata.ecef.z,
-                 session->newdata.mode, session->newdata.status,
-                 session->gpsdata.dop.hdop, session->gpsdata.satellites_used);
+            GPSD_LOG(LOG_PROG, &session->context->errout,
+                     "SiRF: MND 0x02: Navtype %#0x, Status %d mode %d "
+                     "gps_week %u iTOW %u\n",
+                     navtype, session->newdata.status, session->newdata.mode,
+                     gps_week, iTOW);
+            GPSD_LOG(LOG_PROG, &session->context->errout,
+                     "SiRF: MND 0x02: time %s ecef x: %.2f y: %.2f z: %.2f "
+                     "mode %d status %d hdop %.2f used %d\n",
+                     timespec_str(&session->newdata.time, ts_buf,
+                                  sizeof(ts_buf)),
+                     session->newdata.ecef.x,
+                     session->newdata.ecef.y, session->newdata.ecef.z,
+                     session->newdata.mode, session->newdata.status,
+                     session->gpsdata.dop.hdop,
+                     session->gpsdata.satellites_used);
+        }
         return mask;
     }
 
@@ -1870,7 +1881,7 @@
         unsigned long iTOW;
 
         if (91 != len) {
-            GPSD_LOG(LOG_INF, &session->context->errout,
+            GPSD_LOG(LOG_WARN, &session->context->errout,
                      "SiRF: MID (0x29) runt len %zu\n", len);
             return 0;
         }
@@ -2043,7 +2054,7 @@
     {
 
         if (65 > len) {
-            GPSD_LOG(LOG_INF, &session->context->errout,
+            GPSD_LOG(LOG_WARN, &session->context->errout,
                      "SiRF: MID (0x13) runt len %zu\n", len);
             return 0;
         }
@@ -2051,7 +2062,7 @@
         // save these to restore them in the revert method
         session->driver.sirf.nav_parameters_seen = true;
         session->driver.sirf.altitude_hold_mode = (unsigned char)getub(buf, 5);
-        session->driver.sirf.altitude_hold_source = (unsigned char)getub(buf, 6);
+        session->driver.sirf.altitude_hold_source = getub(buf, 6);
         session->driver.sirf.altitude_source_input = getbes16(buf, 7);
         session->driver.sirf.degraded_mode = (unsigned char)getub(buf, 9);
         session->driver.sirf.degraded_timeout = (unsigned char)getub(buf, 10);
@@ -2063,7 +2074,8 @@
 /* DGPS status MID 27 (0x1b)
  * only documentented from prorocol version 1.7 (2005) onwards */
     static gps_mask_t sirf_msg_dgpsstatus(struct gps_device_t *session,
-                                          unsigned char *buf, size_t len UNUSED)
+                                          unsigned char *buf,
+                                          size_t len UNUSED)
     {
         session->driver.sirf.dgps_source = (unsigned int)getub(buf, 1);
         return 0;
@@ -2080,7 +2092,7 @@
         char ts_buf[TIMESPEC_LEN];
 
         if (39 != len) {
-            GPSD_LOG(LOG_INF, &session->context->errout,
+            GPSD_LOG(LOG_WARN, &session->context->errout,
                      "SiRF: MID (0x62) runt len %zu\n", len);
             return 0;
         }
@@ -2088,8 +2100,10 @@
         // this packet is only sent by u-blox firmware from version 1.32
         mask = LATLON_SET | ALTITUDE_SET | SPEED_SET | TRACK_SET | CLIMB_SET |
                STATUS_SET | MODE_SET;
-        session->newdata.latitude = (double)getbes32(buf, 1) * RAD_2_DEG * 1e-8;
-        session->newdata.longitude = (double)getbes32(buf, 5) * RAD_2_DEG * 1e-8;
+        session->newdata.latitude = (double)getbes32(buf, 1) *
+                                    RAD_2_DEG * 1e-8;
+        session->newdata.longitude = (double)getbes32(buf, 5) *
+                                     RAD_2_DEG * 1e-8;
         // defaults to WGS84
         session->newdata.altHAE = (double)getbes32(buf, 9) * 1e-3;
         session->newdata.speed = (double)getbes32(buf, 13) * 1e-3;
@@ -2161,8 +2175,8 @@
         session->driver.sirf.driverstate |= UBLOX;
         GPSD_LOG(LOG_DATA, &session->context->errout,
                  "SiRF: EMND 0x62: time=%s lat=%.2f lon=%.2f altHAE=%.2f "
-                 "speed=%.2f track=%.2f climb=%.2f mode=%d status=%d gdop=%.2f "
-                 "pdop=%.2f hdop=%.2f vdop=%.2f tdop=%.2f\n",
+                 "speed=%.2f track=%.2f climb=%.2f mode=%d status=%d "
+                 "gdop=%.2f pdop=%.2f hdop=%.2f vdop=%.2f tdop=%.2f\n",
                  timespec_str(&session->newdata.time, ts_buf, sizeof(ts_buf)),
                  session->newdata.latitude,
                  session->newdata.longitude, session->newdata.altHAE,
@@ -2181,7 +2195,7 @@
         gps_mask_t mask = 0;
 
         if (19 > len) {
-            GPSD_LOG(LOG_INF, &session->context->errout,
+            GPSD_LOG(LOG_WARN, &session->context->errout,
                      "SiRF: MID (0x34) runt len %zu\n", len);
             return 0;
         }
@@ -2228,7 +2242,7 @@
     {
 
         if (67 != len) {
-            GPSD_LOG(LOG_INF, &session->context->errout,
+            GPSD_LOG(LOG_WARN, &session->context->errout,
                      "SiRF: MID (0x38) runt len %zu\n", len);
             return 0;
         }
@@ -2268,7 +2282,8 @@
             break;
         case 35:
             GPSD_LOG(LOG_PROG, &session->context->errout,
-                     "SiRF IV: unused NL 0x38, SubID: 4, ECLM Download Initiate\n");
+                     "SiRF IV: unused NL 0x38, SubID: 4, ECLM Download "
+                     "Initiate\n");
             break;
         case 255:
             GPSD_LOG(LOG_PROG, &session->context->errout,
@@ -2289,7 +2304,7 @@
     {
 
         if (67 != len) {
-            GPSD_LOG(LOG_INF, &session->context->errout,
+            GPSD_LOG(LOG_WARN, &session->context->errout,
                      "SiRF: MID (0x38) runt len %zu\n", len);
             return 0;
         }
@@ -2319,7 +2334,7 @@
     {
 
         if (0 == len) {
-            GPSD_LOG(LOG_INF, &session->context->errout,
+            GPSD_LOG(LOG_WARN, &session->context->errout,
                      "SiRF: runt len %zu\n", len);
             return 0;
         }
@@ -2327,7 +2342,7 @@
         buf += 4;
         len -= 8;
         // cast for 32/64 bit compatiility
-        GPSD_LOG(LOG_RAW, &session->context->errout,
+        GPSD_LOG(LOG_IO, &session->context->errout,
                  "SiRF: Raw packet type %#04x len %ld\n", buf[0],
                  (long)len);
         session->driver.sirf.lastid = buf[0];
@@ -2379,7 +2394,8 @@
             GPSD_LOG(LOG_PROG, &session->context->errout,
                      "SiRF: THR 0x09: SegStatMax=%.3f, SegStatLat=%3.f, "
                      "AveTrkTime=%.3f, Last MS=%u\n",
-                     (float)getbeu16(buf, 1) / 186, (float)getbeu16(buf, 3) / 186,
+                     (float)getbeu16(buf, 1) / 186,
+                     (float)getbeu16(buf, 3) / 186,
                      (float)getbeu16(buf, 5) / 186, getbeu16(buf, 7));
             return 0;
 
@@ -2422,7 +2438,8 @@
         case 0x0d:     // Visible List MID 13
             // no data here not already in MID 67,16
             GPSD_LOG(LOG_PROG, &session->context->errout,
-                     "SiRF: unused MID 13 (0x0d) Visible List, len %zd\n", len);
+                     "SiRF: unused MID 13 (0x0d) Visible List, len %zd\n",
+                     len);
             return 0;
 
         case 0x0e:     // Almanac Data MID 14
@@ -2698,7 +2715,8 @@
             case 7:
                 GPSD_LOG(LOG_PROG, &session->context->errout,
                          "SiRF: Requesting periodic tracker reports.\n");
-                (void)sirf_write(session, requesttracker, sizeof(requesttracker));
+                (void)sirf_write(session, requesttracker,
+                                 sizeof(requesttracker));
                 break;
 
             case 8:
@@ -2761,9 +2779,11 @@
         case EVENT_DEACTIVATE:
 
             putbyte(moderevert, 7, session->driver.sirf.degraded_mode);
-            putbe16(moderevert, 10, session->driver.sirf.altitude_source_input);
+            putbe16(moderevert, 10,
+                    session->driver.sirf.altitude_source_input);
             putbyte(moderevert, 12, session->driver.sirf.altitude_hold_mode);
-            putbyte(moderevert, 13, session->driver.sirf.altitude_hold_source);
+            putbyte(moderevert, 13,
+                    session->driver.sirf.altitude_hold_source);
             putbyte(moderevert, 15, session->driver.sirf.degraded_timeout);
             putbyte(moderevert, 16, session->driver.sirf.dr_timeout);
             putbyte(moderevert, 17, session->driver.sirf.track_smooth_mode);
