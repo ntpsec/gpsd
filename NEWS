@@ -1,6 +1,8 @@
                         GPSD project news
 
 3.28.1: TBD
+   gpsd now reads the GPSD_OPTIONS environment variable directly.
+   systemd no longer needs to pass $GPSD_OPTIONS to gpsd on start.
 
 3.28: 23-Nov-2026
    Add support, and regression, for Oncore M12

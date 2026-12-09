@@ -2249,12 +2249,110 @@ static void gpsd_terminate(struct gps_context_t *context)
             (void)gpsd_wrap(&devices[dfd]);
         }
     }
-    context->pps_hook = NULL;    // tell any PPS-watcher thread to die
+    context->pps_hook = NULL;       // tell any PPS-watcher thread to die
+}
+
+// The words of GPSD_OPTIONS are copied into options_buf, each one NUL
+// terminated; options_argv collects them, then the command line arguments.
+#define GPSD_OPTIONS_MAX        512 // longest GPSD_OPTIONS, in bytes
+#define GPSD_OPTIONS_ARGV_MAX   128 // words, with the command line
+static char options_buf[GPSD_OPTIONS_MAX];
+static char *options_argv[GPSD_OPTIONS_ARGV_MAX + 1];
+
+/* Replace *argc and *argv with a command line that has the words of
+ * the GPSD_OPTIONS environment variable inserted after argv[0], so that
+ * options given on the command line, which come after them, take
+ * precedence.  Words are separated by whitespace.  Single or double
+ * quotes make their contents part of the word, whitespace included,
+ * as in "ntrip://example.com/my url".  The value is never passed to a
+ * shell. *argc and *argv are left unchanged when GPSD_OPTIONS is unset
+ * or blank. env is read once, char by char.
+ */
+static void env_options(int *argc, char ***argv)
+{
+    const char *env = getenv("GPSD_OPTIONS");
+    const char *err = NULL;
+    char quote = '\0';          // the open quote char, or NUL if none
+    bool in_word = false;
+    size_t in;
+    size_t out = 0;
+    int n = 0;
+    int i;
+
+    if (NULL == env) {
+        return;
+    }
+    options_argv[n++] = (*argv)[0];
+    for (in = 0; NULL == err; in++) {
+        char ch = env[in];
+
+        if (sizeof(options_buf) <= in) {
+            err = "is too long";
+            break;
+        }
+        if ('\0' == ch) {
+            if ('\0' != quote) {
+                err = "has an unterminated quote";
+            }
+            break;
+        }
+        if ('\0' != quote) {
+            if (quote == ch) {
+                quote = '\0';           // closing quote, still in the word
+                continue;
+            }
+        } else if (ISSPACE(ch)) {
+            if (in_word) {
+                options_buf[out++] = '\0';
+                in_word = false;
+            }
+            continue;
+        } else if ('\'' == ch ||
+                   '"' == ch) {
+            quote = ch;                 // opening quote, may start a word
+        }
+        if (!in_word) {
+            if (GPSD_OPTIONS_ARGV_MAX <= n) {
+                err = "has too many words";
+                break;
+            }
+            options_argv[n++] = &options_buf[out];
+            in_word = true;
+        }
+        if (quote != ch) {
+            options_buf[out++] = ch;
+        }
+    }
+    if (NULL != err) {
+        (void)fprintf(stderr, "gpsd: GPSD_OPTIONS %s (at most %zu bytes and "
+                      "%d words)\n", err, sizeof(options_buf) - 1,
+                      GPSD_OPTIONS_ARGV_MAX - 1);
+        exit(EXIT_FAILURE);
+    }
+    if (in_word) {
+        options_buf[out] = '\0';
+    }
+    if (1 == n) {
+        return;                 // GPSD_OPTIONS is blank
+    }
+    for (i = 1; i < *argc; i++) {
+        if (GPSD_OPTIONS_ARGV_MAX <= n) {
+            (void)fprintf(stderr, "gpsd: more than %d words in GPSD_OPTIONS "
+                          "and the command line\n", GPSD_OPTIONS_ARGV_MAX);
+            exit(EXIT_FAILURE);
+        }
+        options_argv[n++] = (*argv)[i];
+    }
+    options_argv[n] = NULL;
+    *argc = n;
+    *argv = options_argv;
 }
 
 int main(int argc, char *argv[])
 {
     // some of these statistics suppress -W warnings due to longjmp()
+    static int gpsd_argc;       // argc with GPSD_OPTIONS merged in
+    static char **gpsd_argv;    // argv with GPSD_OPTIONS merged in
     static char *gpsd_service = NULL;
     struct subscriber_t *sub;
     fd_set rfds;
@@ -2275,7 +2373,19 @@ int main(int argc, char *argv[])
     const char *sudo = getenv("SUDO_COMMAND");
     int uid;
 
+    gpsd_argc = argc;
+    gpsd_argv = argv;
+    env_options(&gpsd_argc, &gpsd_argv);
+    argc = gpsd_argc;
+    argv = gpsd_argv;
     gps_context_init(&context, "gpsd");
+
+#if 0   // debug
+        for (i = 0; i < argc; i++) {
+            (void)fprintf(stderr, "gpsd: argv[%d] = %s\n",
+                          i, argv[i]);
+        }
+#endif
 
 #ifdef CONTROL_SOCKET_ENABLE
         INVALIDATE_SOCKET(csock);
@@ -2307,7 +2417,8 @@ int main(int argc, char *argv[])
                 {NULL, 0, NULL, 0},
             };
 
-            ch = getopt_long(argc, argv, optstring, long_options, &option_index);
+            ch = getopt_long(argc, argv, optstring, long_options,
+                             &option_index);
 #else
             ch = getopt(argc, argv, optstring);
 #endif
@@ -2394,7 +2505,8 @@ int main(int argc, char *argv[])
         }
         break;
         case 'V':
-            (void)printf("%s: %s (revision %s)\n", argv[0], VERSION, REVISION);
+            (void)printf("%s: %s (revision %s)\n", argv[0], VERSION,
+                         REVISION);
             exit(EXIT_SUCCESS);
         case 'h':
             FALLTHROUGH
@@ -2759,7 +2871,8 @@ int main(int argc, char *argv[])
                          "CORE: stat(%s) failed, errno %s(%d)\n",
                          argv[i], strerror(errno), errno);
 
-            } else if (0 != chmod(argv[i], stb.st_mode | S_IRGRP | S_IWGRP)) {
+            } else if (0 != chmod(argv[i],
+                                  stb.st_mode | S_IRGRP | S_IWGRP)) {
                 // If we successfully opened the terminal as non-root, then
                 // adjusting its permissions is neither necessary nor legal.
                 // Treat the resulting EPERM as just a warning.

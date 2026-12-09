@@ -685,6 +685,13 @@ the key value used to create the shared-memory segment used for
 communication with the client library. This will be useful mainly when
 isolating test instances of *gpsd* from production ones.
 
+*GPSD_OPTIONS*:: Options for *gpsd*, read as if they came before
+the options on the command line.  An option given on the command
+line are evaluated after the options in *GPSD_OPTIONS*.  Words are
+separated by whitespace, except inside single or double quotes, so
+"ntrip://example.com/my url" is one argument.  The variable is at most
+511 bytes, and at most 127 words.
+
 == RETURN VALUES
 
 *0*:: on success.
