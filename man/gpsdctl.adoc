@@ -1,6 +1,6 @@
 = gpsdctl(8)
 :author: Eric S. Raymond
-:date: 03 February 2026
+:date: 09 December 2026
 :email: <esr@thyrsus.com.>
 :keywords: gps, gpsdctl
 :manmanual: GPSD Documentation
@@ -31,7 +31,7 @@ gpsdctl - tool for sending commands to gpsd over its control socket
 
 == ACTIONS
 
-*action*:: may be _add_ or _remove_. If no daemon instance
+*action*:: may be _add_ or _remove_. If no *gpsd* instance
 is running when an _add_ is requested, this program will launch one.
 
 *device*:: argument should be the pathname of a device. The device will
@@ -52,15 +52,16 @@ It does not print errors, instead sending them to the syslog.
 
 == ENVIRONMENT
 
-Two environment variables are interpreted.
+Only one environment variable is interpreted by *gpsdctl*.
 
 *GPSD_SOCKET*:: sets the location of the control socket. If the effective
 user ID of this program is root then it usually defaults to
 _/run/gpsd.sock_, although some systems may use the deprecated
 _/var/run/gpsd.sock_ instead. Non-root users will use _/tmp/gpsd.sock_.
 
-*GPSD_OPTIONS*:: may be a list of options to be passed to gpsd when this
-tool launches it. It defaults to an empty string.
+*GPSD_OPTIONS*:: is no longer read by *gpsdctl*. When *gpsdctl* launches
+*gpsd*, *gpsd* inherits the environment and reads *GPSD_OPTIONS* itself.
+See *gpsd(8)*.
 
 == RETURN VALUES
 

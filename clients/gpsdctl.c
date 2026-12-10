@@ -20,15 +20,16 @@
 #include <syslog.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
-#include <unistd.h>                   // for getopt()
+#include <sys/wait.h>                 // for waitpid(), WTERMSIG()
+#include <unistd.h>                   // for execvp(), fork(), getopt()
 
 
 #include "../include/gpsd.h"          // for netlib_localsocket()
 
+
 #define DEFAULT_GPSD_TEST_SOCKET        "/tmp/gpsd.sock"
 
 static char *control_socket = DEFAULT_GPSD_SOCKET;
-static char *gpsd_options = "";
 static bool log_stderr = false;
 
 static void client_log(int level, const char *msg, ...)
@@ -76,12 +77,50 @@ static ssize_t gpsd_control(const char *action, const char *device)
         client_log(LOG_INFO, "INFO: reached a running gpsd at %s",
                    control_socket);
     } else if (0 == strcmp(action, "add")) {
-        (void)snprintf(buf, sizeof(buf),
-                       "gpsd %s -F %s", gpsd_options, control_socket);
-        // FIXME: malicious gpsd_options possible, use exec()
-        client_log(LOG_NOTICE, "NOTICE: launching %s", buf);
-        if (0 != system(buf)) {
-            client_log(LOG_ERR, "ERR: launch of gpsd failed");
+        // Run gpsd without a shell.  gpsd reads GPSD_OPTIONS from the
+        // environment it inherits.
+        char *args[] = {"gpsd", "-F", control_socket, NULL};
+        int wstatus;
+        pid_t pid;
+
+        client_log(LOG_NOTICE, "NOTICE: launching gpsd -F %s",
+                   control_socket);
+        pid = fork();
+        if (0 > pid) {
+            // fork() failed, no child was created
+            client_log(LOG_ERR, "ERR: fork() failed %s(%d)",
+                       strerror(errno), errno);
+            return -1;
+        }
+        if (0 == pid) {
+            // in the child: become gpsd
+            (void)execvp("gpsd", args);
+            // execvp() returns only on failure
+            client_log(LOG_ERR, "ERR: execvp(gpsd) failed %s(%d)",
+                       strerror(errno), errno);
+            _exit(127);
+        }
+        // in the parent: pid is the child, wait for it as system() did
+        while (pid != waitpid(pid, &wstatus, 0)) {
+            if (EINTR != errno) {
+                client_log(LOG_ERR, "ERR: waitpid() failed %s(%d)",
+                           strerror(errno), errno);
+                return -1;
+            }
+        }
+        if (WIFSIGNALED(wstatus)) {
+            client_log(LOG_ERR, "ERR: launch of gpsd failed, signal %d",
+                       WTERMSIG(wstatus));
+            return -1;
+        }
+        if (!WIFEXITED(wstatus)) {
+            client_log(LOG_ERR, "ERR: launch of gpsd failed, "
+                       "terminated abnormally");
+            return -1;
+        }
+        if (0 != WEXITSTATUS(wstatus)) {
+            client_log(LOG_ERR, "ERR: launch of gpsd failed, exit status %d",
+                       WEXITSTATUS(wstatus));
             return -1;
         }
         if (0 == access(control_socket, R_OK | W_OK)) {
@@ -192,7 +231,6 @@ static void usage(void)
 int main(int argc, char *argv[])
 {
     char *sockenv = getenv("GPSD_SOCKET");
-    char *optenv = getenv("GPSD_OPTIONS");
     char action[10] = "";            // Action to perform
     const char *device = NULL;       // Device to perform action on
     size_t len;
@@ -289,9 +327,6 @@ int main(int argc, char *argv[])
         control_socket = DEFAULT_GPSD_TEST_SOCKET;
     }
 
-    if (NULL != optenv) {
-        gpsd_options = optenv;
-    }
 
     if (0 > gpsd_control(action, device)) {
         exit(EXIT_FAILURE);
