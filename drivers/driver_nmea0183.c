@@ -3377,12 +3377,14 @@ static gps_mask_t processPASHR(unsigned count UNUSED, char *field[],
  *
  * $PERC,FWsts,<grp1>,<grp2>,<grp3>,<state>,<substatus>,<type>*XX
  *
- * Field 1: grp1 - Status group 1 (6 digits, format XXYYZZ)
- * Field 2: grp2 - Status group 2 (6 digits, format XXYYZZ)
- * Field 3: grp3 - Status group 3 (6 digits, format XXYYZZ)
- * Field 4: state - Firmware state (0-3)
- * Field 5: substatus - Sub-status code (0=normal, 1=0xD, 2=0xE)
- * Field 6: type - Type indicator
+ * 0 - $PERC
+ * 1 - FWsts
+ * 2 - grp1 - Status group 1 (6 digits, format XXYYZZ)
+ * 3 - grp2 - Status group 2 (6 digits, format XXYYZZ)
+ * 4 - grp3 - Status group 3 (6 digits, format XXYYZZ)
+ * 5 - state - Firmware state (0-3)
+ * 6 - substatus - Sub-status code (0=normal, 1=0xD, 2=0xE)
+ * 7 - type - Type indicator
  *
  * Periodic sentence (~19s interval) providing firmware status details.
  * Status groups contain device-specific diagnostic information.
@@ -3423,16 +3425,22 @@ static gps_mask_t processPERCFWsts(unsigned count UNUSED, char *field[],
  *
  * $PERC,GPavp,<lat>,<lat_ns>,<lon>,<lon_ew>,<alt>,<alt_unit>*XX
  *
- * Field 1: lat - Latitude in ddmm.mmmm format
- * Field 2: lat_ns - Latitude hemisphere (N/S)
- * Field 3: lon - Longitude in dddmm.mmmm format
- * Field 4: lon_ew - Longitude hemisphere (E/W)
- * Field 5: alt - Altitude in meters
- * Field 6: alt_unit - Altitude units (M=meters)
+ * 0 - $PERC
+ * 1 - GPavp
+ * 2 - lat - Latitude in ddmm.mmmm format
+ * 3 - lat_ns - Latitude hemisphere (N/S)
+ * 4 - lon - Longitude in dddmm.mmmm format
+ * 5 - lon_ew - Longitude hemisphere (E/W)
+ * 6 - alt - Altitude in meters
+ * 7 - alt_unit - Altitude units (M=meters)
  *
  * This sentence appears only in mode 2 (position-hold) and provides the
  * surveyed average position that the timing module uses as its reference.
  * Format matches standard NMEA position encoding.
+ *
+ * Source: "Synchronization of RBS in a network using a configurable GPS
+ *         Receiver Emulator" -- Ashar Waseem
+ *         https://uu.diva-portal.org/smash/get/diva2:573991/FULLTEXT01.pdf
  */
 static gps_mask_t processPERCGPavp(unsigned count UNUSED, char *field[],
                                    struct gps_device_t *session)
@@ -3472,11 +3480,13 @@ static gps_mask_t processPERCGPavp(unsigned count UNUSED, char *field[],
  *
  * $PERC,GPctr,<direction>,<data>,<f3>,<f4>,<config_byte>,<f6>,<f7>*XX
  *
- * Field 1: direction - 'R'=Read response, 'V'=Value notification
- * Field 2: data - Configuration data (21 bytes per sentence)
- * Field 3-5: Additional config fields
- * Field 6: config_byte - Configuration byte
- * Field 7: Reserved
+ * 0 - $PERC
+ * 1 - GPctr
+ * 2 - direction - 'R'=Read response, 'V'=Value notification
+ * 3 - data - Configuration data (21 bytes per sentence)
+ * 4-7 - Additional config fields
+ * 8 - config_byte - Configuration byte
+ * 9 - Reserved  ??
  *
  * Periodic sentence (~15s interval) serving as keepalive/heartbeat.
  * Provides configuration and status information.
@@ -3503,6 +3513,10 @@ static gps_mask_t processPERCGPctr(unsigned count UNUSED, char *field[],
 
 /* Ericsson $PERC,GPdbg - Debug output
  * Satellite tracking debug and status counter for Ericsson timing modules
+ *
+ * 0 - $PERC
+ * 1 - GPdbg
+ * 2 - type
  *
  * Two variants based on type field:
  *
@@ -3670,11 +3684,13 @@ static gps_mask_t processPERCGPdbg(unsigned count, char *field[],
  *
  * $PERC,GPppf,<phase_error>,<freq_error>,<status>,<leap_sec>,<quality>*XX
  *
- * Field 1: phase_error - Phase error in nanoseconds (signed)
- * Field 2: freq_error - Frequency error in ppb (parts per billion, signed)
- * Field 3: status - Status indicator (1=holdover/acquiring, 0=GPS-disciplined)
- * Field 4: leap_sec - UTC-GPS leap second offset (e.g., 18 in 2026)
- * Field 5: quality - PPS quality indicator (0=locked, 1=good, 2=degraded)
+ * 0 - $PERC
+ * 1 - GPppf
+ * 2 - phase_error - Phase error in nanoseconds (signed)
+ * 3 - freq_error - Frequency error in ppb (parts per billion, signed)
+ * 4 - status - Status indicator (1=holdover/acquiring, 0=GPS-disciplined)
+ * 5 - leap_sec - UTC-GPS leap second offset (e.g., 18 in 2026)
+ * 6 - quality - PPS quality indicator (0=locked, 1=good, 2=degraded)
  *
  * This sentence provides real-time oscillator discipline quality metrics.
  * Phase error indicates PPS timing offset, frequency error shows oscillator
@@ -3719,16 +3735,21 @@ static gps_mask_t processPERCGPppf(unsigned count UNUSED, char *field[],
  *
  * $PERC,GPppr,<tow_sec>,<gps_week>,<param>,<sv_count>,<pps_flag>,<reserved>*XX
  *
- * Field 1: tow_sec - GPS Time of Week in seconds (0-604799)
- * Field 2: gps_week - GPS week number
- * Field 3: delay - Cable delay in ns)
- * Field 4: sv_count - Number of satellites used in solution
- *                     Or leap secconds?
- * Field 5: pps_flag - PPS quality indicator (0=OK/locked, 3=not locked)
- * Field 6: reserved - Reserved field (always 0)
+ * 0 - $PERC
+ * 1 - GPppr
+ * 2 - tow_sec - GPS Time of Week in seconds (0-604799)
+ * 3 - gps_week - GPS week number
+ * 4 - delay - Cable delay in ns)
+ * 5 - sv_count - Number of satellites used in solution
+ * 6 - pps_flag - PPS quality indicator (0=OK/locked, 3=not locked)
+ * 7 - reserved - Reserved field (always 0)
  *
  * Critical timing sentence providing GPS time reference and PPS lock status.
  * The pps_flag field indicates whether PPS output is reliable.
+ *
+ * Source: "Synchronization of RBS in a network using a configurable GPS
+ *         Receiver Emulator" -- Ashar Waseem
+ *         https://uu.diva-portal.org/smash/get/diva2:573991/FULLTEXT01.pdf
  */
 static gps_mask_t processPERCGPppr(unsigned count UNUSED, char *field[],
                                    struct gps_device_t *session)
@@ -3790,9 +3811,11 @@ static gps_mask_t processPERCGPppr(unsigned count UNUSED, char *field[],
  *
  * $PERC,GPreh,<timestamp>,<health_code>*XX
  *
- * Field 1: timestamp - Time/date string
- *                       (format varies, often null "00:00:00 00/00/0000")
- * Field 2: health_code - Health status code (numeric)
+ * 0 - $PERC
+ * 1 - GPreh
+ * 2 - timestamp - Time/date string
+ *                 (format varies, often null "00:00:00 00/00/0000")
+ * 3 - health_code - Health status code (numeric)
  *
  * Periodic sentence (~19s interval) providing receiver health status.
  * Health code interpretation is device-specific.
@@ -3818,12 +3841,20 @@ static gps_mask_t processPERCGPreh(unsigned count UNUSED, char *field[],
  *
  * $PERC,GPsts,<mode>,<survey_flag>,<constellation>,<capabilities>*XX
  *
- * Field 1: mode - Operating mode (0=acquiring, 1=survey, 2=position-hold)
- * Field 2: survey_flag - Survey status (0=position valid, 1=no position)
- * Field 3: constellation - Constellation configuration (2=GPS+GLONASS)
- * Field 4: capabilities - 18-digit capability bitmask "010011111111011111"
+ * 0 - $PERC
+ * 1 - GPsts
+ * 2 - mode - Operating mode
+ *           (0=acquiring, 1=survey, 2=position-hold,
+              3=acquiring, have position)
+ * 3 - survey_flag - Survey status (0=position valid, 1=no position)
+ * 4 - constellation - Constellation configuration (2=GPS+GLONASS)
+ * 5 - capabilities - 18-digit capability bitmask "010011111111011111"
  *
  * Primary status sentence providing operating mode and system capabilities.
+ *
+ * Source: "Synchronization of RBS in a network using a configurable GPS
+ *         Receiver Emulator" -- Ashar Waseem
+ *         https://uu.diva-portal.org/smash/get/diva2:573991/FULLTEXT01.pdf
  */
 static gps_mask_t processPERCGPsts(unsigned count UNUSED, char *field[],
                                    struct gps_device_t *session)
@@ -3835,9 +3866,9 @@ static gps_mask_t processPERCGPsts(unsigned count UNUSED, char *field[],
         {0, "Acquiring"},
         {1, "Survey"},
         {2, "Position-hold"},
-        {3, "Overdetermined"},
-        {4, "Manual"},
-        {5, "3D-hold"},
+        {3, "Overdetermined"},    // ??
+        {4, "Manual"},            // ??
+        {5, "3D-hold"},           // ??
         {0, NULL},
     };
 
@@ -3918,6 +3949,18 @@ static gps_mask_t processPERCGPver(unsigned count UNUSED, char *field[],
 
     return mask;
 }
+
+/* $PFEC, AIcmd
+ * Used by saab-r4
+ */
+
+/* $PFEC, GPtps - Furuno time info.
+ * Also used by Ericcson, and HP58534a
+ *
+ * Source: "Synchronization of RBS in a network using a configurable GPS
+ *         Receiver Emulator" -- Ashar Waseem
+ *         https://uu.diva-portal.org/smash/get/diva2:573991/FULLTEXT01.pdf
+ */
 
 /* Trimble $PTNLRNM - Receiver Navigation Mode
  * Navigation mode status for Trimble/Ericsson receivers
@@ -6741,21 +6784,21 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
     } nmea_phrase[NMEA_NUM] = {
         {"PGLOR", NULL, 2,  false, processPGLOR}, // Android something...
         // Ericsson firmware status
-        {"PERC", "FWsts", 6, false, processPERCFWsts},
+        {"PERC", "FWsts", 8, false, processPERCFWsts},
         // Ericsson averaged position
-        {"PERC", "GPavp", 6, false, processPERCGPavp},
+        {"PERC", "GPavp", 8, false, processPERCGPavp},
         // Ericsson control/heartbeat
-        {"PERC", "GPctr", 6, false, processPERCGPctr},
+        {"PERC", "GPctr", 8, false, processPERCGPctr},
         // Ericsson debug output
         {"PERC", "GPdbg", 12, false, processPERCGPdbg},
         // Ericsson oscillator phase/freq
-        {"PERC", "GPppf", 5, false, processPERCGPppf},
+        {"PERC", "GPppf", 7, false, processPERCGPppf},
         // Ericsson GPS time reference
-        {"PERC", "GPppr", 6, false, processPERCGPppr},
+        {"PERC", "GPppr", 8, false, processPERCGPppr},
         // Ericsson receiver health
-        {"PERC", "GPreh", 2, false, processPERCGPreh},
+        {"PERC", "GPreh", 4, false, processPERCGPreh},
         // Ericsson receiver status
-        {"PERC", "GPsts", 4, false, processPERCGPsts},
+        {"PERC", "GPsts", 6, false, processPERCGPsts},
         // Ericsson version info
         {"PERC", "GPver", 6, false, processPERCGPver},
         // ignore Garmin DGPS Beacon Info
