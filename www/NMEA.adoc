@@ -1,7 +1,7 @@
 = NMEA Revealed
 Eric S. Raymond <esr@thyrsus.com>
 :author: Eric S. Raymond
-:date: 12 July 2025
+:date: 11 December 2026
 :description: A programmer's guide to NMEA0183, the GPS protocol reporting standard
 :email: <esr@thyrsus.com>
 :keywords: NMEA0183, GPS, standard, protocol
@@ -19,10 +19,29 @@ subset of NMEA 0183 or mutated from such as subset.  AIS, the
 Marine Automatic Identification system, also uses NMEA0183-like
 packet formats.
 
+The IEC later incorporated NMEA 0183 into IEC 61162-1.
+
 This document is a list of NMEA 0183 sentences with field descriptions.
 It is primarily intended to help people understand GPS reports, but
 also exists because the author finds life-critical protocols with
 only closed/proprietary documentation deeply offensive.
+
+Update: In 2020, SCOTUS rule ruled documents incorporated into U.S.
+         regulations and having the full force of law can not be
+         copyrighted. --
+         Georgia vs Public Resource.Org, Inc.  (590 U.S. 295)(2020)
+
+         See: <<<GEORGIA>>
+
+The NMEA 0183, 2007 version, can not be copyrighted because it was
+incorporated by reference into the U.S. Code of Federal Regulations
+(CFR), allowing public-access archives to host it legally.  Other
+versions may be still under copyright.
+
+As a result of the SCOTUS ruling, IEC 61162-1:2007, and several other
+previously locked up IEC documents, are available here:
+
+   <https://law.resource.org/pub/us/cfr/ibr/inc/iec/>
 
 The master of this document is in asciidoc format at the GPSD project
 website; you are probably seeing it as a web page.  You may encounter
@@ -42,6 +61,9 @@ It appears there is an international standard, IEC 61162-1, published
 in 2000, that is essentially NMEA 0183.  <<IEC61162-1>> says it "is closely
 aligned with NMEA 0183 version 2.30".  Unfortunately, it costs money
 and is not redistributable.
+
+Update: As of Decmber 2026, the now copyright free IEC 61122-1:2007 has
+been consulted to clarify some details.
 
 This collection of sentences is originally from the gpsdrive
 distribution, but adds more information on the following topics:
@@ -109,12 +131,16 @@ is variable, with 9600 probably the most common.  Most devices use
 8N1; there are rare exceptions that use 7N2 (San Jose Navigation) or
 even 8O1 (Trimble).
 
+Note: RS-232 specifies -12V/+12V signaling.  Up to a maximum -15V/+15V.
+Many supposedly RS-232 ports, and GNSS receivers, may instead use 0V/5V
+or 0V/3V signalling.  Mismatched voltages will lead to high serial data
+error rates, and corresponding checksum errors.
+
 == Sentence Mixes and NMEA Variations
 
-Most GPS sensors emit only RMC, GSA, GSV, GLL, VTG, and (rarely) ZDA.
+Many GPS sensors emit only RMC, GSA, GSV, GLL, VTG, and (rarely) ZDA.
 Newer ones conforming to NMEA 3.x may emit GBS as well. Other NMEA
-sentences are usually only emitted by high-end maritime navigation
-systems.
+sentences are only emitted by higher-end navigation systems.
 
 The form of VTG is incompatibly variable with NMEA version. See
 the detailed description of that sentence for details.
@@ -128,18 +154,18 @@ FAA Mode Indicator
 
 [frame="topbot",options="header"]
 |========================================================
-| Mode | Description
-| A | Autonomous mode
-| C | Quectel Querk, "Caution"
-| D | Differential Mode
-| E | Estimated (dead-reckoning) mode
-| F | RTK Float mode
-| M | Manual Input Mode
-| N | Data Not Valid
-| P | Precise (4.00 and later)
-| R | RTK Integer mode
-| S | Simulated Mode
-| U | Quectel Querk, "Unsafe"
+| Mode | Description|
+| A | Autonomous mode|
+| C | Caution| Quectel Querk
+| D | Differential Mode|
+| E | Estimated mode| dead-reckoning
+| F | RTK Float mode|
+| M | Manual Input Mode|
+| N | Data Not Valid|
+| P | Precise| NMEA 4.00 and later
+| R | RTK Integer mode|
+| S | Simulated Mode|
+| U | Unsafe| Quectel Querk
 |========================================================
 
 This field may be empty.  In pre-2.3 versions it is omitted. <<NTUM>> says
@@ -186,15 +212,20 @@ In NMEA 3.01 (and possibly some earlier versions), the character "^"
 (HEX 5E) is reserved as an introducer for two-character hex escapes
 using 0-9 and A-F, expressing an ISO 8859-1 (Latin-1) character <<ANON>>.
 
+As of December 2026, we have not seen this in any capture logs.
+
 The Checksum is mandatory, and the last field in a sentence.  It is
 the 8-bit XOR of all characters in the sentence, excluding the "$", "I",
 or "*" characters; but including all "," and "^".  It is encoded as
 two hexadecimal characters (0-9, A-F), the most-significant-nibble
-being sent first.
+being sent first.  Some vendors violate the standard and use
+lower case hex (a-f), or omit the checksum.
 
 Sentences are terminated by a <CR><LF> sequence.
 
-Maximum sentence length, including the $ and <CR><LF> is 82 bytes.
+Maximum sentence length, including the $ and <CR><LF> is 82 bytes.  This
+is violated by many vendors.  As of December 2026, the current hog
+champion is the MediaTel  mtk-3301, $PMTKCHN is a 205-character message.
 
 According to <<UNMEA>>, the NMEA standard requires that a field (such as
 altitude, latitude, or longitude) must be left empty when the GPS has
@@ -222,6 +253,9 @@ necessarily processed correctly on consumer-grade devices, and may not
 be available at all when a GPS receiver has just cold-booted. Thus,
 reported UTC time may be slightly inaccurate between a cold boot or leap
 second and the following subframe broadcast.
+
+Update:  As of 2026, there will be no additional leap seconds.  The
+number of leap seconds is fixed at 18 seconds going forward.
 
 GPS date and time are subject to a rollover problem in the 10-bit week
 number counter, which will re-zero every 1024 weeks (roughly every 19.6
@@ -281,15 +315,7 @@ In addition, some sentences may use empty fields to signify invalid
 data. It is not clear whether NMEA 0183 allows this, but real-world
 software must cope.
 
-.FAA Mode Indicator
-|================================================================
-|A | Autonomous mode
-|D | Differential mode
-|E | Estimated (dead reckoning) mode
-|M | Manual input mode
-|S | Simulator mode
-|N | Data not valid
-|================================================================
+The FAA Mode Indicator is described earlier in this document.
 
 == Talker IDs
 
@@ -301,35 +327,54 @@ address a specific one.
 NMEA sentences do, however, include a "talker ID" a two-character
 prefix that identifies the type of the transmitting unit.  By far the
 most common talker ID is "GP", identifying a generic GPS, but all of
-the following are well known:
+the following are well known, and gpsd has samples of them:
 
 .Common talker IDs
 |================================================================
-|$AI     | Alarm Indicator, (AIS?)
-|$AP     | Auto Pilot (pypilot?)
-|$BD     | BeiDou (China)
-|$CD     | Digital Selective Calling (DSC)
-|$EC     | Electronic Chart Display & Information System (ECDIS)
-|$GA     | Galileo Positioning System
-|$GB     | BeiDou (China)
-|$GI     | NavIC, IRNSS (India)
-|$GL     | GLONASS, according to IEIC 61162-1
-|$GN     | Combination of multiple satellite systems (NMEA 1083)
-|$GP     | Global Positioning System receiver
-|$GQ     | QZSS regional GPS augmentation system (Japan)
-|$HC     | Heading/Compass
+|$AP     | Auto Pilot Magnetic| pypilot
+|$BD     | BeiDou| China
+|$EC     | Electronic Chart Display & Information System| ECDIS
+|$GA     | Galileo Positioning System| EU
+|$GB     | BeiDou| China
+|$GI     | NavIC, IRNSS| India
+|$GL     | GLONASS| Russia
+|$GN     | Combination of multiple satellite systems| GNSS
+|$GP     | Global Positioning System receiver| GPS
+|$GQ     | QZSS regional GPS augmentation system| Japan
+|$GY     | Gyro | non-standard Unicore
+|$HC     | Heading/Compass magnetic
 |$HE     | Gyro, north seeking
 |$II     | Integrated Instrumentation
+|$IM     | ? | non standard, GPSD Forwarder
 |$IN     | Integrated Navigation
-|$LC     | Loran-C receiver (obsolete)
-|$Pxxx   | Proprietary (Vendor specific)
-|$PQ     | QZSS (Quectel Quirk)
-|$QZ     | QZSS regional GPS augmentation system (Japan)
-|$SD     | Depth Sounder
-|$ST     | Skytraq
-|$TI     | Turn Indicator
-|$YX     | Transducer
-|$WI     | Weather Instrument
+|$Ke     | Kernel| non standard Venus634LP
+|$Pxxx   | Proprietary| Vendor specific
+|$PASHR  | Proprietary Ashtech
+|$PDTINFO | Proprietary Unicore
+|$PERC   | Proprietary Ericcson
+|$PERD   | Proprietary Furuno
+|$PFEC   | Proprietary Furuno
+|$PFST   | Proprietary Fastrax
+|$PGRM   | Prorietary Garmin
+|$PGLOR  | Proprietary Broadcom| formerly Global Locate
+|$PJLT   | Proprietary Jackson Labs
+|$PMTK   | Proprietary MediaTek
+|$PMGN   | Proprietary Magellan
+|$PORZD  | Proprietary NVS Technologies
+|$POLYN  | Proprietary PolyNav
+|$PRWI   | Proprietary Rockwell International
+|$PQ     | Proprietary Quectel
+|$PSTI   | Proprietary SkyTraq
+|$PSTM   | Proprietary ST microelectronic
+|$PTN    | Proprietary Trimble Navigation
+|$PTFT   | Proprietary FT-TEC Electronics GmbH
+|$PUBX   | Proprietary u-blox
+|$QZ     | QZSS regional GPS augmentation system| Japan
+|$SD     | Depth Sounder|
+|$Sk     | Depth Sounder|
+|$SN     | Electronic positioning system|
+|$ST     | Skytraq| Not Standard
+|$WI     | Weather Instrument|
 |================================================================
 
 EC -- ECDIS is a specialized geographical information system intended
@@ -3000,6 +3045,10 @@ Described in <<MALTESE>>, actually a Maltese government document.
 - [[[CANBUS]]]
   "Wikipedia: CAN bus"
   https://en.wikipedia.org/wiki/CAN_bus
+
+- [[[GEORGIA]]]
+  "Wikipedia: Georgia v. Public.Resource.Org, Inc."
+  https://en.wikipedia.org/wiki/Georgia_v._Public.Resource.Org,_Inc.
 
 - [[[NMEA2000]]]
   "Wikipedia: NMEA 2000"
