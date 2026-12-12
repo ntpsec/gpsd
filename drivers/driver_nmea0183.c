@@ -3385,6 +3385,7 @@ static gps_mask_t processPASHR(unsigned count UNUSED, char *field[],
  * 5 - state - Firmware state (0-3)
  * 6 - substatus - Sub-status code (0=normal, 1=0xD, 2=0xE)
  * 7 - type - Type indicator
+ * 8 - checksum
  *
  * Periodic sentence (~19s interval) providing firmware status details.
  * Status groups contain device-specific diagnostic information.

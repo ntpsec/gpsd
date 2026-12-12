@@ -2770,7 +2770,7 @@ $CDDSC is described in <<CDDSC>>.
 
 This list is very incomplete.
 
-=== PASHR - RT300 proprietary roll and pitch sentence
+=== PASHR - Ashtech, RT300 proprietary roll and pitch sentence
 
 ------------------------------------------------------------------------------
          1           2   3    4      5      6     7     8     9  10 11 12
@@ -2800,7 +2800,58 @@ Example:
 
 $PASHR,085335.000,224.19,T,-01.26,+00.83,+00.00,0.101,0.113,0.267,1,0*06
 
-=== PGLOR - Quectel
+=== $PERC,FWsts - Ericsson  - Firmware version and status information
+
+------------------------------------------------------------------------------
+           1      2      3      4    5 6 7  8
+           |      |      |      |    | | |  |
+ * $PERC,FWsts,xxyyzz,xxyyzz,xxyyzz>,s,s,t*xx
+------------------------------------------------------------------------------
+
+Field Number:
+
+0. $PERC
+1. FWsts
+2. xxyyzz - Status group 1 (6 digits, format XXYYZZ)
+3. xxyyzz - Status group 2 (6 digits, format XXYYZZ)
+4. xxyyzz - Status group 3 (6 digits, format XXYYZZ)
+5. s - state - Firmware state (0-3)
+6. s - substatus -  Sub-status code (0=normal, 1=0xD, 2=0xE)
+7. type - Type indicator (0=Normal, 1=Type 1, 2=Type 2, 3=Type 3)
+8. xx - checksum
+
+Example: $PERC,FWsts,010100,,,0,0,0*7D
+
+Periodic sentence (~19s interval) providing firmware status details.
+Status groups contain device-specific diagnostic information.
+
+=== $PERC,GPavp - Ericsson  - Averaged Position
+
+------------------------------------------------------------------------------
+          1      2     3      4     5      6   7  8
+          |      |     |      |     |      |   |  |
+ $PERC,GPavp,ddmm.mmmm,a,dddmm.mmmm,a,dddddd,d,a*xx
+------------------------------------------------------------------------------
+
+0. $PERC
+1. GPavp
+2. Latitude in ddmm.mmmm format.  d is degrees.  m is minutes
+3. Latitude hemisphere (N/S)
+4. Longitude in dddmm.mmmm format.  d is degrees.  m is minutes
+5. Longitude hemisphere (E/W)
+6. Altitude in meters (HAE or MSL?)
+7. Altitude units (M=meters)
+8. xx - checksum
+
+Example: $PERC,GPavp,4111.5950,N,11156.5597,W,001492.2,M*2E
+
+This sentence appears only in mode 2 (position-hold) and provides the
+surveyed average position that the timing module uses as its reference.
+Format matches standard NMEA position encoding.
+
+Source: <<WASEEM>>
+
+=== PGLOR - Broadcom (formerly Global Loate), Quectel
 
 Undocumented Quectel messages.  Found in LC79D GNSS.
 
@@ -3152,3 +3203,8 @@ Described in <<MALTESE>>, actually a Maltese government document.
 - [[[GLOBALSAT]]]
   "iGlobalSat WorldCom Corporation"
   https://www.globalsat.com.tw/
+
+- [[[WASEEM]]]
+  "Synchronization of RBS in a network using a configurable GPS Receiver
+  Emulator" -- Ashar Waseem
+  https://uu.diva-portal.org/smash/get/diva2:573991/FULLTEXT01.pdf
