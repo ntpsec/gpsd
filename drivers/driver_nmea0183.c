@@ -7246,8 +7246,9 @@ gps_mask_t nmea_parse(char *sentence, struct gps_device_t *session)
          *  MTK-3301 emits $POLYN
          *  Skytraq S2525F8-BD-RTK emits $STI
          *  Telit SL869 emits $GPTXT
-         *  Ashtech (old!) $PASHR,MCA and $PASHR,PBN with no checksum
-         * All undocumented,  Let them fail, except $STI.
+         *  Ashtech (old!) $PASHR,MCA and $PASHR,PBN
+         *  PolyNav, MTK-3301 $POLYN
+         * All poorly undocumented,  Let them fail, except $STI and $GPTXT.
          */
         if (0 != strncmp(session->nmea.field[0], "STI", 4) &&
             0 != strncmp(session->nmea.field[0], "GPTXT", 4)) {
