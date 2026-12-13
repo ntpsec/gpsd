@@ -3389,6 +3389,9 @@ static gps_mask_t processPASHR(unsigned count UNUSED, char *field[],
  *
  * Periodic sentence (~19s interval) providing firmware status details.
  * Status groups contain device-specific diagnostic information.
+ *
+ * Source:
+ *  https://github.com/lukejenkins/gnss/blob/main/ericsson/gru_04/PROTOCOL_REFERENCE.md
  */
 static gps_mask_t processPERCFWsts(unsigned count UNUSED, char *field[],
                                    struct gps_device_t *session)
@@ -3404,7 +3407,7 @@ static gps_mask_t processPERCFWsts(unsigned count UNUSED, char *field[],
         {0, NULL},
     };
 
-    // field[0]="PERC", field[1]="FWsts", data starts at field[2]
+    // field[0]="PERC", field[1]="FWsts"
     grp1 = atoi(field[2]);
     grp2 = atoi(field[3]);
     grp3 = atoi(field[4]);
@@ -3412,7 +3415,7 @@ static gps_mask_t processPERCFWsts(unsigned count UNUSED, char *field[],
     substatus = atoi(field[6]);
     type = atoi(field[7]);
 
-    GPSD_LOG(LOG_DATA, &session->context->errout,
+    GPSD_LOG(LOG_PROG, &session->context->errout,
              "NMEA0183: PERC,FWsts: groups=%06d,%06d,%06d state=%d "
              "substatus=%d type=%s(%d)\n",
              grp1, grp2, grp3, state, substatus,
@@ -3442,6 +3445,8 @@ static gps_mask_t processPERCFWsts(unsigned count UNUSED, char *field[],
  * Source: "Synchronization of RBS in a network using a configurable GPS
  *         Receiver Emulator" -- Ashar Waseem
  *         https://uu.diva-portal.org/smash/get/diva2:573991/FULLTEXT01.pdf
+ *
+ * https://github.com/lukejenkins/gnss/blob/main/ericsson/gru_04/PROTOCOL_REFERENCE.md
  */
 static gps_mask_t processPERCGPavp(unsigned count UNUSED, char *field[],
                                    struct gps_device_t *session)
@@ -3449,8 +3454,7 @@ static gps_mask_t processPERCGPavp(unsigned count UNUSED, char *field[],
     gps_mask_t mask = ONLINE_SET;
     double lat, lon, alt;
 
-    // field[0]="PERC", field[1]="GPavp", data starts at field[2]
-    // Format: lat, lat_ns, lon, lon_ew, alt, alt_unit
+    // field[0]="PERC", field[1]="GPavp"
     lat = decode_lat_or_lon(field[2]);
     if ('S' == field[3][0]) {
         lat = -lat;
@@ -3463,7 +3467,7 @@ static gps_mask_t processPERCGPavp(unsigned count UNUSED, char *field[],
 
     alt = safe_atof(field[6]);
 
-    GPSD_LOG(LOG_DATA, &session->context->errout,
+    GPSD_LOG(LOG_PROG, &session->context->errout,
              "NMEA0183: PERC,GPavp: lat=%.6f lon=%.6f alt=%.1fm\n",
              lat, lon, alt);
 
@@ -3479,18 +3483,18 @@ static gps_mask_t processPERCGPavp(unsigned count UNUSED, char *field[],
 /* Ericsson $PERC,GPctr - Control/heartbeat
  * Periodic heartbeat and configuration status message for timing modules
  *
- * $PERC,GPctr,<direction>,<data>,<f3>,<f4>,<config_byte>,<f6>,<f7>*XX
+ * $PERC,GPctr,<direction>,<data>,<f3>,<f4>,<f5>,<f6>,<f7>*XX
  *
  * 0 - $PERC
  * 1 - GPctr
  * 2 - direction - 'R'=Read response, 'V'=Value notification
  * 3 - data - Configuration data (21 bytes per sentence)
- * 4-7 - Additional config fields
- * 8 - config_byte - Configuration byte
- * 9 - Reserved  ??
+ * 4-8 - Additional config fields
+ * 9 - checksum
+ *
+ * Example: $PERC,GPctr,R,,,1,,*39
  *
  * Periodic sentence (~15s interval) serving as keepalive/heartbeat.
- * Provides configuration and status information.
  */
 static gps_mask_t processPERCGPctr(unsigned count UNUSED, char *field[],
                                    struct gps_device_t *session)
@@ -3499,13 +3503,13 @@ static gps_mask_t processPERCGPctr(unsigned count UNUSED, char *field[],
     char direction;
     int config_byte = 0;
 
-    // field[0]="PERC", field[1]="GPctr", data starts at field[2]
+    // field[0]="PERC", field[1]="GPctr"
     direction = field[2][0];
     if (field[6][0] != '\0') {
         config_byte = atoi(field[6]);
     }
 
-    GPSD_LOG(LOG_DATA, &session->context->errout,
+    GPSD_LOG(LOG_PROG, &session->context->errout,
              "NMEA0183: PERC,GPctr: direction=%c data=%s config=%d\n",
              direction, field[3], config_byte);
 
@@ -3522,16 +3526,47 @@ static gps_mask_t processPERCGPctr(unsigned count UNUSED, char *field[],
  * Two variants based on type field:
  *
  * Type 1: Satellite tracking debug (4 messages per second when enabled)
- * $PERC,GPdbg,1,<page_count>,<page_num>,<sv_data>...*XX
+ * $PERC,GPdbg,1,page_count,page_num,sv1,sv2,sv3,sv4,sv5,sv6,sv7*XX
  *
- * Pages 1-3: Up to 7 satellites per page in PPPSSXX format:
+ * 3 - page count
+ * 4 - page, 1-3: Up to 7 satellites per page
+ * 5-11 - sv data: PPPSSXX format:
  *   PPP = PRN (3 digits)
  *   SS = SNR (2 digits)
  *   XX = Status (2 hex digits: 00=solid, 01=weak, 05=acquiring)
+ * 12 - checksum
  *
- * Page 10: Timing/phase measurements with bitmask
- *   field[5] = Satellite bitmask (hex, e.g., 07FF = 11 sats)
- *   fields[6-19] = Timing/phase/frequency measurements
+ * Eample:
+ * $PERC,GPdbg,1,3,1,0242900,0192200,0251201,0211305,0113800,0172000,0124600*57
+ * $PERC,GPdbg,1,3,2,0223600,0062100,0884300,0772600,0762800,0701801,0873400*51
+ * $PERC,GPdbg,1,3,3,0784000,,,,,,*54
+ *
+ * Subvariant of Type 1 when page count is 10:
+ *
+ * $PERC,GPdbg,1,10,mask,used,seen,ftype,rtk,err,u,uu,uu,uu,uu,tp1,tp2,xx,xx*XX
+ *
+ * 0 - $PERC
+ * 1 - GPdbg
+ * 2 - type set to 1
+ * 3 - page count set to 10.
+ * 4 - flags, hex
+ * 5 - sats_used
+ * 6 - sats_seen
+ * 7 - fix_type
+ * 8 - rtk_status
+ * 9 - err
+ * 10 - ?
+ * 11 - ?
+ * 12 - ?
+ * 13 - ?
+ * 14 - temperature 1
+ * 15 - temperature 2
+ * 16 - fault code, hex
+ * 17 - ?
+ * 18 - chacksum
+ *
+ * Example:
+ $PERC,GPdbg,1,10,07FF,11,19,1,2,0,02000,02000,4,1,+015.4,+007.6,02,06,0000*7E
  *
  * Type 2: Status counter debug
  * $PERC,GPdbg,2,<counter>*XX
@@ -3546,8 +3581,14 @@ static gps_mask_t processPERCGPdbg(unsigned count, char *field[],
     unsigned type, page_count, page_num, u;
     bool ok = false;
 
-    // field[0]="PERC", field[1]="GPdbg", data starts at field[2]
+    // field[0]="PERC", field[1]="GPdbg"
     type = gpsd_atou(field[2], &ok);
+    if (!ok) {
+        GPSD_LOG(LOG_WARN, &session->context->errout,
+                 "NMEA0183: PERC,GPdbg: unknown type=%.10s count %u\n",
+                 field[2], count);
+        return mask;
+    }
 
     if (1 == type) {
         unsigned expected = 12;
@@ -3568,22 +3609,20 @@ static gps_mask_t processPERCGPdbg(unsigned count, char *field[],
             return mask;
         }
 
-        if (10 == page_num) {
+        if (10 == page_count) {
             expected = 19;
-        } else if (2047 == page_num) {
-            expected = 14;
         }
         if (expected > count) {
             GPSD_LOG(LOG_WARN, &session->context->errout,
-                     "NMEA0183: %.10s,%.80s type 1 got %u fields "
+                     "NMEA0183: %.10s,%.80s type 1/%u got %u fields "
                      "expected %u\n",
-                     field[0], field[1], count, expected);
+                     field[0], field[1], page_count, count, expected);
             return mask;
         }
-        if (10 == page_num) {
-            // Page 10: Special format with timing/phase data
-            // As of December 2026, no sample of this.
-            unsigned flags = (unsigned)strtol(field[3], NULL, 16);
+        switch (page_count) {
+        case 10:
+            // Page count 10: Special format with timing/phase data
+            unsigned flags = (unsigned)strtol(field[4], NULL, 16);
             unsigned sats_used = gpsd_atou(field[5], &ok);
             unsigned sats_seen = gpsd_atou(field[6], &ok);
             unsigned fix_type = gpsd_atou(field[7], &ok);
@@ -3592,7 +3631,7 @@ static gps_mask_t processPERCGPdbg(unsigned count, char *field[],
             double temp1 = safe_atof(field[15]);
             double temp2 = safe_atof(field[16]);
             unsigned fault = (unsigned)strtol(field[17], NULL, 16);
-            GPSD_LOG(LOG_DATA, &session->context->errout,
+            GPSD_LOG(LOG_PROG, &session->context->errout,
                      "NMEA0183: PERC,GPdbg: type=1 page=%u/%u flags x%04x "
                      "used %u seen %u fix_type %u rtk_status %u err %u "
                      "timing [%s,%s] state [%s,%s] "
@@ -3601,28 +3640,19 @@ static gps_mask_t processPERCGPdbg(unsigned count, char *field[],
                      sats_used, sats_seen, fix_type, rtk_status, err,
                      field[9], field[10], field[11], field[12],
                      field[13], field[14], temp1, temp2, fault);
-        } else if (2047 == page_num) {
-            // Page 2047: Special format Receiver Telemetry Summery
-            unsigned sats_used = gpsd_atou(field[5], &ok);
-            unsigned sats_seen = gpsd_atou(field[6], &ok);
-            unsigned pps1 = gpsd_atou(field[7], &ok);
-            unsigned pps2 = gpsd_atou(field[8], &ok);
-            GPSD_LOG(LOG_DATA, &session->context->errout,
-                     "NMEA0183: PERC,GPdbg: type=1 page=%u/%u "
-                     "used %u seen %u pps1 %u pps2 %u "
-                     "[%s,%s,%s,%s,%s,%s,%s]\n",
-                     page_num, page_count,
-                     sats_used, sats_seen, pps1, pps2,
-                     field[9], field[10], field[11], field[12],
-                     field[13], field[14], field[15]);
-        } else {
+            break;
+        case 1:
+            FALLTHROUGH
+        case 2:
+            FALLTHROUGH
+        case 3:
             /* Pages 1-3: Satellite tracking data
              * Format: PRN(3)+SNR(2)+Status(2) = 7 digits per satellite
              *  status 0 = healthy/used, 1 == tracked/not used,
              *  5 = not-tracked or used
              */
 
-            GPSD_LOG(LOG_DATA, &session->context->errout,
+            GPSD_LOG(LOG_PROG, &session->context->errout,
                      "NMEA0183: PERC,GPdbg: type 1 page %u/%u count %u\n",
                      page_num, page_count, count);
 
@@ -3653,17 +3683,23 @@ static gps_mask_t processPERCGPdbg(unsigned count, char *field[],
                 }
                 status = (unsigned)strtol(field[u] + 5, NULL, 16);
 
-                GPSD_LOG(LOG_DATA, &session->context->errout,
+                GPSD_LOG(LOG_PROG, &session->context->errout,
                          "NMEA0183: PERC,GPdbg: sv%u: PRN %02u SNR %02u "
                          "status x%02x (%s)\n",
                          u - 4, prn, snr, status,
                          0 == status ? "used" : "");
             }
+            break;
+        default:
+            GPSD_LOG(LOG_WARN, &session->context->errout,
+                     "NMEA0183: %.10s,%.80s type 1 invalid page number %s\n",
+                     field[0], field[1], field[4]);
+            return mask;
         }
     } else if (2 == type) {
         // Status counter debug.  As of Dec 2026, no samples
         int counter = atoi(field[3]);
-        GPSD_LOG(LOG_DATA, &session->context->errout,
+        GPSD_LOG(LOG_PROG, &session->context->errout,
                  "NMEA0183: PERC,GPdbg: type 2 counter %d\n",
                  counter);
     } else {
@@ -3697,35 +3733,44 @@ static gps_mask_t processPERCGPdbg(unsigned count, char *field[],
  * Phase error indicates PPS timing offset, frequency error shows oscillator
  * stability relative to GPS reference. Leap seconds typically appear ~2.5
  * minutes after first fix.
+ *
+ * $PERC,GPppf,-05.2,-003.5,0,18,0*4D
+ *
+ * Source:
+ * https://github.com/lukejenkins/gnss/blob/main/ericsson/gru_04/PROTOCOL_REFERENCE.md
  */
 static gps_mask_t processPERCGPppf(unsigned count UNUSED, char *field[],
                                    struct gps_device_t *session)
 {
     gps_mask_t mask = ONLINE_SET;
-    double phase_error, freq_error;
-    int status, leap_sec, quality;
+    bool status_ok, leap_ok;
 
-    // field[0]="PERC", field[1]="GPppf", data starts at field[2]
-    phase_error = safe_atof(field[2]);
-    freq_error = safe_atof(field[3]);
-    status = atoi(field[4]);
-    leap_sec = atoi(field[5]);
-    quality = atoi(field[6]);
+    // field[0]="PERC", field[1]="GPppf"
+    double phase_error = safe_atof(field[2]);
+    double freq_error = safe_atof(field[3]);
+    unsigned status = gpsd_atou(field[4], &status_ok);
+    int leap_sec = gpsd_atoi(field[5], &leap_ok);
+    unsigned quality = atoi(field[6]);
 
-    // Note: Always populate oscillator data - distros configure builds
-    // inconsistently. The oscillator field is part of the standard API.
-    session->gpsdata.osc.running = true;
-    session->gpsdata.osc.reference = true;
-    session->gpsdata.osc.disciplined = (status == 0);
+    if (status_ok) {
+        /* Always populate oscillator data - distros configure builds
+         * inconsistently. The oscillator field is part of the standard API. */
+        session->gpsdata.osc.running = true;
+        session->gpsdata.osc.reference = true;
+        session->gpsdata.osc.disciplined = (status == 0);
+    }
     session->gpsdata.osc.delta = (int)phase_error;
     mask |= OSCILLATOR_SET;
 
-    // Store leap seconds (can be negative in the future!)
-    session->gpsdata.leap_seconds = leap_sec;
+    if (leap_ok) {
+        // Store leap seconds
+        // FIXME: not the right way to do it.  use newdata
+        session->gpsdata.leap_seconds = leap_sec;
+    }
 
-    GPSD_LOG(LOG_DATA, &session->context->errout,
-             "NMEA0183: PERC,GPppf: phase=%.1fns freq=%.1fppb "
-             "disciplined=%d leap=%d quality=%d\n",
+    GPSD_LOG(LOG_PROG, &session->context->errout,
+             "NMEA0183: PERC,GPppf: phase %.1f ns freq %.1f ppb "
+             "disciplined %d leap %d quality %d\n",
              phase_error, freq_error, (status == 0), leap_sec, quality);
 
     return mask;
@@ -3734,6 +3779,7 @@ static gps_mask_t processPERCGPppf(unsigned count UNUSED, char *field[],
 /* Ericsson $PERC,GPppr - Position pulse reference
  * GPS time reference and PPS quality for timing modules
  *
+ * $PERC,GPppr,588250,02403,00050,00,3,0*4C
  * $PERC,GPppr,<tow_sec>,<gps_week>,<param>,<sv_count>,<pps_flag>,<reserved>*XX
  *
  * 0 - $PERC
@@ -3745,12 +3791,16 @@ static gps_mask_t processPERCGPppf(unsigned count UNUSED, char *field[],
  * 6 - pps_flag - PPS quality indicator (0=OK/locked, 3=not locked)
  * 7 - reserved - Reserved field (always 0)
  *
+ *
  * Critical timing sentence providing GPS time reference and PPS lock status.
  * The pps_flag field indicates whether PPS output is reliable.
  *
  * Source: "Synchronization of RBS in a network using a configurable GPS
  *         Receiver Emulator" -- Ashar Waseem
  *         https://uu.diva-portal.org/smash/get/diva2:573991/FULLTEXT01.pdf
+ *
+ * https://github.com/lukejenkins/gnss/blob/main/ericsson/gru_04/PROTOCOL_REFERENCE.md
+ *
  */
 static gps_mask_t processPERCGPppr(unsigned count UNUSED, char *field[],
                                    struct gps_device_t *session)
@@ -3765,16 +3815,17 @@ static gps_mask_t processPERCGPppr(unsigned count UNUSED, char *field[],
         {0, NULL},
     };
 
-    // field[0]="PERC", field[1]="GPppr", data starts at field[2]
+    // field[0]="PERC", field[1]="GPppr"
     unsigned tow_sec = gpsd_atou(field[2], &ok);
     unsigned gps_week = gpsd_atou(field[3], &ok);
+    // Cable delay parameter (constant 50ns on GRU 04??)
     unsigned delay = gpsd_atou(field[4], &ok);
     unsigned sv_count = gpsd_atou(field[5], &ok);
     unsigned pps_flag = gpsd_atou(field[6], &ok);
     // field[7] is reserved (always 0)
     unsigned reserved = gpsd_atou(field[7], &ok);
 
-    GPSD_LOG(LOG_DATA, &session->context->errout,
+    GPSD_LOG(LOG_PROG, &session->context->errout,
              "NMEA0183: PERC,GPppr: week %u tow %u delay %u sats %u "
              "pps_flag %s(%d) reserved %u\n",
              gps_week, tow_sec, delay, sv_count,
@@ -3788,12 +3839,7 @@ static gps_mask_t processPERCGPppr(unsigned count UNUSED, char *field[],
 
     // Save satellite count
     session->gpsdata.satellites_used = (int)sv_count;
-    mask |= SATELLITE_SET;
-
-    /* Cable delay parameter (constant 50ns on GRU 04??)
-     * Logged for reference - no suitable API field for cable delay */
-    GPSD_LOG(LOG_DATA, &session->context->errout,
-             "NMEA0183: Cable delay compensation: %u\n", delay);
+    mask |= SATELLITE_SET;    // ???
 
     // Save PPS lock status to oscillator structure
     // pps_flag: 0 = locked/OK, 3 = not locked
@@ -3810,6 +3856,7 @@ static gps_mask_t processPERCGPppr(unsigned count UNUSED, char *field[],
 /* Ericsson $PERC,GPreh - Receiver health
  * Health status for timing modules
  *
+ * $PERC,GPreh,00:00:00 00/00/0000,8*58
  * $PERC,GPreh,<timestamp>,<health_code>*XX
  *
  * 0 - $PERC
@@ -3817,21 +3864,24 @@ static gps_mask_t processPERCGPppr(unsigned count UNUSED, char *field[],
  * 2 - timestamp - Time/date string
  *                 (format varies, often null "00:00:00 00/00/0000")
  * 3 - health_code - Health status code (numeric)
+ *                   0 = Good time, 8 = healthy but no time yet
  *
  * Periodic sentence (~19s interval) providing receiver health status.
  * Health code interpretation is device-specific.
+ *
+ * Source:
+ *  https://github.com/lukejenkins/gnss/blob/main/ericsson/gru_04/PROTOCOL_REFERENCE.md
  */
 static gps_mask_t processPERCGPreh(unsigned count UNUSED, char *field[],
                                    struct gps_device_t *session)
 {
     gps_mask_t mask = ONLINE_SET;
-    int health_code;
 
-    // field[0]="PERC", field[1]="GPreh", data starts at field[2]
-    health_code = atoi(field[3]);
+    // field[0]="PERC", field[1]="GPreh"
+    unsigned health_code = atoi(field[3]);
 
-    GPSD_LOG(LOG_DATA, &session->context->errout,
-             "NMEA0183: PERC,GPreh: timestamp=%s health=%d\n",
+    GPSD_LOG(LOG_PROG, &session->context->errout,
+             "NMEA0183: PERC,GPreh: timestamp=%.30s health=%u\n",
              field[2], health_code);
 
     return mask;
@@ -3840,22 +3890,24 @@ static gps_mask_t processPERCGPreh(unsigned count UNUSED, char *field[],
 /* Ericsson $PERC,GPsts - Receiver status
  * Timing module operating mode and constellation information
  *
+ * $PERC,GPsts,2,0,2,010011111111011111*7B
  * $PERC,GPsts,<mode>,<survey_flag>,<constellation>,<capabilities>*XX
  *
  * 0 - $PERC
  * 1 - GPsts
- * 2 - mode - Operating mode
- *           (0=acquiring, 1=survey, 2=position-hold,
-              3=acquiring, have position)
- * 3 - survey_flag - Survey status (0=position valid, 1=no position)
- * 4 - constellation - Constellation configuration (2=GPS+GLONASS)
- * 5 - capabilities - 18-digit capability bitmask "010011111111011111"
+ * 2 - Operating mode (0=acquiring, 1=survey, 2=position-hold,
+ *                     3=acquiring, have position)
+ * 3 - Survey status (0=position valid, 1=no position)
+ * 4 - Constellation configuration (=GPS, 2=GPS+GLONASS)
+ * 5 - capabilities mask - 4, 18, or 26-digit:   "010011111111011111"
  *
  * Primary status sentence providing operating mode and system capabilities.
  *
  * Source: "Synchronization of RBS in a network using a configurable GPS
  *         Receiver Emulator" -- Ashar Waseem
  *         https://uu.diva-portal.org/smash/get/diva2:573991/FULLTEXT01.pdf
+ *
+ * https://github.com/lukejenkins/gnss/blob/main/ericsson/gru_04/PROTOCOL_REFERENCE.md
  */
 static gps_mask_t processPERCGPsts(unsigned count UNUSED, char *field[],
                                    struct gps_device_t *session)
@@ -3867,18 +3919,16 @@ static gps_mask_t processPERCGPsts(unsigned count UNUSED, char *field[],
         {0, "Acquiring"},
         {1, "Survey"},
         {2, "Position-hold"},
-        {3, "Overdetermined"},    // ??
-        {4, "Manual"},            // ??
-        {5, "3D-hold"},           // ??
+        {3, "Re-acquiring"},
         {0, NULL},
     };
 
-    // field[0]="PERC", field[1]="GPsts", data starts at field[2]
+    // field[0]="PERC", field[1]="GPsts"
     mode = atoi(field[2]);
     survey_flag = atoi(field[3]);
     constellation = atoi(field[4]);
 
-    GPSD_LOG(LOG_DATA, &session->context->errout,
+    GPSD_LOG(LOG_PROG, &session->context->errout,
              "NMEA0183: PERC,GPsts: mode=%s(%d) survey_flag=%d "
              "constellation=%d capabilities=%s\n",
              val2str(mode, vpercgpsts_mode), mode, survey_flag,
@@ -3887,9 +3937,8 @@ static gps_mask_t processPERCGPsts(unsigned count UNUSED, char *field[],
     /* Map receiver operating mode to fix status
      * Survey and Position-hold modes are timing receiver states */
     if (1 == mode ||
-        2 == mode ||
-        4 == mode) {
-        // Survey, Position-hold, or Manual → timing mode
+        2 == mode) {
+        // Survey, Position-hold → timing mode
         session->newdata.status = STATUS_TIME;
         mask |= STATUS_SET;
     } else if (0 == mode) {
@@ -3897,7 +3946,6 @@ static gps_mask_t processPERCGPsts(unsigned count UNUSED, char *field[],
         session->newdata.status = STATUS_GPS;
         mask |= STATUS_SET;
     }
-    // Modes 3 (Overdetermined) and 5 (3D-hold) not mapped
 
     return mask;
 }
@@ -3907,12 +3955,20 @@ static gps_mask_t processPERCGPsts(unsigned count UNUSED, char *field[],
  *
  * $PERC,GPver,<model>,<part_num>,<hw_rev>,<serial>*XX
  *
- * Field 0: $PERC
- * Field 1: GPver
- * Field 2: model - "GRU 04 01" or "GRU 04 02"
- * Field 3: part_num - "NCD 901 65/1" or "NCD 901 78/1"
- * Field 4: hw_rev - Hardware revision (e.g., "R1E")
- * Field 5: serial - Serial number
+ * 0: $PERC
+ * 1: GPver
+ * 2: model - "GRU 04 01" or "GRU 04 02"
+ * 3: part_num - "NCD 901 65/1" or "NCD 901 78/1"
+ * 4: hw_rev - Hardware revision (e.g., "R1E")
+ * 5: serial - Serial number
+ * 6: build - 2 digit build number (optional)
+ * 7: checksum
+ *
+ * Example:
+ *  $PERC,GPver,GRU 04 01,NCD 901 65/1,R1E,E640226882.2050*0B
+ *
+ * Source:
+ *  https://github.com/lukejenkins/gnss/blob/main/ericsson/gru_04/PROTOCOL_REFERENCE.md
  */
 static gps_mask_t processPERCGPver(unsigned count UNUSED, char *field[],
                                    struct gps_device_t *session)
@@ -3922,14 +3978,14 @@ static gps_mask_t processPERCGPver(unsigned count UNUSED, char *field[],
     char new_serial[sizeof(session->gpsdata.dev.sernum)] = "";
     char old_subtype[sizeof(session->subtype)] = "";
 
-    // field[0]="PERC", field[1]="GPver", data starts at field[2]
+    // field[0]="PERC", field[1]="GPver"
     // Save old subtype for comparison
     strlcpy(old_subtype, session->subtype, sizeof(old_subtype));
     strlcpy(new_serial, field[5], sizeof(new_serial));
 
     // Build subtype directly into session->subtype
     (void)snprintf(session->subtype, sizeof(session->subtype),
-                   "%s %s %s",
+                   "%.30s %.30s %.30s",
                    field[2], field[3], field[4]);
 
     // Only log at high level if changed
@@ -3940,7 +3996,7 @@ static gps_mask_t processPERCGPver(unsigned count UNUSED, char *field[],
                  session->subtype, new_serial);
         mask |= DEVICEID_SET;
     } else {
-        GPSD_LOG(LOG_DATA, &session->context->errout,
+        GPSD_LOG(LOG_PROG, &session->context->errout,
                  "NMEA0183: PERC,GPver: (unchanged)\n");
     }
 
