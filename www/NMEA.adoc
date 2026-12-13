@@ -26,14 +26,14 @@ It is primarily intended to help people understand GPS reports, but
 also exists because the author finds life-critical protocols with
 only closed/proprietary documentation deeply offensive.
 
-Update: In 2020, SCOTUS rule ruled documents incorporated into U.S.
+Update: In 2020, SCOTUS ruled documents incorporated into U.S.
          regulations and having the full force of law can not be
          copyrighted. --
          Georgia vs Public Resource.Org, Inc.  (590 U.S. 295)(2020)
 
-         See: <<<GEORGIA>>
+         See: <<GEORGIA>>
 
-The NMEA 0183, 2007 version, can not be copyrighted because it was
+The NMEA 0183, 2007 version, can no longer be copyrighted because it was
 incorporated by reference into the U.S. Code of Federal Regulations
 (CFR), allowing public-access archives to host it legally.  Other
 versions may be still under copyright.
@@ -53,7 +53,7 @@ obsolescent.
 
 This collection may originally have been redacted from the document
 cited as <<BETKE>>; see the list of sources at the end of this
-document.  The official NMEA 0183 standard was not consulted at any
+tdocument.  The official NMEA 0183 standard was not consulted at any
 point, thus this document is not a derivative work of that standard
 and is not controlled by the rapacious lawyers of NMEA.
 
@@ -330,7 +330,10 @@ most common talker ID is "GP", identifying a generic GPS, but all of
 the following are well known, and gpsd has samples of them:
 
 .Common talker IDs
-|================================================================
+[cols="8,50,25"]
+|===
+|ID      | Name | Comment
+
 |$AP     | Auto Pilot Magnetic| pypilot
 |$BD     | BeiDou| China
 |$EC     | Electronic Chart Display & Information System| ECDIS
@@ -342,40 +345,40 @@ the following are well known, and gpsd has samples of them:
 |$GP     | Global Positioning System receiver| GPS
 |$GQ     | QZSS regional GPS augmentation system| Japan
 |$GY     | Gyro | non-standard Unicore
-|$HC     | Heading/Compass magnetic
-|$HE     | Gyro, north seeking
-|$II     | Integrated Instrumentation
-|$IM     | ? | non standard, GPSD Forwarder
-|$IN     | Integrated Navigation
+|$HC     | Heading/Compass magnetic|
+|$HE     | Gyro, north seeking|
+|$II     | Integrated Instrumentation|
+|$IM     | GPSD Forwarder| non standard
+|$IN     | Integrated Navigation|
 |$Ke     | Kernel| non standard Venus634LP
 |$Pxxx   | Proprietary| Vendor specific
-|$PASHR  | Proprietary Ashtech
-|$PDTINFO | Proprietary Unicore
-|$PERC   | Proprietary Ericcson
-|$PERD   | Proprietary Furuno
-|$PFEC   | Proprietary Furuno
-|$PFST   | Proprietary Fastrax
-|$PGRM   | Prorietary Garmin
+|$PASHR  | Proprietary Ashtech|
+|$PDTINFO | Proprietary Unicore|
+|$PERC   | Proprietary Ericcson|
+|$PERD   | Proprietary Furuno|
+|$PFEC   | Proprietary Furuno|
+|$PFST   | Proprietary Fastrax|
+|$PGRM   | Prorietary Garmin|
 |$PGLOR  | Proprietary Broadcom| formerly Global Locate
-|$PJLT   | Proprietary Jackson Labs
-|$PMTK   | Proprietary MediaTek
-|$PMGN   | Proprietary Magellan
-|$PORZD  | Proprietary NVS Technologies
-|$POLYN  | Proprietary PolyNav
-|$PRWI   | Proprietary Rockwell International
-|$PQ     | Proprietary Quectel
-|$PSTI   | Proprietary SkyTraq
-|$PSTM   | Proprietary ST microelectronic
-|$PTN    | Proprietary Trimble Navigation
-|$PTFT   | Proprietary FT-TEC Electronics GmbH
-|$PUBX   | Proprietary u-blox
+|$PJLT   | Proprietary Jackson Labs|
+|$PMTK   | Proprietary MediaTek|
+|$PMGN   | Proprietary Magellan|
+|$PORZD  | Proprietary NVS Technologies|
+|$POLYN  | Proprietary PolyNav|
+|$PRWI   | Proprietary Rockwell International|
+|$PQ     | Proprietary Quectel|
+|$PSTI   | Proprietary SkyTraq|
+|$PSTM   | Proprietary ST microelectronic|
+|$PTN    | Proprietary Trimble Navigation|
+|$PTFT   | Proprietary FT-TEC Electronics GmbH|
+|$PUBX   | Proprietary u-blox|
 |$QZ     | QZSS regional GPS augmentation system| Japan
 |$SD     | Depth Sounder|
 |$Sk     | Depth Sounder|
 |$SN     | Electronic positioning system|
 |$ST     | Skytraq| Not Standard
 |$WI     | Weather Instrument|
-|================================================================
+|===
 
 EC -- ECDIS is a specialized geographical information system intended
 to support professional maritime navigation.  NMEA talker units
@@ -420,7 +423,10 @@ standards may still be emitted by older devices.  Support
 for them may be present in the GPSD project.
 
 .Big list of talker IDs
-|================================================================
+[cols="8,50,25"]
+|===
+|ID      | Name | Comment
+
 |AB     | Independent AIS Base Station
 |AD     | Dependent AIS Base Station
 |AG     | Autopilot - General
@@ -522,7 +528,7 @@ for them may be present in the GPSD project.
 |ZC     | Timekeeper - Chronometer
 |ZQ     | Timekeeper - Quartz
 |ZV     | Timekeeper - Radio Update, WWV or WWVH
-|================================================================
+|===
 
 The canonical list of Talkers is available at <<TALKERS>> .
 
@@ -2770,7 +2776,9 @@ $CDDSC is described in <<CDDSC>>.
 
 This list is very incomplete.
 
-=== PASHR - Ashtech, RT300 proprietary roll and pitch sentence
+=== $PASHR
+
+Ashtech, RT300 proprietary roll and pitch sentence
 
 ------------------------------------------------------------------------------
          1           2   3    4      5      6     7     8     9  10 11 12
@@ -2800,12 +2808,14 @@ Example:
 
 $PASHR,085335.000,224.19,T,-01.26,+00.83,+00.00,0.101,0.113,0.267,1,0*06
 
-=== $PERC,FWsts - Ericsson  - Firmware version and status information
+=== $PERC,FWsts
+
+Ericsson  - Firmware version and status information
 
 ------------------------------------------------------------------------------
-           1      2      3      4    5 6 7  8
-           |      |      |      |    | | |  |
- * $PERC,FWsts,xxyyzz,xxyyzz,xxyyzz>,s,s,t*xx
+         1      2      3      4    5 6 7  8
+         |      |      |      |    | | |  |
+ $PERC,FWsts,xxyyzz,xxyyzz,xxyyzz>,s,s,t*xx
 ------------------------------------------------------------------------------
 
 Field Number:
@@ -2825,7 +2835,9 @@ Example: $PERC,FWsts,010100,,,0,0,0*7D
 Periodic sentence (~19s interval) providing firmware status details.
 Status groups contain device-specific diagnostic information.
 
-=== $PERC,GPavp - Ericsson  - Averaged Position
+=== $PERC,GPavp
+
+Ericsson - Averaged Position
 
 ------------------------------------------------------------------------------
           1      2     3      4     5      6   7  8
@@ -2851,7 +2863,214 @@ Format matches standard NMEA position encoding.
 
 Source: <<WASEEM>>
 
-=== PGLOR - Broadcom (formerly Global Loate), Quectel
+=== $PERC,GPctr
+
+Ericsson - Control/heartbeat
+
+Periodic heartbeat and configuration status message for timing modules
+
+------------------------------------------------------------------------------
+          1      2          3     4    5    6    7    8   9
+          |      |          |     |    |    |    |    |   |
+ $PERC,GPctr,<direction>,<data>,<f3>,<f4>,<f5>,<f6>,<f7>*XX
+------------------------------------------------------------------------------
+
+0.  $PERC
+1.  GPctr
+2.  direction - 'R'=Read response, 'V'=Value notification
+3.  data - Configuration data (21 bytes per sentence)
+4-8. Additional config fields
+9.  checksum
+
+Example: $PERC,GPctr,R,,,1,,*39
+
+Periodic sentence (~15s interval) serving as keepalive/heartbeat.
+
+=== $PERC,GPdbg
+
+Ericsson - Debug output
+
+Satellite tracking debug and status counter for Ericsson timing modules
+
+0. $PERC
+1. GPdbg
+2. type
+
+Two variants based on type field.
+
+Type 1: Satellite tracking debug (4 messages per second when enabled)
+
+------------------------------------------------------------------------------
+          1  2     3          4      5   6   7   8   9  10  11 12
+          |  |     |          |      |   |   |   |   |   |   |  |
+ $PERC,GPdbg,1,page_count,page_num,sv1,sv2,sv3,sv4,sv5,sv6,sv7*XX
+------------------------------------------------------------------------------
+
+0. $PERC
+1. GPdbg
+2. type
+3. number of pages in this set.  1 to 3.
+4. page number in this set.
+5-11. - Up to 7 satellites per page in PPPSSXX format:
+   PPP = PRN (3 digits)
+   SS = SNR (2 digits)
+   XX = Status (2 hex digits: 00=solid, 01=weak, 05=acquiring)
+12. checksum
+
+Example:
+
+$PERC,GPdbg,1,3,1,0242900,0192200,0251201,0211305,0113800,0172000,0124600*57
+$PERC,GPdbg,1,3,2,0223600,0062100,0884300,0772600,0762800,0701801,0873400*51
+$PERC,GPdbg,1,3,3,0784000,,,,,,*54
+
+Type 1 variant, page count is 10: Timing/phase measurements with bitmask
+
+------------------------------------------------------------------------------
+          1  2  3   4    5     6    7   8   9 10 11 12 13 14  15  16 17 18 19
+          |  |  |   |    |     |    |   |   |  |  |  |  |  |   |   | |  |   |
+ $PERC,GPdbg,1,10,mask,used,seen,ftype,rtk,err,u,uu,uu,uu,uu,tp1,tp2,xx,xx*XX
+------------------------------------------------------------------------------
+
+0. $PERC
+1. GPdbg
+2. type set to 1
+3. page count set to 10.
+6. sats_used
+7. sats_seen
+8. fix_type
+9. rtk_status
+10. err
+11. ?
+12. ?
+13. ?
+14. ?
+15. temperature 1
+16. temperature 2
+17. fault code, hex
+18. ?
+19. chacksum
+
+Example:
+$PERC,GPdbg,1,10,07FF,11,19,1,2,0,02000,02000,4,1,+015.7,+007.8,02,06,0000*73
+
+Type 2: Status counter debug
+
+$PERC,GPdbg,2,<counter>*XX
+
+Enabled via command: $PERC,GPdbg,1*43
+
+=== $PERC,GPppf
+
+Ericsson - Position phase/frequency error
+
+------------------------------------------------------------------------------
+          1    2             3         4       5       6     7
+          |    |             |         |       |       |     |
+ $PERC,GPppf,phase_error,freq_error,status,leap_sec,quality*XX
+------------------------------------------------------------------------------
+
+0. $PERC
+1. GPppf
+2. phase_error - Phase error in nanoseconds (signed)
+3. freq_error - Frequency error in ppb (parts per billion, signed)
+4. status - Status indicator (1=holdover/acquiring, 0=GPS-disciplined)
+5. leap_sec - UTC-GPS leap second offset (e.g., 18 in 2026)
+6. quality - PPS quality indicator (0=locked, 1=good, 2=degraded)
+
+Example: $PERC,GPppf,-05.2,-003.5,0,18,0*4D
+
+Source: <<LUKE>>
+
+=== $PERC,GPppr
+
+Ericsson - Position pulse reference
+
+------------------------------------------------------------------------------
+          1    2       3         4       5     6        7      8
+          |    |       |         |       |     |        |      |
+$PERC,GPppr,tow_sec,gps_week,param,sv_count,pps_flag,reserved*XX
+------------------------------------------------------------------------------
+
+0. $PERC
+1. GPppr
+2. GPS Time of Week in seconds (0-604799)
+3. GPS week number
+4. Cable delay in ns)
+5. Number of satellites used in solution
+6. PPS quality indicator (0=OK/locked, 3=not locked)
+7. Reserved field (always 0)
+
+
+Example: $PERC,GPppr,588250,02403,00050,00,3,0*4C
+
+Source: <<LUKE>>, <<WASEEM>>
+
+=== $PERC,GPreh
+
+Ericsson - Receiver health
+
+------------------------------------------------------------------------------
+        1        2       3    4
+        |        |       |    |
+$PERC,GPreh,timestamp,health*XX
+------------------------------------------------------------------------------
+
+0. $PERC
+1. GPreh
+2. Time/date string, format varies, often "00:00:00 00/00/0000"
+3. Health status code, 0 = Good time, 8 = healthy but no time yet
+
+example: $PERC,GPreh,00:00:00 00/00/0000,8*58
+
+Periodic sentence (~19s interval) providing receiver health status.
+Health code interpretation is device-specific.
+
+Source: <<LUKE>>
+
+=== $PERC,GPsts
+
+Ericsson - Receiver status
+
+------------------------------------------------------------------------------
+        1     2    3              4             5        6
+        |     |    |              |             |        |
+$PERC,GPsts,mode,survey_flag,constellation,capabilities*XX
+------------------------------------------------------------------------------
+
+0. $PERC
+1. GPsts
+2. Operating mode (0=acquiring, 1=survey, 2=position-hold,
+          3=acquiring, have position)
+3. Survey status (0=position valid, 1=no position)
+4. Constellation configuration (0=GPS, 2=GPS+GLONASS)
+5. Capability mask. 4, 18, or 26-digits
+
+Example: $PERC,GPsts,2,0,2,010011111111011111*7B
+
+Source: <<LUKE>>, <<WASEEM>>
+
+=== $PERC,GPver
+
+Ericsson - Receiver identification
+
+$PERC,GPver,<model>,<part_num>,<hw_rev>,<serial>*XX
+
+0. $PERC
+1. GPver
+2. model - "GRU 04 01" or "GRU 04 02"
+3. part_num - "NCD 901 65/1" or "NCD 901 78/1"
+4. hw_rev - Hardware revision (e.g., "R1E")
+5. serial - Serial number
+6. build - 2 digit build number (optional)
+7. checksum
+
+Example: $PERC,GPver,GRU 04 01,NCD 901 65/1,R1E,E640226882.2050*0B
+
+Source: <<LUKE>>
+
+=== $PGLOR
+
+Broadcom (formerly Global Loate), Quectel
 
 Undocumented Quectel messages.  Found in LC79D GNSS.
 
@@ -2883,7 +3102,9 @@ Undocumented Quectel messages.  Found in LC79D GNSS.
 *  $PGLOR,[],SMx - Report GPS Summary Information
 *  $PGLOR,[],UNC - ??
 
-=== PGRME - Garmin Estimated Error
+=== $PGRME
+
+Garmin Estimated Error
 
 ------------------------------------------------------------------------------
         1  2  3  4  5  6  7
@@ -2903,7 +3124,9 @@ Field Number:
 
 Example: $PGRME,15.0,M,45.0,M,25.0,M*22
 
-=== PGRMZ - Garmin Altitude
+=== $PGRMZ
+
+Garmin Altitude
 
 ------------------------------------------------------------------------------
         1  2  3  4
@@ -2920,7 +3143,9 @@ Field Number:
 
 Example:  $PGRMZ,2282,f,3*21
 
-=== PJLTS - Jackson Labs GPSDO Status
+=== $PJLTS
+
+Jackson Labs GPSDO Status
 
 ------------------------------------------------------------------------------
           1     2      3  4    5        6        7    8   9  10
@@ -2941,7 +3166,9 @@ Field Number:
 9. Number of satellites tracked.
 10. Health status
 
-=== PJLTS - Jackson Labs Time and 3D velocity
+=== $PJLTS
+
+Jackson Labs Time and 3D velocity
 
 ------------------------------------------------------------------------------
           1     2      3   4      5       6   7
@@ -2959,7 +3186,9 @@ Field Number:
 6. GPS week number
 7. UTC leap second offset in seconds
 
-=== PMGNST - Magellan Status
+=== $PMGNST
+
+Magellan Status
 
 ------------------------------------------------------------------------------
           1   2 3  4    5    6  7    8
@@ -2980,7 +3209,9 @@ Field Number:
 
 Only supported on Magellan receivers.
 
-=== PRWIZCH - Rockwell Channel Status
+=== $PRWIZCH
+
+Rockwell Channel Status
 
 ------------------------------------------------------------------------------
  $PRWIZCH,n,s,n,s,n,s,n,s,n,s,n,s,n,s,n,s,n,s,n,s,n,s,n,s,c*hh<CR><LF>
@@ -3003,7 +3234,9 @@ $PUBX,00,081350.00,4717.113210,N,00833.915187,E,546.589,G3,2.1,2.0,0.007,77.52,0
 
 Only emitted by u-blox Antaris chipset.
 
-=== PUBX 01 - u-blox UTM Position Data
+=== $PUBX,01
+
+u-blox UTM Position Data
 
 The $PUBX,01 is a UTM (Universal Transverse Mercator projection) version
 of the $PUBX,00 sentence.
@@ -3018,7 +3251,9 @@ $PUBX,01,075142.00,467125.245,E,5236949.763,N,498.235,G3,2.1,1.9,0.005,85.63,0.0
 
 Only emitted by u-blox Antaris chipset.
 
-=== PUBX 03 - u-blox Satellite Status
+=== $PUBX,03
+
+u-blox Satellite Status
 
 ------------------------------------------------------------------------------
  $PUBX,03,GT{,ID,s,AZM,EL,SN,LK}*hh<CR><LF>
@@ -3032,7 +3267,9 @@ Only emitted by u-blox Antaris chipset.
 
 (There's no PUBX 02)
 
-=== PUBX 04 - u-blox Time of Day and Clock Information
+=== $PUBX,04
+
+u-blox Time of Day and Clock Information
 
 ------------------------------------------------------------------------------
 $PUBX,04,hhmmss.ss,ddmmyy,UTC_TOW,week,reserved,Clk_B,Clk_D,PG*hh<CR><LF>
@@ -3044,7 +3281,9 @@ $PUBX,04,073731.00,091202,113851.00,1196,113851.00,1930035,-2660.664,43*3C<CR><+
 
 Only emitted by u-blox Antaris chipset.
 
-=== TMVTD - Transas VTS / SML tracking system report
+=== $TMVTD
+
+Transas VTS / SML tracking system report
 
 ------------------------------------------------------------------------------
 $TMVTD,DDMMYY,hhmmss.ss,a,xxxx,c—c,llll.llll,a,yyyyy.yyyy,a,x.x,a,x.x,a,a*hh<CR><LF>
@@ -3208,3 +3447,6 @@ Described in <<MALTESE>>, actually a Maltese government document.
   "Synchronization of RBS in a network using a configurable GPS Receiver
   Emulator" -- Ashar Waseem
   https://uu.diva-portal.org/smash/get/diva2:573991/FULLTEXT01.pdf
+
+- [[[LUKE]]]
+  https://github.com/lukejenkins/gnss/blob/main/ericsson/gru_04/PROTOCOL_REFERENCE.md
