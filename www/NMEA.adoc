@@ -97,9 +97,13 @@ While newer marine electronics uses this protocol, general-purpose
 GPSes have not adopted it.  Thus we do not attempt to document NMEA
 2000 here; see <<CANBUS>>, <<NMEA2000>>, and <<KEVERSOFT>> instead.
 
-== NMEA version timeline
+== NMEA versions
 
-|========================================================================
+.NMEA version timeline
+[frame="topbot",options="header"]
+|===
+|Name      |Date
+
 |NMEA 2.00 | January 1992
 |NMEA 2.01 | August 1994
 |NMEA 2.10 | October 1995
@@ -110,7 +114,7 @@ GPSes have not adopted it.  Thus we do not attempt to document NMEA
 |NMEA 4.00 | November 2008
 |NMEA 4.10 | July 2012
 |NMEA 4.11 | November 2018
-|========================================================================
+|===
 
 No version earlier than 2.00 is listed or archived on the NMEA website.
 
@@ -288,12 +292,12 @@ in various sentences:
 
 .Error Status Indicators
 [frame="topbot",options="header"]
-|========================================================
+|===
 |               | GPRMC  |   GPGLL  |   GPGGA  |   GPGSA
 |Returns A/V    |  Yes   |    Yes   |    No    |     No
 |Returns mode   |  No    |    No    |    No    |     Yes
 |Returns status |  No    |    Yes   |    Yes   |     No
-|========================================================
+|===
 
 The "Navigation receiver warning" is 'A' for Active and 'V' for Void.
 (or warning).  You will see it when either there is no satellite lock,
@@ -331,7 +335,7 @@ most common talker ID is "GP", identifying a generic GPS, but all of
 the following are well known, and gpsd has samples of them:
 
 .Common talker IDs
-[cols="8,50,25"]
+[cols="8,50,25",frame="topbot",options="header"]
 |===
 |ID      | Name | Comment
 
@@ -424,111 +428,111 @@ standards may still be emitted by older devices.  Support
 for them may be present in the GPSD project.
 
 .Big list of talker IDs
-[cols="8,60"]
+[cols="8,60",frame="topbot",options="header"]
 |===
 |ID      | Name
 
-|AB     | Independent AIS Base Station
-|AD     | Dependent AIS Base Station
-|AG     | Autopilot - General
-|AI     | Mobile AIS Station
-|AN     | AIS Aid to Navigation
-|AP     | Autopilot - Magnetic
-|AR     | AIS Receiving Station
-|AT     | AIS Transmitting Station
-|AX     | AIS Simplex Repeater
-|BD     | BeiDou (China)
-|BI     | Bilge System
-|BN     | Bridge navigational watch alarm system
-|CA     | Central Alarm
-|CC     | Computer - Programmed Calculator (obsolete)
-|CD     | Communications - Digital Selective Calling (DSC)
-|CM     | Computer - Memory Data (obsolete)
-|CR     | Data Receiver
-|CS     | Communications - Satellite
-|CT     | Communications - Radio-Telephone (MF/HF)
-|CV     | Communications - Radio-Telephone (VHF)
-|CX     | Communications - Scanning Receiver
-|DE     | DECCA Navigation (obsolete)
-|DF     | Direction Finder
-|DM     | Velocity Sensor, Speed Log, Water, Magnetic
-|DP     | Dynamiv Position
-|DU     | Duplex repeater station
-|EC     | Electronic Chart Display & Information System (ECDIS)
-|EP     | Emergency Position Indicating Beacon (EPIRB)
-|ER     | Engine Room Monitoring Systems
-|FD     | Fire Door
-|FS     | Fire Sprinkler
-|GA     | Galileo Positioning System
-|GB     | BeiDou (China)
-|GI     | NavIC, IRNSS (India)
-|GL     | GLONASS, according to IEIC 61162-1
-|GN     | Combination of multiple satellite systems (NMEA 1083)
-|GP     | Global Positioning System receiver
-|GQ     | QZSS regional GPS augmentation system (Japan)
-|HC     | Heading - Magnetic Compass
-|HD     | Hull Door
-|HE     | Heading - North Seeking Gyro
-|HF     | Heading - Fluxgate
-|HN     | Heading - Non North Seeking Gyro
-|HS     | Hull Stress
-|II     | Integrated Instrumentation
-|IN     | Integrated Navigation
-|JA     | Alarm and Monitoring
-|JB     | Water Monitoring
-|JC     | Power Management
-|JD     | Propulsion Control
-|JE     | Engine Control
-|JF     | Propulsion Boiler
-|JG     | Aux Boiler
-|JH     | Engine Governor
-|LA     | Loran A (obsolete)
-|LC     | Loran C (obsolete)
-|MP     | Microwave Positioning System (obsolete)
-|MX     | Multiplexer
-|NL     | Navigation light controller
-|OM     | OMEGA Navigation System (obsolete)
-|OS     | Distress Alarm System (obsolete)
-|P      | Vendor specific
-|QZ     | QZSS regional GPS augmentation system (Japan)
-|RA     | RADAR and/or ARPA
-|RB     | Record Book
-|RC     | Propulsion Machinery
-|RI     | Rudder Angle Indicator
-|SA     | Physical Shore AUS Station
-|SD     | Depth Sounder
-|SG     | Steering Gear
-|SN     | Electronic Positioning System, other/general
-|SS     | Scanning Sounder
-|ST     | Skytraq debug output
-|TC     | Track Control
-|TI     | Turn Rate Indicator
-|TR     | TRANSIT Navigation System
-|U#     | '#' is a digit 0 ... 9; User Configured
-|UP     | Microprocessor controller
-|VA     | VHF Data Exchange System (VDES), ASM
-|VD     | Velocity Sensor, Doppler, other/general
-|VM     | Velocity Sensor, Speed Log, Water, Magnetic
-|VR     | Voyage Data recorder
-|VS     | VHF Data Exchange System (VDES), Satellite
-|VT     | VHF Data Exchange System (VDES), Terrestrial
-|VW     | Velocity Sensor, Speed Log, Water, Mechanical
-|WD     | Watertight Door
-|WI     | Weather Instruments
-|WL     | Water Level
-|YC     | Transducer - Temperature (obsolete)
-|YD     | Transducer - Displacement, Angular or Linear (obsolete)
-|YF     | Transducer - Frequency (obsolete)
-|YL     | Transducer - Level (obsolete)
-|YP     | Transducer - Pressure (obsolete)
-|YR     | Transducer - Flow Rate (obsolete)
-|YT     | Transducer - Tachometer (obsolete)
-|YV     | Transducer - Volume (obsolete)
-|YX     | Transducer
-|ZA     | Timekeeper - Atomic Clock
-|ZC     | Timekeeper - Chronometer
-|ZQ     | Timekeeper - Quartz
-|ZV     | Timekeeper - Radio Update, WWV or WWVH
+|$AB     | Independent AIS Base Station
+|$AD     | Dependent AIS Base Station
+|$AG     | Autopilot - General
+|$AI     | Mobile AIS Station
+|$AN     | AIS Aid to Navigation
+|$AP     | Autopilot - Magnetic
+|$AR     | AIS Receiving Station
+|$AT     | AIS Transmitting Station
+|$AX     | AIS Simplex Repeater
+|$BD     | BeiDou (China)
+|$BI     | Bilge System
+|$BN     | Bridge navigational watch alarm system
+|$CA     | Central Alarm
+|$CC     | Computer - Programmed Calculator (obsolete)
+|$CD     | Communications - Digital Selective Calling (DSC)
+|$CM     | Computer - Memory Data (obsolete)
+|$CR     | Data Receiver
+|$CS     | Communications - Satellite
+|$CT     | Communications - Radio-Telephone (MF/HF)
+|$CV     | Communications - Radio-Telephone (VHF)
+|$CX     | Communications - Scanning Receiver
+|$DE     | DECCA Navigation (obsolete)
+|$DF     | Direction Finder
+|$DM     | Velocity Sensor, Speed Log, Water, Magnetic
+|$DP     | Dynamiv Position
+|$DU     | Duplex repeater station
+|$EC     | Electronic Chart Display & Information System (ECDIS)
+|$EP     | Emergency Position Indicating Beacon (EPIRB)
+|$ER     | Engine Room Monitoring Systems
+|$FD     | Fire Door
+|$FS     | Fire Sprinkler
+|$GA     | Galileo Positioning System
+|$GB     | BeiDou (China)
+|$GI     | NavIC, IRNSS (India)
+|$GL     | GLONASS, according to IEIC 61162-1
+|$GN     | Combination of multiple satellite systems (NMEA 1083)
+|$GP     | Global Positioning System receiver
+|$GQ     | QZSS regional GPS augmentation system (Japan)
+|$HC     | Heading - Magnetic Compass
+|$HD     | Hull Door
+|$HE     | Heading - North Seeking Gyro
+|$HF     | Heading - Fluxgate
+|$HN     | Heading - Non North Seeking Gyro
+|$HS     | Hull Stress
+|$II     | Integrated Instrumentation
+|$IN     | Integrated Navigation
+|$JA     | Alarm and Monitoring
+|$JB     | Water Monitoring
+|$JC     | Power Management
+|$JD     | Propulsion Control
+|$JE     | Engine Control
+|$JF     | Propulsion Boiler
+|$JG     | Aux Boiler
+|$JH     | Engine Governor
+|$LA     | Loran A (obsolete)
+|$LC     | Loran C (obsolete)
+|$MP     | Microwave Positioning System (obsolete)
+|$MX     | Multiplexer
+|$NL     | Navigation light controller
+|$OM     | OMEGA Navigation System (obsolete)
+|$OS     | Distress Alarm System (obsolete)
+|$P      | Vendor specific
+|$QZ     | QZSS regional GPS augmentation system (Japan)
+|$RA     | RADAR and/or ARPA
+|$RB     | Record Book
+|$RC     | Propulsion Machinery
+|$RI     | Rudder Angle Indicator
+|$SA     | Physical Shore AUS Station
+|$SD     | Depth Sounder
+|$SG     | Steering Gear
+|$SN     | Electronic Positioning System, other/general
+|$SS     | Scanning Sounder
+|$ST     | Skytraq debug output
+|$TC     | Track Control
+|$TI     | Turn Rate Indicator
+|$TR     | TRANSIT Navigation System
+|$U#     | '#' is a digit 0 ... 9; User Configured
+|$UP     | Microprocessor controller
+|$VA     | VHF Data Exchange System (VDES), ASM
+|$VD     | Velocity Sensor, Doppler, other/general
+|$VM     | Velocity Sensor, Speed Log, Water, Magnetic
+|$VR     | Voyage Data recorder
+|$VS     | VHF Data Exchange System (VDES), Satellite
+|$VT     | VHF Data Exchange System (VDES), Terrestrial
+|$VW     | Velocity Sensor, Speed Log, Water, Mechanical
+|$WD     | Watertight Door
+|$WI     | Weather Instruments
+|$WL     | Water Level
+|$YC     | Transducer - Temperature (obsolete)
+|$YD     | Transducer - Displacement, Angular or Linear (obsolete)
+|$YF     | Transducer - Frequency (obsolete)
+|$YL     | Transducer - Level (obsolete)
+|$YP     | Transducer - Pressure (obsolete)
+|$YR     | Transducer - Flow Rate (obsolete)
+|$YT     | Transducer - Tachometer (obsolete)
+|$YV     | Transducer - Volume (obsolete)
+|$YX     | Transducer
+|$ZA     | Timekeeper - Atomic Clock
+|$ZC     | Timekeeper - Chronometer
+|$ZQ     | Timekeeper - Quartz
+|$ZV     | Timekeeper - Radio Update, WWV or WWVH
 |===
 
 The canonical list of Talkers is available at <<TALKERS>> .
@@ -547,9 +551,11 @@ different.
 
 Here is a table of NMEA-ID allocations above 32 as of March 2010:
 
+.SBAS IDs
 [frame="topbot",options="header"]
-|====================================================
+|===
 |System     |Satellite       |PRN            |NMEA-ID
+
 |EGNOS      |AOR-E           |120            |33
 |EGNOS      |Artemis         |124            |37
 |EGNOS      |IOR-W           |126            |39
@@ -559,7 +565,7 @@ Here is a table of NMEA-ID allocations above 32 as of March 2010:
 |WAAS       |PanAm           |135            |48
 |MSAS       |MTSAT-2         |137            |50
 |WAAS       |Anik            |138            |51
-|====================================================
+|===
 
 Theoretically, all NMEA emitting devices should emit NMEA-IDs. In
 practice, some pass through PRNs.
@@ -585,8 +591,9 @@ Other sources such as <<SATSTAT>> confirm that the NMEA standard
 assigns NMEA IDs 65-96 to GLONASS.  The following
 table is our best guess of NMEA usage in 2018:
 
-[frame="topbot",options="header"]
-|====================================================
+.Satellite ID ranges
+[cols="20,60",frame="topbot",options="header"]
+|===
 | 1 - 32    | GPS
 | 33 - 54   | Various SBAS systems (EGNOS, WAAS, SDCM, GAGAN, MSAS)
 | 55 - 64   | not used (might be assigned to further SBAS systems)
@@ -602,7 +609,7 @@ table is our best guess of NMEA usage in 2018:
 | 201 - 235 | BeiDou (u-blox, not NMEA)
 | 301 - 336 | GALILEO
 | 401 - 437 | BeiDou (NMEA)
-|====================================================
+|===
 
 GLONASS satellite numbers come in two flavors.  If a sentence
 has a GL talker ID, expect the skyviews to be GLONASS-only and
@@ -638,7 +645,9 @@ numbering.
 
 == NMEA 4.11 System ID and Signal ID
 
-|========================================================================
+.NMEA IDs
+[frame="topbot",options="header"]
+|===
 |GNSS System| System ID| Satellite ID| Signal ID| Signal Channel
 |GPS| 1 (GP)|1 - 99| 0| All signals
 |||1 - 32 GPS|1| L1 C/A
@@ -698,7 +707,7 @@ numbering.
 ||||4| S-RS
 ||||5| L1-SPS
 ||||6 - F| Reserved
-|========================================================================
+|===
 
 == Obsolete sentences
 
@@ -709,7 +718,9 @@ Support for them may be present in the GPSD project.
 The following NMEA sentences have been designated "obsolete" in a
 publicly available NMEA document dated 2009.
 
-|================================================================
+.Obsolete sentences
+[cols="20,60",frame="topbot"]
+|===
 |APA | Autopilot Sentence "A"
 |BER | Bearing & Distance to Waypoint, Dead Reckoning, Rhumb Line
 |BPI | Bearing & Distance to Point of Interest
@@ -781,7 +792,7 @@ publicly available NMEA document dated 2009.
 |ZEV | Event Timer
 |ZLZ | Time of Day
 |ZZU | Time, UTC
-|================================================================
+|===
 
 == NMEA Standard Sentences
 
@@ -789,17 +800,18 @@ Here are the NMEA standard sentences we know about:
 
 === AAM
 
+[.lead]
 Waypoint Arrival Alarm
 
 This sentence is generated by some units to indicate the status of
 arrival (entering the arrival circle, or passing the perpendicular of
 the course line) at the destination waypoint.
 
-------------------------------------------------------------------------------
+----
         1 2 3   4 5    6
         | | |   | |    |
  $--AAM,A,A,x.x,N,c--c*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -816,15 +828,16 @@ WPTNME is the waypoint name.
 
 === ALM
 
+[.lead]
 GPS Almanac Data
 
 This sentence expresses orbital data for a specified GPS satellite.
 
-------------------------------------------------------------------------------
+----
         1   2   3  4   5  6    7  8    9    10     11     12     13     14  15   16
         |   |   |  |   |  |    |  |    |    |      |      |      |      |   |    |
  $--ALM,x.x,x.x,xx,x.x,hh,hhhh,hh,hhhh,hhhh,hhhhhh,hhhhhh,hhhhhh,hhhhhh,hhh,hhh*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -853,6 +866,7 @@ $GPALM,1,1,15,1159,00,441d,4e,16be,fd5e,a10c9f,4a2da4,686e81,58cbe1,0a4,001*5B
 
 === APA
 
+[.lead]
 Autopilot Sentence "A"
 
 This sentence is sent by some GPS receivers to allow them to be used
@@ -863,11 +877,11 @@ origin waypoint to the destination, continuous bearing from present
 position to destination and recommended heading-to-steer to
 destination waypoint for the active navigation leg of the journey.
 
-------------------------------------------------------------------------------
+----
         1 2  3   4 5 6 7  8  9 10    11
         | |  |   | | | |  |  | |     |
  $--APA,A,A,x.xx,L,N,A,A,xxx,M,c---c*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -894,6 +908,7 @@ Example: $GPAPA,A,A,0.10,R,N,V,V,011,M,DEST,011,M*82
 
 === APB
 
+[.lead]
 Autopilot Sentence "B"
 
 This is a fixed form of the APA sentence with some ambiguities removed.
@@ -908,11 +923,11 @@ where this distinction is clearly spelled out. This will result in
 poor performance if the boat is sufficiently off-course that the two
 bearings are different.
                                          13    15
-------------------------------------------------------------------------------
+----
         1 2 3   4 5 6 7 8   9 10   11  12|   14|
         | | |   | | | | |   | |    |   | |   | |
  $--APB,A,A,x.x,a,N,A,A,x.x,a,c--c,x.x,a,x.x,a*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -944,13 +959,14 @@ Example: $GPAPB,A,A,0.10,R,N,V,V,011,M,DEST,011,M,011,M*82
 
 === BOD
 
+[.lead]
 Bearing - Waypoint to Waypoint
 
-------------------------------------------------------------------------------
+----
         1   2 3   4 5    6    7
         |   | |   | |    |    |
  $--BOD,x.x,T,x.x,M,c--c,c--c*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -986,16 +1002,17 @@ earlier versions) <<ANON>>.
 
 === BWC
 
+[.lead]
 Bearing & Distance to Waypoint - Great Circle
 
-------------------------------------------------------------------------------
+----
                                                          12
         1         2       3 4        5 6   7 8   9 10  11|   13
         |         |       | |        | |   | |   | |   | |    |
  $--BWC,hhmmss.ss,llll.ll,a,yyyyy.yy,a,x.x,T,x.x,M,x.x,N,c--c*hh<CR><LF>
 NMEA 2.3:
  $--BWC,hhmmss.ss,llll.ll,a,yyyyy.yy,a,x.x,T,x.x,M,x.x,N,c--c,m*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1020,16 +1037,17 @@ Example 2: GPBWC,220516,5130.02,N,00046.34,W,213.8,T,218.0,M,0004.6,N,EGLM*11
 
 === BWR
 
+[.lead]
 Bearing and Distance to Waypoint - Rhumb Line
 
-------------------------------------------------------------------------------
+----
                                                        11
         1         2       3 4        5 6   7 8   9 10  | 12  13
         |         |       | |        | |   | |   | |   | |    |
  $--BWR,hhmmss.ss,llll.ll,a,yyyyy.yy,a,x.x,T,x.x,M,x.x,N,c--c*hh<CR><LF>
 NMEA 2.3:
  $--BWR,hhmmss.ss,llll.ll,a,yyyyy.yy,a,x.x,T,x.x,M,x.x,N,c--c,m*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1054,11 +1072,11 @@ Bearing - Waypoint to Waypoint
 
 Bearing calculated at the FROM waypoint.
 
-------------------------------------------------------------------------------
+----
         1   2 3   4 5    6    7
         |   | |   | |    |    |
  $--BWW,x.x,T,x.x,M,c--c,c--c*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1072,13 +1090,14 @@ Field Number:
 
 === DBK
 
+[.lead]
 Depth Below Keel
 
-------------------------------------------------------------------------------
+----
         1   2 3   4 5   6 7
         |   | |   | |   | |
  $--DBK,x.x,f,x.x,M,x.x,F*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1092,13 +1111,14 @@ Field Number:
 
 === DBS
 
+[.lead]
 Depth Below Surface
 
-------------------------------------------------------------------------------
+----
         1   2 3   4 5   6 7
         |   | |   | |   | |
  $--DBS,x.x,f,x.x,M,x.x,F*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1112,13 +1132,14 @@ Field Number:
 
 === DBT
 
+[.lead]
 Depth below transducer
 
-------------------------------------------------------------------------------
+----
         1   2 3   4 5   6 7
         |   | |   | |   | |
  $--DBT,x.x,f,x.x,M,x.x,F*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1137,14 +1158,15 @@ Example: $SDDBT,7.8,f,2.4,M,1.3,F*0D
 
 === DCN
 
+[.lead]
 Decca Position
 
-------------------------------------------------------------------------------
+----
                                       11  13      16
         1  2  3   4 5  6   7 8  9   10| 12| 14  15| 17
         |  |  |   | |  |   | |  |   | | | | |   | | |
  $--DCN,xx,cc,x.x,A,cc,x.x,A,cc,x.x,A,A,A,A,x.x,N,x*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1173,13 +1195,14 @@ Field Number:
 
 === DPT
 
+[.lead]
 Depth of Water
 
-------------------------------------------------------------------------------
+----
         1   2   3   4
         |   |   |   |
  $--DPT,x.x,x.x,x.x*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1198,13 +1221,14 @@ Example: $INDPT,2.3,0.0*46
 
 === DTM
 
+[.lead]
 Datum Reference
 
-------------------------------------------------------------------------------
+----
           1  2  3   4  5   6  7  8    9
           |  |  |   |  |   |  |  |    |
  $ --DTM,ref,x,llll,c,llll,c,aaa,ref*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1223,16 +1247,17 @@ Example: $GPDTM,W84,C*52
 
 === FSI
 
+[.lead]
 Frequency Set Information
 
 Set (or report) frequency, mode of operation and transmitter power level of a
 radiotelephone.
 
-------------------------------------------------------------------------------
+----
         1      2      3 4 5
         |      |      | | |
  $--FSI,xxxxxx,xxxxxx,c,x*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1244,13 +1269,14 @@ Field Number:
 
 === GBS
 
+[.lead]
 GPS Satellite Fault Detection
 
-------------------------------------------------------------------------------
+----
             1      2   3   4   5   6   7   8   9
             |      |   |   |   |   |   |   |   |
  $--GBS,hhmmss.ss,x.x,x.x,x.x,x.x,x.x,x.x,x.x*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1272,18 +1298,19 @@ Example: $GPGBS,125027,23.43,M,13.91,M,34.01,M*07
 
 === GGA
 
+[.lead]
 Global Positioning System Fix Data
 
 This is one of the sentences commonly emitted by GPS units.
 
 Time, Position and fix related data for a GPS receiver.
 
-------------------------------------------------------------------------------
+----
                                                       11
         1         2       3 4        5 6 7  8   9  10 |  12 13  14   15
         |         |       | |        | | |  |   |   | |   | |   |    |
  $--GGA,hhmmss.ss,ddmm.mm,a,ddmm.mm,a,x,xx,x.x,x.x,M,x.x,M,x.x,xxxx*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1327,6 +1354,7 @@ Note: Jackson Labs replaces the Quality indicator with GPSDO status.
 
 === GLC
 
+[.lead]
 Geographic Position, Loran-C
 
 This sentence is obsolete over most of its former coverage area.  The
@@ -1334,12 +1362,12 @@ US/Canadian/Russian Loran-C network was shut down in 2010; it is still
 as of 2015 in limited use in Europe.  Loran-C operations in Norway
 will cease from 1st Jan 2016. <<NORWAY>>
 
-------------------------------------------------------------------------------
+----
                                            12    14
         1    2   3 4   5 6   7 8   9 10  11|   13|
         |    |   | |   | |   | |   | |   | |   | |
  $--GLC,xxxx,x.x,a,x.x,a,x.x,a.x,x,a,x.x,a,x.x,a*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1360,17 +1388,18 @@ Field Number:
 
 === GLL
 
+[.lead]
 Geographic Position - Latitude/Longitude
 
 This is one of the sentences commonly emitted by GPS units.
 
-------------------------------------------------------------------------------
+----
         1       2 3        4 5         6 7
         |       | |        | |         | |
  $--GLL,ddmm.mm,a,dddmm.mm,a,hhmmss.ss,a*hh<CR><LF>
 NMEA 2.3:
  $--GLL,ddmm.mm,a,dddmm.mm,a,hhmmss.ss,a,m*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1390,13 +1419,14 @@ Example: $GNGLL,4404.14012,N,12118.85993,W,001037.00,A,A*67
 
 === GNS
 
+[.lead]
 Fix data
 
-------------------------------------------------------------------------------
+----
        1         2       3 4        5 6    7  8   9   10  11  12  13
        |         |       | |        | |    |  |   |   |   |   |   |
 $--GNS,hhmmss.ss,ddmm.mm,a,dddmm.mm,a,c--c,xx,x.x,x.x,x.x,x.x,x.x*hh
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1440,13 +1470,14 @@ Example: $GPGNS,112257.00,3844.24011,N,00908.43828,W,AN,03,10.5,,*57
 
 === GRS
 
+[.lead]
 GPS Range Residuals
 
-------------------------------------------------------------------------------
+----
               1    2  3  4  5  6  7  8  9 10 11 12 13 14  15
               |    |  |  |  |  |  |  |  |  |  |  |  |  |   |
  $ --GRS,hhmmss.ss,m,xx,xx,xx,xx,xx,xx,xx,xx,xx,xx,xx,xx*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1479,13 +1510,14 @@ are for GPS-only, GLONASS-only, or combined solution, respectively.
 
 === GST
 
+[.lead]
 GPS Pseudorange Noise Statistics
 
-------------------------------------------------------------------------------
+----
               1    2 3 4 5 6 7 8   9
               |    | | | | | | |   |
  $ --GST,hhmmss.ss,x,x,x,x,x,x,x*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1504,15 +1536,16 @@ Example: $GPGST,182141.000,15.5,15.3,7.2,21.8,0.9,0.5,0.8*54
 
 === GSA
 
+[.lead]
 GPS DOP and active satellites
 
 This is one of the sentences commonly emitted by GPS units.
 
-------------------------------------------------------------------------------
+----
         1 2 3                        14 15  16  17  18
         | | |                         |  |   |   |   |
  $--GSA,a,a,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x.x,x.x,x.x*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1542,16 +1575,17 @@ Example: $GNGSA,A,3,80,71,73,79,69,,,,,,,,1.83,1.09,1.47*17
 Note: NMEA 4.1+ systems (u-blox 9, Quectel LCD79) may emit an extra field,
 System ID, just before the checksum.
 
------------------------------------------------
+----
 1 = GPS L1C/A, L2CL, L2CM
 2 = GLONASS L1 OF, L2 OF
 3 = Galileo E1C, E1B, E5 bl, E5 bQ
 4 = BeiDou B1I D1, B1I D2, B2I D1, B2I D12
------------------------------------------------
+----
 
 
 === GSV
 
+[.lead]
 Satellites in view
 
 This is one of the sentences commonly emitted by GPS units.
@@ -1559,11 +1593,11 @@ This is one of the sentences commonly emitted by GPS units.
 These sentences describe the sky position of a UPS satellite in view.
 Typically they're shipped in a group of 2 or 3.
 
-------------------------------------------------------------------------------
+----
         1 2 3 4 5 6 7     n
         | | | | | | |     |
  $--GSV,x,x,x,x,x,x,x,...*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1602,13 +1636,14 @@ various conflicting ways.
 
 === GTD
 
+[.lead]
 Geographic Location in Time Differences
 
-------------------------------------------------------------------------------
+----
          1   2   3   4   5  6
          |   |   |   |   |  |
  $--GTD,x.x,x.x,x.x,x.x,x.x*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1622,15 +1657,16 @@ Field Number:
 
 === GXA
 
+[.lead]
 TRANSIT Position - Latitude/Longitude
 
 Location and time of TRANSIT fix at waypoint
 
-------------------------------------------------------------------------------
+----
         1         2       3 4        5 6    7 8
         |         |       | |        | |    | |
  $--GXA,hhmmss.ss,ddmm.mm,a,dddmm.mm,a,c--c,X*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1650,13 +1686,14 @@ Longitude is model dependent.
 
 === HDG
 
+[.lead]
 Heading - Deviation & Variation
 
-------------------------------------------------------------------------------
+----
         1   2   3 4   5 6
         |   |   | |   | |
  $--HDG,x.x,x.x,a,x.x,a*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1669,16 +1706,17 @@ Field Number:
 
 === HDM
 
+[.lead]
 Heading - Magnetic
 
 Vessel heading in degrees with respect to magnetic north produced by
 any device or system producing magnetic heading.
 
-------------------------------------------------------------------------------
+----
         1   2 3
         |   | |
  $--HDM,x.x,M*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1688,6 +1726,7 @@ Field Number:
 
 === HDT
 
+[.lead]
 Heading - True
 
 Actual vessel heading in degrees true produced by any device or system
@@ -1695,11 +1734,11 @@ producing true heading.
 
 Deprecated 2008.
 
-------------------------------------------------------------------------------
+----
         1   2 3
         |   | |
  $--HDT,x.x,T*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1711,13 +1750,14 @@ Example: $GPHDT,274.07,T*03
 
 === HFB
 
+[.lead]
 Trawl Headrope to Footrope and Bottom
 
-------------------------------------------------------------------------------
+----
          1  2  3  4 5
          |  |  |  | |
  $--HFB,x.x,M,y.y,M*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1731,13 +1771,14 @@ From <<GLOBALSAT>>. Shown with a "@II" leader rather than "$GP".
 
 === HSC
 
+[.lead]
 Heading Steering Command
 
-------------------------------------------------------------------------------
+----
         1   2 3   4  5
         |   | |   |  |
  $--HSC,x.x,T,x.x,M*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1753,6 +1794,7 @@ unclear which is correct.
 
 === HWBIAS
 
+[.lead]
 Unknown
 
 Unknown sentence.  Seen from Huawai GPS receivers.
@@ -1761,13 +1803,14 @@ Example: $GPHWBIAS,11.2*21
 
 === ITS
 
+[.lead]
 Trawl Door Spread 2 Distance
 
-------------------------------------------------------------------------------
+----
          1  2 3
          |  | |
  $--ITS,x.x,M*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1779,15 +1822,16 @@ From <<GLOBALSAT>>. Shown with a "@II" leader rather than "$GP".
 
 === LCD
 
+[.lead]
 Loran-C Signal Data
 
 Obsolete.
 
-------------------------------------------------------------------------------
+----
         1    2   3   4   5   6   7   8   9   10  11  12  13  14
         |    |   |   |   |   |   |   |   |   |   |   |   |   |
  $--LCD,xxxx,xxx,xxx,xxx,xxx,xxx,xxx,xxx,xxx,xxx,xxx,xxx,xxx*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1808,13 +1852,14 @@ Field Number:
 
 === MDA
 
+[.lead]
 Meteorological Composite
 
-------------------------------------------------------------------------------
+----
          1   2  3    4  5  6 7 8  9 10 11 12 13 14 15 16 17 18 19 20 21
          |   |  |    |  |  | | |  |  |  |  |  |  |  |  |  |  |  |  |  |
  $--MDA,n.nn,I,n.nnn,B,n.n,C,n.C,n.n,n,n.n,C,n.n,T,n.n,M,n.n,N,n.n,M*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1844,13 +1889,14 @@ Obsolete as of 2009.
 
 === MSK
 
+[.lead]
 Control for a Beacon Receiver
 
-------------------------------------------------------------------------------
+----
          1  2  3  4  5   6
          |  |  |  |  |   |
  $--MSK,nnn,m,nnn,m,nnn*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1863,13 +1909,14 @@ Field Number:
 
 === MSS
 
+[.lead]
 Beacon Receiver Status
 
-------------------------------------------------------------------------------
+----
          1  2  3  4    5   6
          |  |  |  |    |   |
  $--MSS,nn,nn,fff,bbb,xxx*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1884,13 +1931,14 @@ Example: $GPMSS,0,0,0.000000,200*5A
 
 === MTW
 
+[.lead]
 Mean Temperature of Water
 
-------------------------------------------------------------------------------
+----
         1   2 3
         |   | |
  $--MTW,x.x,C*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1905,13 +1953,14 @@ Example: $INMTW,17.9,C*1B
 
 === MWD
 
+[.lead]
 Wind Direction & Speed
 
-------------------------------------------------------------------------------
+----
         1   2 3   4 5   6 7   8 9
         |   | |   | |   | |   | |
  $--MWD,x.x,a,x.x,a,x.x,a,x.x,a*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1929,13 +1978,14 @@ Example: $WIMWD,302.4,T,289.6,M,10.5,N,5.4,M*6F
 
 === MWV
 
+[.lead]
 Wind Speed and Angle
 
-------------------------------------------------------------------------------
+----
         1   2 3   4 5
         |   | |   | |
  $--MWV,x.x,a,x.x,a*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1948,15 +1998,16 @@ Field Number:
 
 === OLN
 
+[.lead]
 Omega Lane Numbers
 
 Obsolete.
 
-------------------------------------------------------------------------------
+----
         1          2          3          4
-        |--------+ |--------+ |--------+ |
+        |----
  $--OLN,aa,xxx,xxx,aa,xxx,xxx,aa,xxx,xxx*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1969,13 +2020,14 @@ Field Number:
 
 === OSD
 
+[.lead]
 Own Ship Data
 
-------------------------------------------------------------------------------
+----
         1   2 3   4 5   6 7   8   9 10
         |   | |   | |   | |   |   | |
  $--OSD,x.x,A,x.x,a,x.x,a,x.x,x.x,a*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -1992,13 +2044,14 @@ Field Number:
 
 === R00
 
+[.lead]
 Waypoints in active route
 
-------------------------------------------------------------------------------
+----
         1                n
         |                |
  $--R00,c---c,c---c,....*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2010,13 +2063,14 @@ n) checksum
 
 === RLM
 
+[.lead]
 Return Link Message
 
-------------------------------------------------------------------------------
+----
             1             2       3  4   5
             |             |       |  |   |
  $--RLM,hhhhhhhhhhhhhhh,hhmmss.ss,h,h--h*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2028,14 +2082,15 @@ Field Number:
 
 === RMA
 
+[.lead]
 Recommended Minimum Navigation Information
 
-------------------------------------------------------------------------------
+----
                                                     12
         1 2       3 4        5 6   7   8   9   10  11|
         | |       | |        | |   |   |   |   |   | |
  $--RMA,A,llll.ll,a,yyyyy.yy,a,x.x,x.x,x.x,x.x,x.x,a*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2054,18 +2109,19 @@ Field Number:
 
 === RMB
 
+[.lead]
 Recommended Minimum Navigation Information
 
 To be sent by a navigation receiver when a destination waypoint is active.
 
-------------------------------------------------------------------------------
+----
                                                              14
         1 2   3 4    5    6       7 8        9 10  11  12  13|
         | |   | |    |    |       | |        | |   |   |   | |
  $--RMB,A,x.x,a,c--c,c--c,llll.ll,a,yyyyy.yy,a,x.x,x.x,x.x,A*hh<CR><LF>
 NMEA 2.3:
  $--RMB,A,x.x,a,c--c,c--c,llll.ll,a,yyyyy.yy,a,x.x,x.x,x.x,A,m*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2089,11 +2145,12 @@ Example: $GPRMB,A,0.66,L,003,004,4917.24,N,12309.57,W,001.3,052.5,000.5,V*0B
 
 === RMC
 
+[.lead]
 Recommended Minimum Navigation Information
 
 This is one of the sentences commonly emitted by GPS units.
 
-------------------------------------------------------------------------------
+----
         1         2 3       4 5        6  7   8   9    10 11
         |         | |       | |        |  |   |   |    |  |
  $--RMC,hhmmss.ss,A,ddmm.mm,a,dddmm.mm,a,x.x,x.x,xxxx,x.x,a*hh<CR><LF>
@@ -2101,7 +2158,7 @@ NMEA 2.3:
  $--RMC,hhmmss.ss,A,ddmm.mm,a,dddmm.mm,a,x.x,x.x,xxxx,x.x,a,m*hh<CR><LF>
 NMEA 4.1:
  $--RMC,hhmmss.ss,A,ddmm.mm,a,dddmm.mm,a,x.x,x.x,xxxx,x.x,a,m,s*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2138,13 +2195,14 @@ Example: $GNRMC,001031.00,A,4404.13993,N,12118.86023,W,0.146,,100117,,,A*7B
 
 === ROT
 
+[.lead]
 Rate Of Turn
 
-------------------------------------------------------------------------------
+----
         1   2 3
         |   | |
  $--ROT,x.x,A*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2156,13 +2214,14 @@ Example: $HEROT,0.0,A*2B
 
 === RPM
 
+[.lead]
 Revolutions
 
-------------------------------------------------------------------------------
+----
         1 2 3   4   5 6
         | | |   |   | |
  $--RPM,a,x,x.x,x.x,A*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2176,13 +2235,14 @@ Field Number:
 
 === RSA
 
+[.lead]
 Rudder Sensor Angle
 
-------------------------------------------------------------------------------
+----
         1   2 3   4 5
         |   | |   | |
  $--RSA,x.x,A,x.x,A*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2194,14 +2254,15 @@ Field Number:
 
 === RSD
 
+[.lead]
 RADAR System Data
 
-------------------------------------------------------------------------------
+----
                                                         14
         1   2   3   4   5   6   7   8   9   10  11 12 13|
         |   |   |   |   |   |   |   |   |   |   |   | | |
  $--RSD,x.x,x.x,x.x,x.x,x.x,x.x,x.x,x.x,x.x,x.x,x.x,a,a*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 (Some fields are missing from this description.)
 
@@ -2224,13 +2285,14 @@ Field Number:
 
 === RTE
 
+[.lead]
 Routes
 
-------------------------------------------------------------------------------
+----
         1   2   3 4    5           x    n
         |   |   | |    |           |    |
  $--RTE,x.x,x.x,a,c--c,c--c, ..... c--c*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2252,13 +2314,14 @@ Example: $GPRTE,1,1,c,0*07
 
 === SFI
 
+[.lead]
 Scanning Frequency Information
 
-------------------------------------------------------------------------------
+----
         1   2   3      4                     x
         |   |   |      |                     |
  $--SFI,x.x,x.x,xxxxxx,c .......... xxxxxx,c*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2271,6 +2334,7 @@ Field Number:
 
 === STN
 
+[.lead]
 Multiple Data ID
 
 This sentence is transmitted before each individual sentence where
@@ -2279,11 +2343,11 @@ in the system. Examples might include dual-frequency depth sounding
 equipment or equipment that integrates data from a number of sources
 and produces a single output.
 
-------------------------------------------------------------------------------
+----
         1   2
         |   |
  $--STN,x.x*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2292,13 +2356,14 @@ Field Number:
 
 === TDS
 
+[.lead]
 Trawl Door Spread Distance
 
-------------------------------------------------------------------------------
+----
          1  2 3
          |  | |
  $--TDS,x.x,M*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2310,13 +2375,14 @@ From <<GLOBALSAT>>.  Shown with a "@II" leader rather than "$GP".
 
 === TFI
 
+[.lead]
 Trawl Filling Indicator
 
-------------------------------------------------------------------------------
+----
         1 2 3 4
         | | | |
  $--TFI,x,y,z*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2328,13 +2394,14 @@ From <<GLOBALSAT>>.  Shown with a "@II" leader rather than "$GP".
 
 === TLB
 
+[.lead]
 Target Label
 
-------------------------------------------------------------------------------
+----
         1   2   (3) (4)                5
         |   |    |   |                 |
  $--TLB,x.x,c--c,x.x,c--c,...,x.x,c--c*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2349,13 +2416,14 @@ Target number references to target number in TTM (and/or TLL) messages.
 
 === TLL
 
+[.lead]
 Target Latitude and Longitude
 
-------------------------------------------------------------------------------
+----
         1  2       3 4        5 6    7         8 9 10
         |  |       | |        | |    |         | | |
  $--TLL,xx,ddmm.mm,a,dddmm.mm,a,c--c,hhmmss.ss,a,a*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2374,13 +2442,14 @@ Longitude is model dependent.
 
 === TPC
 
+[.lead]
 Trawl Position Cartesian Coordinates
 
-------------------------------------------------------------------------------
+----
         1 2 3 4  5  6 7
         | | | |  |  | |
  $--TPC,x,M,y,P,z.z,M*hh,<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2401,13 +2470,14 @@ TPT shown below.
 
 === TPR
 
+[.lead]
 Trawl Position Relative Vessel
 
-------------------------------------------------------------------------------
+----
         1 2 3 4  5  6 7
         | | | |  |  | |
  $--TPR,x,M,y,P,z.z,M*hh,<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2423,13 +2493,14 @@ From <<GLOBALSAT>>. Shown with a "@II" leader rather than "$GP".
 
 === TPT
 
+[.lead]
 Trawl Position True
 
-------------------------------------------------------------------------------
+----
         1 2 3 4  5  6 7
         | | | |  |  | |
  $--TPT,x,M,y,P,z.z,M*hh,<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2445,14 +2516,15 @@ From <<GLOBALSAT>>. Shown with a "@II" leader rather than "$GP".
 
 === TRF
 
+[.lead]
 TRANSIT Fix Data
 
-------------------------------------------------------------------------------
+----
                                                                     13
         1         2      3       4 5        6 7   8   9   10  11  12|
         |         |      |       | |        | |   |   |   |   |   | |
  $--TRF,hhmmss.ss,xxxxxx,ddmm.mm,a,dddmm.mm,a,x.x,x.x,x.x,x.x,xxx,A*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2477,14 +2549,15 @@ Longitude is model dependent.
 
 === TTM
 
+[.lead]
 Tracked Target Message
 
-------------------------------------------------------------------------------
+----
                                          11     13            16
         1  2   3   4 5   6   7 8   9   10|    12| 14       15  |
         |  |   |   | |   |   | |   |   | |    | | |         |  |
  $--TTM,xx,x.x,x.x,a,x.x,x.x,a,x.x,x.x,a,c--c,a,a,hhmmss.ss,a*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2512,13 +2585,14 @@ acquisition was automatic or manual.
 
 === VBW
 
+[.lead]
 Dual Ground/Water Speed
 
-------------------------------------------------------------------------------
+----
         1   2   3 4   5   6 7   8  0 10 11
         |   |   | |   |   | |   |  |  |  |
  $--VBW,x.x,x.x,A,x.x,x.x,A,x.x,A,x.x,A*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2536,13 +2610,14 @@ Field Number:
 
 === VDR
 
+[.lead]
 Set and Drift
 
-------------------------------------------------------------------------------
+----
         1   2 3   4 5   6 7
         |   | |   | |   | |
  $--VDR,x.x,T,x.x,M,x.x,N*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2556,13 +2631,14 @@ Field Number:
 
 === VHW
 
+[.lead]
 Water speed and heading
 
-------------------------------------------------------------------------------
+----
         1   2 3   4 5   6 7   8 9
         |   | |   | |   | |   | |
  $--VHW,x.x,T,x.x,M,x.x,N,x.x,K*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2582,13 +2658,14 @@ is correct.
 
 === VLW
 
+[.lead]
 Distance Traveled through Water
 
-------------------------------------------------------------------------------
+----
         1   2 3   4 5   6  7  8  9
         |   | |   | |   |  |  |  |
  $--VLW,x.x,N,x.x,N,x.x,N,x.x,N*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2604,13 +2681,14 @@ Field Number:
 
 === VPW
 
+[.lead]
 Speed - Measured Parallel to Wind
 
-------------------------------------------------------------------------------
+----
         1   2 3   4 5
         |   | |   | |
  $--VPW,x.x,N,x.x,M*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2622,17 +2700,18 @@ Field Number:
 
 === VTG
 
+[.lead]
 Track made good and Ground speed
 
 This is one of the sentences commonly emitted by GPS units.
 
-------------------------------------------------------------------------------
+----
          1  2  3  4  5  6  7  8 9
          |  |  |  |  |  |  |  | |
  $--VTG,x.x,T,x.x,M,x.x,N,x.x,K*hh<CR><LF>
 NMEA 2.3:
  $--VTG,x.x,T,x.x,M,x.x,N,x.x,K,m*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2649,11 +2728,11 @@ Field Number:
 
 Note: in some older versions of NMEA 0183, the sentence looks like this:
 
-------------------------------------------------------------------------------
+----
          1  2  3   4  5
          |  |  |   |  |
  $--VTG,x.x,x,x.x,x.x*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2674,13 +2753,14 @@ Example: $GPVTG,220.86,T,,M,2.550,N,4.724,K,A*34
 
 === VWR
 
+[.lead]
 Relative Wind Speed and Angle
 
-------------------------------------------------------------------------------
+----
          1  2  3  4  5  6  7  8 9
          |  |  |  |  |  |  |  | |
  $--VWR,x.x,a,x.x,N,x.x,M,x.x,K*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2696,13 +2776,14 @@ Field Number:
 
 === WCV
 
+[.lead]
 Waypoint Closure Velocity
 
-------------------------------------------------------------------------------
+----
         1   2 3    4  5
         |   | |    |  |
  $--WCV,x.x,N,c--c,a*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2714,13 +2795,14 @@ Field Number:
 
 === WNC
 
+[.lead]
 Distance - Waypoint to Waypoint
 
-------------------------------------------------------------------------------
+----
         1   2 3   4 5    6    7
         |   | |   | |    |    |
  $--WNC,x.x,N,x.x,K,c--c,c--c*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2734,13 +2816,14 @@ Field Number:
 
 === WPL
 
+[.lead]
 Waypoint Location
 
-------------------------------------------------------------------------------
+----
         1       2 3        4 5    6
         |       | |        | |    |
  $--WPL,llll.ll,a,yyyyy.yy,a,c--c*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2753,13 +2836,14 @@ Field Number:
 
 === XDR
 
+[.lead]
 Transducer Measurement
 
-------------------------------------------------------------------------------
+----
         1 2   3 4            n
         | |   | |            |
  $--XDR,a,x.x,a,c--c, ..... *hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2794,15 +2878,16 @@ $HCXDR,A,171,D,PITCH,A,-37,D,ROLL,G,367,,MAGX,G,2420,,MAGY,G,-8984,,MAGZ*41
 
 === XTE
 
+[.lead]
 Cross-Track Error, Measured
 
-------------------------------------------------------------------------------
+----
         1 2 3   4 5 6
         | | |   | | |
  $--XTE,A,A,x.x,a,N*hh<CR><LF>
 NMEA 2.3:
  $--XTE,A,A,x.x,a,N,m*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2824,13 +2909,14 @@ Example: $GPXTE,V,V,,,N,S*43
 
 === XTR
 
+[.lead]
 Cross Track Error - Dead Reckoning
 
-------------------------------------------------------------------------------
+----
         1   2 3 4
         |   | | |
  $--XTR,x.x,a,N*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2841,15 +2927,16 @@ Field Number:
 
 === ZDA
 
+[.lead]
 Time & Date - UTC, day, month, year and local time zone
 
 This is one of the sentences commonly emitted by GPS units.
 
-------------------------------------------------------------------------------
+----
         1         2  3  4    5  6  7
         |         |  |  |    |  |  |
  $--ZDA,hhmmss.ss,xx,xx,xxxx,xx,xx*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2865,13 +2952,14 @@ Example: $GPZDA,160012.71,11,03,2004,-1,00*7D
 
 === ZFO
 
+[.lead]
 UTC & Time from origin Waypoint
 
-------------------------------------------------------------------------------
+----
         1         2         3    4
         |         |         |    |
  $--ZFO,hhmmss.ss,hhmmss.ss,c--c*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2883,13 +2971,14 @@ Field Number:
 
 === ZTG
 
+[.lead]
 UTC & Time to Destination Waypoint
 
-------------------------------------------------------------------------------
+----
         1         2         3    4
         |         |         |    |
  $--ZTG,hhmmss.ss,hhmmss.ss,c--c*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2904,7 +2993,9 @@ Field Number:
 There is evidence for the existence of the following NMEA sentences
 on the Web:
 
-|======================================================
+.Other sentences
+[frame="topbot"]
+|===
 |ACK - Alarm Acknowledgement
 |ADS - Automatic Device Status
 |AKD - Acknowledge Detail Alarm Condition
@@ -2927,7 +3018,7 @@ on the Web:
 |WDR - Distance to Waypoint - Rhumb Line
 |WDC - Distance to Waypoint - Great Circle
 |ZDL - Time and Distance to Variable Point
-|======================================================
+|===
 
 $CDDSC is described in <<CDDSC>>.
 
@@ -2937,13 +3028,14 @@ This list is very incomplete.
 
 === $PASHR
 
+[.lead]
 Ashtech, RT300 proprietary roll and pitch sentence
 
-------------------------------------------------------------------------------
+----
          1           2   3    4      5      6     7     8     9  10 11 12
          |           |   |    |      |      |     |     |     |   | |  |
 $PASHR,hhmmss.sss,hhh.hh,T,rrr.rr,ppp.pp,xxx.xx,a.aaa,b.bbb,c.ccc,d,e*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -2967,19 +3059,21 @@ Example:
 
 $PASHR,085335.000,224.19,T,-01.26,+00.83,+00.00,0.101,0.113,0.267,1,0*06
 
-=== $PERC,FWsts
+==== $PERC,FWsts
 
+[.lead]
 Ericsson
 
 ==== $PERC,FWsts
 
+[.lead]
 Ericsson  - Firmware version and status information
 
-------------------------------------------------------------------------------
+----
          1      2      3      4    5 6 7  8
          |      |      |      |    | | |  |
  $PERC,FWsts,xxyyzz,xxyyzz,xxyyzz>,s,s,t*xx
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -3000,13 +3094,14 @@ Status groups contain device-specific diagnostic information.
 
 ==== $PERC,GPavp
 
+[.lead]
 Ericsson - Averaged Position
 
-------------------------------------------------------------------------------
+----
           1      2     3      4     5      6   7  8
           |      |     |      |     |      |   |  |
  $PERC,GPavp,ddmm.mmmm,a,dddmm.mmmm,a,dddddd,d,a*xx
-------------------------------------------------------------------------------
+----
 
 0. $PERC
 1. GPavp
@@ -3026,17 +3121,18 @@ Format matches standard NMEA position encoding.
 
 Source: <<WASEEM>>
 
-=== $PERC,GPctr
+==== $PERC,GPctr
 
+[.lead]
 Ericsson - Control/heartbeat
 
 Periodic heartbeat and configuration status message for timing modules
 
-------------------------------------------------------------------------------
+----
           1      2          3     4    5    6    7    8   9
           |      |          |     |    |    |    |    |   |
  $PERC,GPctr,<direction>,<data>,<f3>,<f4>,<f5>,<f6>,<f7>*XX
-------------------------------------------------------------------------------
+----
 
 0.  $PERC
 1.  GPctr
@@ -3051,6 +3147,7 @@ Periodic sentence (~15s interval) serving as keepalive/heartbeat.
 
 ==== $PERC,GPdbg
 
+[.lead]
 Ericsson - Debug output
 
 Satellite tracking debug and status counter for Ericsson timing modules
@@ -3063,11 +3160,11 @@ Two variants based on type field.
 
 Type 1: Satellite tracking debug (4 messages per second when enabled)
 
-------------------------------------------------------------------------------
+----
           1  2     3          4      5   6   7   8   9  10  11 12
           |  |     |          |      |   |   |   |   |   |   |  |
  $PERC,GPdbg,1,page_count,page_num,sv1,sv2,sv3,sv4,sv5,sv6,sv7*XX
-------------------------------------------------------------------------------
+----
 
 0. $PERC
 1. GPdbg
@@ -3088,11 +3185,11 @@ $PERC,GPdbg,1,3,3,0784000,,,,,,*54
 
 Type 1 variant, page count is 10: Timing/phase measurements with bitmask
 
-------------------------------------------------------------------------------
+----
           1  2  3   4    5     6    7   8   9 10 11 12 13 14  15  16 17 18 19
           |  |  |   |    |     |    |   |   |  |  |  |  |  |   |   | |  |   |
  $PERC,GPdbg,1,10,mask,used,seen,ftype,rtk,err,u,uu,uu,uu,uu,tp1,tp2,xx,xx*XX
-------------------------------------------------------------------------------
+----
 
 0. $PERC
 1. GPdbg
@@ -3124,13 +3221,14 @@ Enabled via command: $PERC,GPdbg,1*43
 
 ==== $PERC,GPppf
 
+[.lead]
 Ericsson - Position phase/frequency error
 
-------------------------------------------------------------------------------
+----
           1    2             3         4       5       6     7
           |    |             |         |       |       |     |
  $PERC,GPppf,phase_error,freq_error,status,leap_sec,quality*XX
-------------------------------------------------------------------------------
+----
 
 0. $PERC
 1. GPppf
@@ -3146,13 +3244,14 @@ Source: <<LUKE>>
 
 ==== $PERC,GPppr
 
+[.lead]
 Ericsson - Position pulse reference
 
-------------------------------------------------------------------------------
+----
           1    2       3         4       5     6        7      8
           |    |       |         |       |     |        |      |
 $PERC,GPppr,tow_sec,gps_week,param,sv_count,pps_flag,reserved*XX
-------------------------------------------------------------------------------
+----
 
 0. $PERC
 1. GPppr
@@ -3170,13 +3269,14 @@ Source: <<LUKE>>, <<WASEEM>>
 
 ==== $PERC,GPreh
 
+[.lead]
 Ericsson - Receiver health
 
-------------------------------------------------------------------------------
+----
         1        2       3    4
         |        |       |    |
 $PERC,GPreh,timestamp,health*XX
-------------------------------------------------------------------------------
+----
 
 0. $PERC
 1. GPreh
@@ -3192,13 +3292,14 @@ Source: <<LUKE>>
 
 ==== $PERC,GPsts
 
+[.lead]
 Ericsson - Receiver status
 
-------------------------------------------------------------------------------
+----
         1     2    3              4             5        6
         |     |    |              |             |        |
 $PERC,GPsts,mode,survey_flag,constellation,capabilities*XX
-------------------------------------------------------------------------------
+----
 
 0. $PERC
 1. GPsts
@@ -3214,6 +3315,7 @@ Source: <<LUKE>>, <<WASEEM>>
 
 ==== $PERC,GPver
 
+[.lead]
 Ericsson - Receiver identification
 
 $PERC,GPver,<model>,<part_num>,<hw_rev>,<serial>*XX
@@ -3233,6 +3335,7 @@ Source: <<LUKE>>
 
 === $PGLOR
 
+[.lead]
 Broadcom (formerly Global Loate), Quectel
 
 Undocumented Quectel messages.  Found in LC79D GNSS.
@@ -3267,17 +3370,19 @@ Undocumented Quectel messages.  Found in LC79D GNSS.
 
 === $PGRM
 
+[.lead]
 Garmin
 
 ==== $PGRME
 
+[.lead]
 Garmin Estimated Error
 
-------------------------------------------------------------------------------
+----
         1  2  3  4  5  6  7
         |  |  |  |  |  |  |
  $PGRME,hhh,M,vvv,M,ttt,M*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -3293,13 +3398,14 @@ Example: $PGRME,15.0,M,45.0,M,25.0,M*22
 
 ==== $PGRMZ
 
+[.lead]
 Garmin Altitude
 
-------------------------------------------------------------------------------
+----
         1  2  3  4
         |  |  |  |
  $PGRMZ,hhh,f,M*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -3312,17 +3418,19 @@ Example:  $PGRMZ,2282,f,3*21
 
 === $PJLT
 
+[.lead]
 Jackson Labs
 
 ==== $PJLTS
 
+[.lead]
 Jackson Labs GPSDO Status
 
-------------------------------------------------------------------------------
+----
           1     2      3  4    5        6        7    8   9  10
           |     |      |  |    |        |        |    |   |   |
  $PJLTS,aaa.aa,bbb.bb,ccc,d,e.eeeeeee,ff.ffff,g.gEhh,iii,jj,kkkk*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -3339,13 +3447,14 @@ Field Number:
 
 ==== $PJLTS
 
+[.lead]
 Jackson Labs Time and 3D velocity
 
-------------------------------------------------------------------------------
+----
           1     2      3   4      5       6   7
           |     |      |   |      |       |   |
  $PJLTV,aaaaa,bbbbb,ccccc,ddd,eeeeeeeee,ffff,gg*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -3359,17 +3468,19 @@ Field Number:
 
 === $PMGNST
 
+[.lead]
 Magellan
 
 ==== $PMGNST
 
+[.lead]
 Magellan Status
 
-------------------------------------------------------------------------------
+----
           1   2 3  4    5    6  7    8
           |   | |  |    |    |  |    |
  $PMGNST,xx.xx,m,t,nnn,xx.xx,nnn,nn,c
-------------------------------------------------------------------------------
+----
 
 Field Number:
 
@@ -3386,15 +3497,17 @@ Only supported on Magellan receivers.
 
 === $PRWI
 
+[.lead]
 Rockwell International
 
 ==== $PRWIZCH
 
+[.lead]
 Rockwell Channel Status
 
-------------------------------------------------------------------------------
+----
  $PRWIZCH,n,s,n,s,n,s,n,s,n,s,n,s,n,s,n,s,n,s,n,s,n,s,n,s,c*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Fields consist of 12 pairs of a satellite PRN followed by a
 signal quality number in the range 0-7 (0 worst, 7 best).
@@ -3403,15 +3516,17 @@ Only emitted by the now-obsolete Zodiac (Rockwell) chipset.
 
 === $PUBX
 
+[.lead]
 U-blox
 
 ==== $PUBX,00
 
+[.lead]
 u-blox Lat/Long Position Data
 
-------------------------------------------------------------------------------
+----
  $PUBX,00,hhmmss.ss,Latitude,N,Longitude,E,AltRef,NavStat,Hacc,Vacc,SOG,COG,Vvel,+ageC,HDOP,VDOP,TDOP,GU,RU,DR*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Example:
 
@@ -3421,14 +3536,15 @@ Only emitted by u-blox Antaris chipset.
 
 ==== $PUBX,01
 
+[.lead]
 u-blox UTM Position Data
 
 The $PUBX,01 is a UTM (Universal Transverse Mercator projection) version
 of the $PUBX,00 sentence.
 
-------------------------------------------------------------------------------
+----
 $PUBX,01,hhmmss.ss,Easting,E,Northing,N,AltMSL,NavStat,Hacc,Vacc,SOG,COG,Vvel,ag+eC,HDOP,VDOP,TDOP,GU,RU,DR*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Example:
 
@@ -3438,11 +3554,12 @@ Only emitted by u-blox Antaris chipset.
 
 ==== $PUBX,03
 
+[.lead]
 u-blox Satellite Status
 
-------------------------------------------------------------------------------
+----
  $PUBX,03,GT{,ID,s,AZM,EL,SN,LK}*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Example:
 
@@ -3454,11 +3571,12 @@ Only emitted by u-blox Antaris chipset.
 
 ==== $PUBX,04
 
+[.lead]
 u-blox Time of Day and Clock Information
 
-------------------------------------------------------------------------------
+----
 $PUBX,04,hhmmss.ss,ddmmyy,UTC_TOW,week,reserved,Clk_B,Clk_D,PG*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 Example:
 
@@ -3468,15 +3586,17 @@ Only emitted by u-blox Antaris chipset.
 
 === $TM
 
+[.lead]
 Transas VTS, not compliant with NMEA 0193.  Does not start with $P
 
 === $TMVTD
 
+[.lead]
 Transas VTS / SML tracking system report
 
-------------------------------------------------------------------------------
+----
 $TMVTD,DDMMYY,hhmmss.ss,a,xxxx,c—c,llll.llll,a,yyyyy.yyyy,a,x.x,a,x.x,a,a*hh<CR><LF>
-------------------------------------------------------------------------------
+----
 
 ‘TM’ indicates message generated by SML tracking system.  ‘VTD’ is
 name of the message.
