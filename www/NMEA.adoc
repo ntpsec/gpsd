@@ -41,7 +41,7 @@ As a result of the SCOTUS ruling, <<IEC61162-1:2007>>, and several
 other previously locked up IEC documents, are available here, free of
 restrictions:
 
-   https://law.resource.org/pub/us/cfr/ibr/inc/iec/
+https://law.resource.org/pub/us/cfr/ibr/inc/iec/
 
 The master of this document is in asciidoc format at the GPSD project
 website; you are probably seeing it as a web page.  You may encounter
@@ -156,7 +156,7 @@ information needed by the FAA.  (The values in the GGA mode field were
 extended to carry this information as well.) Here are the values:
 
 .FAA Mode Indicator
-[frame="topbot",options="header"]
+[cols="5,50,20",frame="topbot",options="header"]
 |===
 | Mode | Description|
 | A | Autonomous mode|
@@ -291,7 +291,7 @@ required and orthogonal to the others. Here's how the first three used
 in various sentences:
 
 .Error Status Indicators
-[frame="topbot",options="header"]
+[cols="20,10,10,10,10"frame="topbot",options="header"]
 |===
 |               | GPRMC  |   GPGLL  |   GPGGA  |   GPGSA
 |Returns A/V    |  Yes   |    Yes   |    No    |     No
@@ -335,7 +335,7 @@ most common talker ID is "GP", identifying a generic GPS, but all of
 the following are well known, and gpsd has samples of them:
 
 .Common talker IDs
-[cols="8,50,25",frame="topbot",options="header"]
+[cols="6,40,25",frame="topbot",options="header"]
 |===
 |ID      | Name | Comment
 
@@ -549,23 +549,42 @@ System), EGNOS (European Geostationary Navigation Overlay Service),
 and MSAS (Multi-functional Satellite Augmentation System), they are
 different.
 
-Here is a table of NMEA-ID allocations above 32 as of March 2010:
+Here is a table of known NMEA-ID allocations above 32 as of December 2026:
 
 .SBAS IDs
 [frame="topbot",options="header"]
 |===
-|System     |Satellite       |PRN            |NMEA-ID
+|System     |Satellite          |PRN | Lon      |NMEA-ID
 
-|EGNOS      |AOR-E           |120            |33
-|EGNOS      |Artemis         |124            |37
-|EGNOS      |IOR-W           |126            |39
-|MSAS       |MTSAT-1         |129            |42
-|EGNOS      |IOR-E           |131            |44
-|WAAS       |AMR             |133            |46
-|WAAS       |PanAm           |135            |48
-|MSAS       |MTSAT-2         |137            |50
-|WAAS       |Anik            |138            |51
+|EGNOS      |Inmarsat 3F2       |120 |  15.5W   |33
+|EGNOS      |Eutelsat 5 West B  |121 |          |34
+|SouthPAN   |Inmarsat 4-F2      |122 | 143.5E   |35
+|EGNOS      |Astra 5B           |123 |  31.5W   |36
+|EGNOS      |Artemis            |124 |          |37
+|SDCM       |Luch-5B            |125 |  16W     |38
+|EGNOS      |Inmarsate 35       |126 |  65E     |39
+|GAGAN      |GSAT-8             |127 |  55.9E   |40
+|GAGAN      |GSAT-10            |128 |  83E     |41
+|MSAS       |MTSAT-1R           |129 | 140E     |42
+|BEIDOU     |G1                 |130 |          |43
+|EGNOS      |Eutelsat           |131 | 117W     |44
+|WAAS       |SES XV             |133 | 129W     |46
+|WAAS       |Galaxy 30          |135 | 133W     |48
+|EGNOS      |Astra 4B           |136 |   5.2E   |49
+|MSAS       |MTSAT-2            |137 | 145E     |50
+|WAAS       |Anik F1R           |138 | 107.3W   |51
+|GAGAN      |GSAT-15            |139 |  93.5E   |52
+|SDCM       |Luch-5V            |140 |  95E     |53
+|SDCM       |Luch-5A            |141 | 167.9E   |54
+|BEIDOU     |G3                 |143 |          |56
+|BEIDOU     |G2                 |144 |          |57
+|QZSS       |QZS-2              |194 |          |
+|QZSS       |QZS-1R             |196 |          |
+|QZSS       |QZS-4              |199 |          |
+|QZSS       |QZS-6              |200 |          |
 |===
+
+Source: <<CELESTRAK>>
 
 Theoretically, all NMEA emitting devices should emit NMEA-IDs. In
 practice, some pass through PRNs.
@@ -646,7 +665,7 @@ numbering.
 == NMEA 4.11 System ID and Signal ID
 
 .NMEA IDs
-[frame="topbot",options="header"]
+[cols="15,20,20,12,20",frame="topbot",options="header"]
 |===
 |GNSS System| System ID| Satellite ID| Signal ID| Signal Channel
 |GPS| 1 (GP)|1 - 99| 0| All signals
@@ -719,7 +738,7 @@ The following NMEA sentences have been designated "obsolete" in a
 publicly available NMEA document dated 2009.
 
 .Obsolete sentences
-[cols="20,60",frame="topbot"]
+[cols="10,60",frame="topbot"]
 |===
 |APA | Autopilot Sentence "A"
 |BER | Bearing & Distance to Waypoint, Dead Reckoning, Rhumb Line
@@ -2994,30 +3013,30 @@ There is evidence for the existence of the following NMEA sentences
 on the Web:
 
 .Other sentences
-[frame="topbot"]
+[cols="6,40",frame="topbot"]
 |===
-|ACK - Alarm Acknowledgement
-|ADS - Automatic Device Status
-|AKD - Acknowledge Detail Alarm Condition
-|ALA - Set Detail Alarm Condition
-|ASD - Autopilot System Data
-|BEC - Bearing & Distance to Waypoint - Dead Reckoning
-|CEK - Configure Encryption Key Command
-|COP - Configure the Operational Period, Command
-|CUR - Water Current Layer
-|DCR - Device Capability Report
-|DDC - Display Dimming Control
-|DOR - Door Status Detection
-|DSC - Digital Selective Calling Information
-|DSE - Extended DSC
-|DSI - DSC Transponder Initiate
-|DSR - DSC Transponder Response
-|ETL - Engine Telegraph Operation Status
-|EVE - General Event Message
-|FIR - Fire Detection
-|WDR - Distance to Waypoint - Rhumb Line
-|WDC - Distance to Waypoint - Great Circle
-|ZDL - Time and Distance to Variable Point
+|ACK |Alarm Acknowledgement
+|ADS |Automatic Device Status
+|AKD |Acknowledge Detail Alarm Condition
+|ALA |Set Detail Alarm Condition
+|ASD |Autopilot System Data
+|BEC |Bearing & Distance to Waypoint - Dead Reckoning
+|CEK |Configure Encryption Key Command
+|COP |Configure the Operational Period, Command
+|CUR |Water Current Layer
+|DCR |Device Capability Report
+|DDC |Display Dimming Control
+|DOR |Door Status Detection
+|DSC |Digital Selective Calling Information
+|DSE |Extended DSC
+|DSI |DSC Transponder Initiate
+|DSR |DSC Transponder Response
+|ETL |Engine Telegraph Operation Status
+|EVE |General Event Message
+|FIR |Fire Detection
+|WDR |Distance to Waypoint - Rhumb Line
+|WDC |Distance to Waypoint - Great Circle
+|ZDL |Time and Distance to Variable Point
 |===
 
 $CDDSC is described in <<CDDSC>>.
@@ -3026,7 +3045,19 @@ $CDDSC is described in <<CDDSC>>.
 
 This list is very incomplete.
 
-=== $PASHR
+=== $PASH
+
+Ashtech.
+
+Merged with Magellan Systems in 1997 to become Magellan Corporation.
+
+Merged with Thales Group in 2001 to become Thales Navigation.
+
+Renamed to Magellan in 2006.
+
+Renamed to Ashtech in 2010.
+
+==== $PASHR
 
 [.lead]
 Ashtech, RT300 proprietary roll and pitch sentence
@@ -3059,10 +3090,44 @@ Example:
 
 $PASHR,085335.000,224.19,T,-01.26,+00.83,+00.00,0.101,0.113,0.267,1,0*06
 
-==== $PERC,FWsts
+==== $PASHR,POS
 
 [.lead]
-Ericsson
+Ashtech, Jackson Labs.  Nav data
+
+----
+         1    2     3       4     5      6     7   8    9       10   11      12     13    14   15   16   17   18  19
+         |    |     |       |     |      |     |   |    |        |   |        |      |    |     |    |    |    |   |
+$PASHR,POS,0,aa,bbbbbb.00,cccc.ccccc,d,eeeee.eeeee,f,ggggg.gg,hhhh,iii.ii,jjj.jj,kkkk.kk,ll.l,mm.m,nn.n,00.0,p.pp*
+----
+
+Field Number:
+
+1. Number of Sats
+2. Time of Day UTC
+3. Latitude,S/N
+4. Longitude,W/E
+5. Antenna Height in meters
+6. Four fixed '?' symbols
+7. Course Over Ground
+8. Speed in Knots
+9. Vertical Velocity in meters/s
+10. PDOP
+11. Static number
+12. Firmware Version
+13. checksum
+
+Example:
+
+$PASHR,POS,0,12,191512.00,3610.11157,N,11518.89941,W,00887.70,????,000.00,000.01,-00.00,00.0,00.8,00.0,00.0,0.46*21
+
+Note: Violates NMEA sentence length requirement.
+
+=== $PERC
+
+[.lead]
+Ericsson.  Does not publish phone numbers or emails.  Does not respond
+to web forms.  Does not publish dcumentation.  Very annoying.
 
 ==== $PERC,FWsts
 
@@ -3359,7 +3424,7 @@ Undocumented Quectel messages.  Found in LC79D GNSS.
 *  $PGLOR,[],SAT - GPS Satellite information
 *  $PGLOR,[],SIO - Serial I/O status report
 *  $PGLOR,[],SPA - Spectrum analyzer results
-*  $PGLOR,[],SPD - ??
+*  $PGLOR,[],SPD - Speed
 *  $PGLOR,SPL    - ??
 *  $PGLOR,[],SPS - ??
 *  $PGLOR,[],STA - GLL status
@@ -3444,15 +3509,18 @@ Field Number:
 8. Seconds in holdover
 9. Number of satellites tracked.
 10. Health status
+11. chacksum
 
-==== $PJLTS
+Example: $PJLTS,3.39,3.62,21341,6,2.4627123,82.0904,1.3E-12,0,12,0x0*52
+
+==== $PJLTV
 
 [.lead]
 Jackson Labs Time and 3D velocity
 
 ----
-          1     2      3   4      5       6   7
-          |     |      |   |      |       |   |
+          1     2      3   4      5       6   7  8
+          |     |      |   |      |       |   |  |
  $PJLTV,aaaaa,bbbbb,ccccc,ddd,eeeeeeeee,ffff,gg*hh<CR><LF>
 ----
 
@@ -3465,11 +3533,15 @@ Field Number:
 5. GPS TOW in seconds
 6. GPS week number
 7. UTC leap second offset in seconds
+8. checksum
+
+Example: $PJLTV,-1,-3,3,26,515247,1986,18*42
+
 
 === $PMGNST
 
 [.lead]
-Magellan
+Magellan.  See Ashtech.
 
 ==== $PMGNST
 
@@ -3635,133 +3707,138 @@ Described in <<MALTESE>>, actually a Maltese government document.
 [bibliography]
 == References
 
-- [[[ANON]]]
+- [[[ANON]]]+
   Anonymous commentator(s) are persons who have volunteered information
-  about the NMEA standard(s) but do not wish to be identified.
+  about the NMEA standard(s) but do not wish to be identified.+
 
-- [[[BETKE]]]
-  "The NMEA 0183 protocol"
-  http://www.scribd.com/mcocco/d/6365285-The-NMEA-0183-Protocol
+- [[[BETKE]]]+
+  "The NMEA 0183 protocol"+
+  http://www.scribd.com/mcocco/d/6365285-The-NMEA-0183-Protocol +
   Probably the ancestor of this document. Compiled by Klaus Betke
   and dated May 2000 with a revision in 2001.
 
-- [[[CANBUS]]]
-  "Wikipedia: CAN bus"
-  https://en.wikipedia.org/wiki/CAN_bus
+- [[[CANBUS]]]+
+  "Wikipedia: CAN bus"+
+  https://en.wikipedia.org/wiki/CAN_bus +
 
-- [[[CDDSC]]]
-  "Data Interface in Digital Selective Calling Class-D Radios"
-  http://continuouswave.com/whaler/reference/DSC_Datagrams.html
+- [[[CELESTRAK]]]+
+  "Satellite-Based Augmentation System"+
+  https://celestrak.org/norad/elements/table.php?GROUP=sbas +
+  List of current SBAS satellites.
 
-- [[[DEPRIEST]]]
-  "NMEA data"
-  http://www.gpsinformation.org/dale/nmea.htm
-  Used for PMGNST and the FAA mode code.
+- [[[CDDSC]]]+
+  "Data Interface in Digital Selective Calling Class-D Radios"+
+  http://continuouswave.com/whaler/reference/DSC_Datagrams.html +
 
-- [[[GEORGIA]]]
-  "Wikipedia: Georgia v. Public.Resource.Org, Inc."
-  https://en.wikipedia.org/wiki/Georgia_v._Public.Resource.Org,_Inc.
+- [[[DEPRIEST]]]+
+  "NMEA data"+
+  http://www.gpsinformation.org/dale/nmea.htm +
+  Used for PMGNST and the FAA mode code.+
 
-- [[[GH79L4N]]]
-  "Specifications for GPS Receiver GH-79L4-N"
-  http://www.tecsys.de/db/gps/gh79l1an_intant.pdf
-  Used for GPDTM.
+- [[[GEORGIA]]]+
+  "Wikipedia: Georgia v. Public.Resource.Org, Inc."+
+  https://en.wikipedia.org/wiki/Georgia_v._Public.Resource.Org,_Inc. +
 
-- [[[GIDS]]]
-  "GPS - NMEA sentence information"
-  http://aprs.gids.nl/nmea/
-  Used for BWC, MSK, MSS.
+- [[[GH79L4N]]]+
+  "Specifications for GPS Receiver GH-79L4-N"+
+  http://www.tecsys.de/db/gps/gh79l1an_intant.pdf +
+  Used for GPDTM.+
 
-- [[[GLOBALSAT]]]
-  "iGlobalSat WorldCom Corporation"
-  https://www.globalsat.com.tw/
+- [[[GIDS]]]+
+  "GPS - NMEA sentence information"+
+  http://aprs.gids.nl/nmea/ +
+  Used for BWC, MSK, MSS.+
 
-- [[[KEVERSOFT]]]
-  Packetlogger has been renamed Canboat.  Link is dead 2026.
-  http://www.keversoft.com/downloads/packetlogger_20120305_explain.txt
+- [[[GLOBALSAT]]]+
+  "iGlobalSat WorldCom Corporation"+
+  https://www.globalsat.com.tw/ +
 
-- [[[IEC61162-1]]]
-  "International Standard IEC 61162-1" (preview)
-  http://domino.iec.ch/preview/info_iec61162-1%7Bed2.0%7Den.pdf
+- [[[KEVERSOFT]]]+
+  Packetlogger has been renamed Canboat.  Link is dead 2026.+
+  http://www.keversoft.com/downloads/packetlogger_20120305_explain.txt +
 
-- [[[IEC61162-1:2007]]]
-  "International Standard IEC 61162-1 2007" 
-  Freed from Copyright.
-  https://law.resource.org/pub/us/cfr/ibr/inc/iec/iec.61162-1.2007.pdf
+- [[[IEC61162-1]]]+
+  "International Standard IEC 61162-1" (preview)+
+  http://domino.iec.ch/preview/info_iec61162-1%7Bed2.0%7Den.pdf +
 
-- [[[LUKE]]]
-  "GRU 04 Protocol Reference"
-  https://github.com/lukejenkins/gnss/blob/main/ericsson/gru_04/PROTOCOL_REFERENCE.md
+- [[[IEC61162-1:2007]]]+
+  "International Standard IEC 61162-1 2007" +
+  https://law.resource.org/pub/us/cfr/ibr/inc/iec/iec.61162-1.2007.pdf +
+  Freed from Copyright.+
 
-- [[[MALTESE]]]
-  "Procurement of a Fixed-Wing Maritime Patrol Aircraft"
-  https://secure2.gov.mt/eprocurement/Tenders/file.ashx?f=9832DB05E65C774258580284031EC72CC315D954A7108B5E.
+- [[[LUKE]]]+
+  "GRU 04 Protocol Reference"+
+  https://github.com/lukejenkins/gnss/blob/main/ericsson/gru_04/PROTOCOL_REFERENCE.md +
 
-- [[[MX521]]]
-  "MX521 GPS/DGPS Sensor Installation Manual"
-  http://www.mx-marine.com/downloads/MX521_Install_manual_051804.pdf
-  Used for GBS, GRS.
+- [[[MALTESE]]]+
+  "Procurement of a Fixed-Wing Maritime Patrol Aircraft"+
+  https://secure2.gov.mt/eprocurement/Tenders/file.ashx?f=9832DB05E65C774258580284031EC72CC315D954A7108B5E. +
 
-- [[[MX535]]]
-  "MX535 UAIS Ship Borne Class A Transponder Unit Technical &
-   Installation Manual"
-  http://www.mx-marine.com/downloads/mx535/MX535_Tech_Manual_Rev_E.pdf
-  Used for GNS.
+- [[[MX521]]]+
+  "MX521 GPS/DGPS Sensor Installation Manual"+
+  http://www.mx-marine.com/downloads/MX521_Install_manual_051804.pdf +
+  Used for GBS, GRS.+
 
-- [[[NMEA-ADVANCE]]]
-  "NMEA 0183 Advancements" (describes 'P' value of FAA mode)
-  http://www.nmea.org/Assets/0183_advancements_nmea_oct_1_2010%20(2).pdf
+- [[[MX535]]]+
+  "MX535 UAIS Ship Borne Class A Transponder Unit Technical &+
+   Installation Manual"+
+  http://www.mx-marine.com/downloads/mx535/MX535_Tech_Manual_Rev_E.pdf +
+  Used for GNS.+
 
-- [[[NMEAFAQ]]]
-  "The NMEA FAQ"
-  http://vancouver-webpages.com/peter/nmeafaq.txt
-  Used for R00.
+- [[[NMEA-ADVANCE]]]+
+  "NMEA 0183 Advancements" (describes 'P' value of FAA mode)+
+  http://www.nmea.org/Assets/0183_advancements_nmea_oct_1_2010%20(2).pdf +
 
-- [[[NORWAY]]]
-  "Etterretninger for sjøfarende" Notices to Mariners, see p26
-  https://kartverket.no/efs-documents/editions/2015/efs01-2015.pdf
+- [[[NMEAFAQ]]]+
+  "The NMEA FAQ"+
+  http://vancouver-webpages.com/peter/nmeafaq.txt +
+  Used for R00.+
 
-- [[[NTUM]]]
-  "NemaTalker User Manual"
-  http://www.sailsoft.nl/NemaTalker/UserManual/InstrGPS.htm
-  Source for the claim that Mode Indicator dominates Status.
+- [[[NORWAY]]]+
+  "Etterretninger for sjøfarende" Notices to Mariners, see p26+
+  https://kartverket.no/efs-documents/editions/2015/efs01-2015.pdf +
 
-- [[[PASHR]]]
-  "News - NMEA PASHR Output Format Added"
-  http://www.oxts.com/default.asp?pageRef=76&newsID=69
+- [[[NTUM]]]+
+  "NemaTalker User Manual"+
+  http://www.sailsoft.nl/NemaTalker/UserManual/InstrGPS.htm+
+  Source for the claim that Mode Indicator dominates Status. +
 
-- [[[PPS]]]
-  "Pulse per second"
-  https://en.wikipedia.org/wiki/Pulse_per_second
+- [[[PASHR]]]+
+  "News - NMEA PASHR Output Format Added"+
+  http://www.oxts.com/default.asp?pageRef=76&newsID=69 +
 
-- [[[SATSTAT]]]
-  "NMEA IDs"
-  https://github.com/mvglasow/satstat/wiki/NMEA-IDs
+- [[[PPS]]]+
+  "Pulse per second"+
+  https://en.wikipedia.org/wiki/Pulse_per_second +
 
-- [[[SEATALK]]]
-  "SeaTalk Technical Reference"
-  http://www.thomasknauf.de/seatalk.htm
+- [[[SATSTAT]]]+
+  "NMEA IDs"+
+  https://github.com/mvglasow/satstat/wiki/NMEA-IDs +
 
-- [[[TALKERS]]]
-  "Talker Identifier Mnemonics"
-  https://www.nmea.org/Assets/NMEA%200183%20Talker%20Identifier%20Mnemonics.pdf
+- [[[SEATALK]]]+
+  "SeaTalk Technical Reference"+
+  http://www.thomasknauf.de/seatalk.htm +
 
-- [[[UNMEA]]]
-  "Understanding NMEA 0183"
-  http://pcptpp030.psychologie.uni-regensburg.de/trafficresearch/NMEA0183/
-  Source for the claim that NMEA requires undefined data fields to be empty.
+- [[[TALKERS]]]+
+  "Talker Identifier Mnemonics"+
+  https://www.nmea.org/Assets/NMEA%200183%20Talker%20Identifier%20Mnemonics.pdf +
 
-- [[[WAAS]]]
-  "WAAS Information"
-  http://gpsinformation.net/exe/waas.html
+- [[[UNMEA]]]+
+  "Understanding NMEA 0183"+
+  http://pcptpp030.psychologie.uni-regensburg.de/trafficresearch/NMEA0183/ +
+  Source for the claim that NMEA requires undefined data fields to be empty.+
 
-- [[[WASEEM]]]
+- [[[WAAS]]]+
+  "WAAS Information"+
+  http://gpsinformation.net/exe/waas.html +
+
+- [[[WASEEM]]]+
   "Synchronization of RBS in a network using a configurable GPS Receiver
-  Emulator" -- Ashar Waseem
-  https://uu.diva-portal.org/smash/get/diva2:573991/FULLTEXT01.pdf
+  Emulator" -- Ashar Waseem+
+  https://uu.diva-portal.org/smash/get/diva2:573991/FULLTEXT01.pdf +
 
-- [[[ZODIAC]]]
-  "Zodiac Serial Data Interface Specification"
-  http://users.rcn.com/mardor/serial.pdf
-  Used for PRWIZCH.
+- [[[ZODIAC]]]+
+  "Zodiac Serial Data Interface Specification"+
+  http://users.rcn.com/mardor/serial.pdf +
+  Used for PRWIZCH.+
 
