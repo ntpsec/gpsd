@@ -284,6 +284,7 @@ static int packet_test(struct map *mp)
     if (lexer.type != mp->type) {
         printf("%2ti: %s test FAILED (packet type %d wrong).\n",
                mp - singletests + 1, mp->legend, lexer.type);
+        ++failure;
     } else if (memcmp(mp->test + mp->garbage_offset, lexer.outbuffer,
                       lexer.outbuflen)) {
         printf("%2ti: %s test FAILED (data garbled).\n", mp - singletests + 1,
