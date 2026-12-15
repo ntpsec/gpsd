@@ -50,7 +50,7 @@ static struct gps_data_t gpsdata;
 // UDP socket variables
 #define MAX_UDP_DEST 5
 static int sock[MAX_UDP_DEST];
-static int udpchannel;
+static unsigned udpchannel;
 
 // gpsclient source
 static struct fixsource_t gpsd_source;
@@ -78,18 +78,22 @@ static char* time2string(void)
    return buffer;
 }
 
-static int send_udp(char *nmeastring, size_t ind)
+static int send_udp(char *nmeastring, ssize_t ind)
 {
     char message[MAX_PACKET_LENGTH];
     char *buffer;
-    int  channel;
+    unsigned channel;
     static char mstr[] = "{\"class\":\"TPV\",";
 
+    if (0 > ind) {
+        // huh?
+        return -1;
+    }
     // if string length is unknown make a copy and compute it
     if (0 == ind) {
         // compute message size and add 0x0a 0x0d
-        for (ind=0; nmeastring [ind] != '\0'; ind ++) {
-            if ((sizeof(message) - 3) <= ind) {
+        for (ind = 0; nmeastring [ind] != '\0'; ind ++) {
+            if (((ssize_t)sizeof(message) - 3) <= ind) {
                 (void)fprintf(stderr, "gps2udp: too big [%s] \n", nmeastring);
                 return -1;
             }
@@ -142,7 +146,7 @@ static int send_udp(char *nmeastring, size_t ind)
 // Open and bind udp socket to host
 static int open_udp(char **hostport)
 {
-   int channel;
+   unsigned channel;
 
    for (channel = 0; channel < udpchannel; channel++) {
        char *hostname = NULL;
@@ -558,6 +562,11 @@ int main(int argc, char **argv)
 
         len = read_gpsd(buffer, sizeof(buffer));
 
+        if (0 > len) {
+            // abort on read error:
+            (void)fprintf (stderr, "gpsd2udp ERROR read error\n");
+            return -1;
+        }
         // ignore empty message
         if (3 < len) {
             if (0 < debug) {
@@ -566,13 +575,13 @@ int main(int argc, char **argv)
                 // Try to extract MMSI from AIS payload
                 if (str_starts_with(buffer, "!AIVDM")) {
 #define MAX_INFO 6
-                    int  i, j;
+                    unsigned  i, j;
                     char packet[MAX_PACKET_LENGTH];
                     char *adrpkt = packet;
                     unsigned char *info[MAX_INFO];
                     unsigned int  mmsi;
                     unsigned char bitstrings[255];
-                    int info_5_len;
+                    size_t info_5_len;
 
                     // pacify coverity.
                     memset(bitstrings, 0, sizeof(bitstrings));
@@ -586,10 +595,9 @@ int main(int argc, char **argv)
                     }
 
                     // codacy does not like strlen()
-                    info_5_len = (int)strnlen((char *)info[5],
-                                              sizeof(bitstrings));
-                    if (((int)sizeof(bitstrings) - 1) <= info_5_len) {
-                        info_5_len = (int)sizeof(bitstrings) - 1;
+                    info_5_len = strnlen((char *)info[5], sizeof(bitstrings));
+                    if ((sizeof(bitstrings) - 1) <= info_5_len) {
+                        info_5_len = sizeof(bitstrings) - 1;
                     }
                     for(i = 0 ; i < info_5_len; i++)  {
                         bitstrings[i] = AISto6bit(info[5][i]);
@@ -608,7 +616,7 @@ int main(int argc, char **argv)
                     // truncate over sized messages
                     len = (ssize_t)sizeof(buffer) - 2;
                 }
-                (void)send_udp(buffer, (size_t)len);
+                (void)send_udp(buffer, len);
             }
 
             // if we count messages check it now
