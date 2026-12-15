@@ -207,6 +207,15 @@ static struct map singletests[] = {
         .type = EVERMORE_PACKET,
     },
     {
+        .legend = "truncated EverMore packet",
+        .test = {
+            0x10, 0x02, 0x0f, 0x41, 0x41, 0x41, 0x41, 0x41,
+            0x41, 0x41, 0x41, 0x10, 0x03, 0x59, 0x10, 0x03},
+        .testlen = 16,
+        .garbage_offset = 0,
+        .type = BAD_PACKET,
+    },
+    {
         .legend = "zero-payload UBX packet",
         .test = {0xb5, 0x62, 0x0a, 0x04, 0x00, 0x00, 0x0e, 0x34},
         .testlen = 8,

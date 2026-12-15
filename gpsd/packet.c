@@ -2542,22 +2542,33 @@ void packet_parse(struct gps_lexer_t *lexer)
                 data_len -= 2;
                 crc_computed = 0;
                 for (; data_len > 0; data_len--) {
+                    if (idx >= inbuflen) {
+                        break;
+                    }
                     crc_computed += lexer->inbuffer[idx];
-                    if (DLE == lexer->inbuffer[idx++] &&
+                    if (DLE == lexer->inbuffer[idx++]) {
+                        if (idx >= inbuflen ||
+                            DLE != lexer->inbuffer[idx++]) {
+                            // should not happen, DLE not doubled.
+                            break;
+                        }
+                    }
+                }
+                if (0 != data_len || idx >= inbuflen) {
+                    break;
+                }
+                // get one byte checksum
+                crc_expected = lexer->inbuffer[idx++];
+                if (DLE == crc_expected) {
+                    if (idx >= inbuflen ||
                         DLE != lexer->inbuffer[idx++]) {
                         // should not happen, DLE not doubled.
                         break;
                     }
                 }
-                // get one byte checksum
-                crc_expected = lexer->inbuffer[idx++];
-                if (DLE == crc_expected &&
-                    DLE != lexer->inbuffer[idx++]) {
-                    // should not happen, DLE not doubled.
-                    break;
-                }
                 // get two byte trailer
-                if (DLE != lexer->inbuffer[idx++] ||
+                if (idx + 2 != inbuflen ||
+                    DLE != lexer->inbuffer[idx++] ||
                     ETX != lexer->inbuffer[idx]) {
                     // we used to say n++ here, but scan-build complains
                     // bad trailer
