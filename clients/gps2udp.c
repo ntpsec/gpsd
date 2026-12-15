@@ -604,6 +604,10 @@ int main(int argc, char **argv)
 
             // send to all UDP destinations
             if (0 < udpchannel) {
+                if ((size_t)len + 1 >= sizeof(buffer)) {
+                    // truncate over sized messages
+                    len = (ssize_t)sizeof(buffer) - 2;
+                }
                 (void)send_udp(buffer, (size_t)len);
             }
 
