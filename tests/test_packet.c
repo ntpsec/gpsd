@@ -230,6 +230,18 @@ static struct map singletests[] = {
         .type = UBX_PACKET,
     },
     {
+        .legend = "GeoStar packet after leading garbage",
+        .test = {
+            0x50,
+            0x50, 0x53, 0x47, 0x47, 0x01, 0x07, 0x01,
+            0x00, 0x11, 0x22, 0x33, 0x44, 0x40, 0x76, 0x75,
+            0x03,
+            },
+        .testlen = 17,
+        .garbage_offset = 1,
+        .type = GEOSTAR_PACKET,
+    },
+    {
         // from page 4-3 of RTCM 10403.1
         .legend = "RTCM104V3 type 1005 packet",
         /*

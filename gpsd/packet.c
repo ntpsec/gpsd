@@ -2601,6 +2601,34 @@ void packet_parse(struct gps_lexer_t *lexer)
             acc_dis = ACCEPT;
             crc_computed = 0;
 
+            // Locate the frame which ended at the recognition point.
+            packet_start = inbuflen;
+            for (idx = 0; idx + 12 <= inbuflen; idx++) {
+                if ('P' != lexer->inbuffer[idx] ||
+                    'S' != lexer->inbuffer[idx + 1] ||
+                    'G' != lexer->inbuffer[idx + 2] ||
+                    'G' != lexer->inbuffer[idx + 3]) {
+                    continue;
+                }
+                data_len = 4 * getleu16(lexer->inbuffer, idx + 6);
+                if (idx + data_len + 12 == inbuflen) {
+                    packet_start = idx;
+                }
+            }
+            if (inbuflen == packet_start) {
+                packet_type = BAD_PACKET;
+                lexer->state = GROUND_STATE;
+                break;
+            }
+            if (0 != packet_start) {
+                memmove(lexer->inbuffer,
+                        lexer->inbuffer + packet_start,
+                        lexer->inbuflen - packet_start);
+                lexer->inbuflen -= packet_start;
+                lexer->inbufptr -= packet_start;
+                inbuflen -= packet_start;
+            }
+
             // Calculate checksum
             for (idx = 0; idx < inbuflen; idx += 4) {
                 crc_computed ^= getleu32(lexer->inbuffer, idx);
