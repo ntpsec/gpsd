@@ -2406,6 +2406,7 @@ void packet_parse(struct gps_lexer_t *lexer)
         unsigned crc_expected;  // the CRC/checksum the message claims to have
         enum {PASS, ACCEPT} acc_dis;
         int packet_type;        // gpsd packet type
+        unsigned packet_start;  // start after ambiguous leading garbage
         unsigned pkt_id;        // native type or ID the message thinks it is
         unsigned data_len;      // What the message says the data length is.
         unsigned char ck_a, ck_b;  // for ubx check bytes
@@ -2779,36 +2780,42 @@ void packet_parse(struct gps_lexer_t *lexer)
             break;
 
         case RTCM3_RECOGNIZED:
-            // RTCM3 message header not always at inbuffer[0]
-            for (idx = 0; idx < inbuflen; idx++) {
-                if (0xd3 == lexer->inbuffer[idx]) {
-                    break;
+            // Locate the preamble whose frame ended at the recognition point.
+            packet_start = inbuflen;
+            for (idx = 0; idx + 3 <= inbuflen && 2048 >= idx; idx++) {
+                if (0xd3 != lexer->inbuffer[idx] ||
+                    0 != (lexer->inbuffer[idx + 1] & 0xfc)) {
+                    continue;
+                }
+                data_len = (lexer->inbuffer[idx + 1] << 8) |
+                           lexer->inbuffer[idx + 2];
+                data_len &= 0x03ff;
+                if (idx + data_len + 6 == inbuflen) {
+                    packet_start = idx;
                 }
             }
-            if (idx + 3 > inbuflen ||
-                2048 < idx) {
+            if (inbuflen == packet_start) {
                 GPSD_LOG(LOG_WARN, &lexer->errout,
                          "RTCM3 preamble not found in buffer "
-                         "(idx %u inbuflen %u), dropping.\n",
-                         idx, inbuflen);
+                         "(inbuflen %u), dropping.\n", inbuflen);
                 packet_type = BAD_PACKET;
                 acc_dis = ACCEPT;
                 lexer->state = GROUND_STATE;
                 break;
             }
+            if (0 != packet_start) {
+                memmove(lexer->inbuffer,
+                        lexer->inbuffer + packet_start,
+                        lexer->inbuflen - packet_start);
+                lexer->inbuflen -= packet_start;
+                lexer->inbufptr -= packet_start;
+                inbuflen -= packet_start;
+            }
+            idx = 0;
             // yes, the top 6 bits should be zero, total 10 bits of length
-            data_len = (lexer->inbuffer[idx + 1] << 8) |
-                       lexer->inbuffer[idx + 2];
-            data_len &= 0x03ff;   // truncate below 1024, so pacify fuzzer
-            if (idx + data_len + 6 > inbuflen) {
-                GPSD_LOG(LOG_WARN, &lexer->errout,
-                         "RTCM3 short buffer: idx %u data_len %u inbuflen %u, "
-                         "dropping.\n", idx, data_len, inbuflen);
-                packet_type = BAD_PACKET;
-                acc_dis = ACCEPT;
-                lexer->state = GROUND_STATE;
-                break;
-            }
+            data_len = (lexer->inbuffer[1] << 8) |
+                       lexer->inbuffer[2];
+            data_len &= 0x03ff;
             if (LOG_IO <= lexer->errout.debug) {
                 char outbuf[BUFSIZ];
                 // 12 bits of message type
