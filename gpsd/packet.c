@@ -380,6 +380,11 @@ static unsigned spartn_auth_len(unsigned index)
 static bool character_pushback(struct gps_lexer_t *lexer,
                                unsigned int newstate)
 {
+    if (GROUND_STATE == newstate &&
+        JSON_LEADER <= lexer->state &&
+        JSON_RECOGNIZED >= lexer->state) {
+        lexer->json_depth = 0;
+    }
     --lexer->inbufptr;
     --lexer->char_counter;
     lexer->state = newstate;
@@ -2123,6 +2128,7 @@ static bool nextstate(struct gps_lexer_t *lexer, unsigned char c)
             GPSD_LOG(LOG_RAW1, &lexer->errout,
                      "%08ld: missing attribute start after header\n",
                      lexer->char_counter);
+            lexer->json_depth = 0;
             lexer->state = GROUND_STATE;
         }
         break;
@@ -3829,6 +3835,7 @@ void packet_reset(struct gps_lexer_t *lexer)
 {
     lexer->type = BAD_PACKET;
     lexer->state = GROUND_STATE;
+    lexer->json_depth = 0;
     lexer->inbuflen = 0;
     lexer->inbufptr = lexer->inbuffer;
     isgps_init(lexer);

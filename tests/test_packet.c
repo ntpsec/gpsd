@@ -82,6 +82,13 @@ static struct map singletests[] = {
         .garbage_offset = 0,
         .type = NMEA_PACKET,
     },
+    {
+        .legend = "valid JSON after malformed JSON",
+        .test = "{\"a\"x{\"class\":\"X\"}\n",
+        .testlen = 19,
+        .garbage_offset = 5,
+        .type = JSON_PACKET,
+    },
     // SiRF tests
     {
         .legend = "SiRF WAAS version ID",
