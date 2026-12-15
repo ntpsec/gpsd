@@ -12,21 +12,21 @@
  *
  */
 
-#include "../include/gpsd_config.h"  // must be before all includes
+#include "../include/gpsd_config.h" // must be before all includes
 
 #include <arpa/inet.h>
 #include <assert.h>
 #include <errno.h>
 #include <fcntl.h>
 #ifdef HAVE_GETOPT_LONG
-   #include <getopt.h>   // for getopt_long()
+   #include <getopt.h>              // for getopt_long()
 #endif
 #include <netinet/in.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 // do not use strsep() it is not POSIX
-#include <string.h>      // for strlcpy(), strtok(), etc.
+#include <string.h>                 // for strlcpy(), strtok(), etc.
 #include <strings.h>
 #include <sys/select.h>
 #include <sys/socket.h>
@@ -60,22 +60,22 @@ static bool aisonly = false;
 static bool tpvonly = false;
 
 // return local time hh:mm:ss
-static char* time2string(void)
+static char * time2string(void)
 {
-   static char buffer[MAX_TIME_LEN];
-   time_t curtime;
-   struct tm *loctime;
+    static char buffer[MAX_TIME_LEN];
+    time_t curtime;
+    struct tm *loctime;
 
-   // Get the current time.
-   curtime = time(NULL);
+    // Get the current time.
+    curtime = time(NULL);
 
-   // Convert it to local time representation.
-   loctime = localtime(&curtime);
+    // Convert it to local time representation.
+    loctime = localtime(&curtime);
 
-   // Print it out in a nice format.
-   (void)strftime(buffer, sizeof(buffer), "%H:%M:%S", loctime);
+    // Print it out in a nice format.
+    (void)strftime(buffer, sizeof(buffer), "%H:%M:%S", loctime);
 
-   return buffer;
+    return buffer;
 }
 
 static int send_udp(char *nmeastring, ssize_t ind)
@@ -92,7 +92,7 @@ static int send_udp(char *nmeastring, ssize_t ind)
     // if string length is unknown make a copy and compute it
     if (0 == ind) {
         // compute message size and add 0x0a 0x0d
-        for (ind = 0; nmeastring [ind] != '\0'; ind ++) {
+        for (ind = 0; nmeastring [ind] != '\0'; ind++) {
             if (((ssize_t)sizeof(message) - 3) <= ind) {
                 (void)fprintf(stderr, "gps2udp: too big [%s] \n", nmeastring);
                 return -1;
@@ -129,7 +129,7 @@ static int send_udp(char *nmeastring, ssize_t ind)
     }
 
     // send message on udp channel
-    for (channel = 0; channel < udpchannel; channel ++) {
+    for (channel = 0; channel < udpchannel; channel++) {
         ssize_t status = send(sock[channel],
                               buffer,
                               ind,
@@ -146,34 +146,34 @@ static int send_udp(char *nmeastring, ssize_t ind)
 // Open and bind udp socket to host
 static int open_udp(char **hostport)
 {
-   unsigned channel;
+    unsigned channel;
 
-   for (channel = 0; channel < udpchannel; channel++) {
-       char *hostname = NULL;
-       char *portname = NULL;
+    for (channel = 0; channel < udpchannel; channel++) {
+        char *hostname = NULL;
+        char *portname = NULL;
 
-       if (NULL == hostport[channel]) {
-           // pacify coverity
-           (void)fprintf(stderr, "gps2udp: syntax is [-u hostname:port]\n");
-           return -1;
-       }
-       // parse argument
-       hostname = strtok(hostport[channel], ":");
-       // NULL tells strtok() to resume search from last found token
-       portname = strtok(NULL, ":");
-       if ((NULL == hostname) ||
-           (NULL == portname)) {
-           (void)fprintf(stderr, "gps2udp: syntax is [-u hostname:port]\n");
-           return -1;
-       }
+        if (NULL == hostport[channel]) {
+            // pacify coverity
+            (void)fprintf(stderr, "gps2udp: syntax is [-u hostname:port]\n");
+            return -1;
+        }
+        // parse argument
+        hostname = strtok(hostport[channel], ":");
+        // NULL tells strtok() to resume search from last found token
+        portname = strtok(NULL, ":");
+        if ((NULL == hostname) ||
+            (NULL == portname)) {
+            (void)fprintf(stderr, "gps2udp: syntax is [-u hostname:port]\n");
+            return -1;
+        }
 
-       sock[channel] = netlib_connectsock1(AF_UNSPEC, hostname, portname, "udp",
-                                           0, false, NULL, 0);
-       if (0 > sock[channel]) {
-           (void)fprintf(stderr, "gps2udp: error creating UDP socket: %s\n",
-                         netlib_errstr(sock[channel]));
-           return -1;
-       }
+        sock[channel] = netlib_connectsock1(AF_UNSPEC, hostname, portname,
+                                            "udp", 0, false, NULL, 0);
+        if (0 > sock[channel]) {
+            (void)fprintf(stderr, "gps2udp: error creating UDP socket: %s\n",
+                          netlib_errstr(sock[channel]));
+            return -1;
+        }
     }
     return 0;
 }
@@ -183,19 +183,19 @@ static void usage(void)
     (void)fprintf(stderr,
                   "Usage: gps2udp [OPTIONS] [server[:port[:device]]]\n\n"
 #ifdef HAVE_GETOPT_LONG
-                  "  -?                  Show this help, then exit\n"
-                  "  --ais               Select AIS messages only.\n"
-                  "  --count COUNT       exit after count packets.\n"
-                  "  --daemon            Daemonize\n"
-                  "  --debug DEBUGLEVEL  See -d for DEBUGLEVEL\n"
-                  "  --help              Show this help, then exit\n"
-                  "  --json              Feed JSON messages only.\n"
-                  "  --nmea              Feed NMEA messages only.\n"
-                  "  --tpv               Feed TPV JSON messages only.\n"
-                  "                      Implies --json.\n"
-                  "  --udp HOST:PORT     Send UDP feed to host:port.\n"
-                  "                      Up to five --udp accepted.\n"
-                  "  --version           Show version, then exit\n"
+                      "  -?                  Show this help, then exit\n"
+                      "  --ais               Select AIS messages only.\n"
+                      "  --count COUNT       exit after count packets.\n"
+                      "  --daemon            Daemonize\n"
+                      "  --debug DEBUGLEVEL  See -d for DEBUGLEVEL\n"
+                      "  --help              Show this help, then exit\n"
+                      "  --json              Feed JSON messages only.\n"
+                      "  --nmea              Feed NMEA messages only.\n"
+                      "  --tpv               Feed TPV JSON messages only.\n"
+                      "                      Implies --json.\n"
+                      "  --udp HOST:PORT     Send UDP feed to host:port.\n"
+                      "                      Up to five --udp accepted.\n"
+                      "  --version           Show version, then exit\n"
 #endif
                   "  -a                  Select AIS messages only.\n"
                   "  -b                  Run in background as a daemon.\n"
@@ -243,7 +243,7 @@ static void connect2gpsd(bool restart)
                           " %s(%d) errno %s(%d)\n",
                           time2string(), gpsd_source.server, gpsd_source.port,
                           gps_errstr(err), err, strerror(errno), errno);
-           (void)sleep(delay);
+            (void)sleep(delay);
         } else {
             if (0 < debug) {
                 (void)fprintf(stdout, "gps2udp [%s] connect to gpsd %s:%s\n",
@@ -265,7 +265,7 @@ static void connect2gpsd(bool restart)
 // get data from gpsd
 static ssize_t read_gpsd(char *message, size_t len)
 {
-    int ind;
+    size_t ind;
     char c;
     int retry = 0;
     struct timespec to;
@@ -274,7 +274,7 @@ static ssize_t read_gpsd(char *message, size_t len)
     len--;
 
     // loop until we get some data or an error
-    for (ind = 0; ind < (int)len;) {
+    for (ind = 0; ind < len;) {
         // prepare for a blocking read with a 10s timeout
         to.tv_sec = 10;
         to.tv_nsec = 0;
@@ -288,13 +288,13 @@ static ssize_t read_gpsd(char *message, size_t len)
             result = (int)read(gpsdata.gps_fd, &c, 1);
 
             // If we lost gpsd connection reset it
-            if (1 != result ) {
+            if (1 != result) {
                 connect2gpsd (true);
             }
 
             if (('\n' == c) ||
                 ('\r' == c)) {
-                message[ind]='\0';
+                message[ind] = '\0';
 
                 if (0 < ind) {
                     if (0 < retry) {
@@ -303,25 +303,23 @@ static ssize_t read_gpsd(char *message, size_t len)
                         } else if (1 < debug) {
                             (void)fprintf(stdout,
                                           " [%s] No Data for: %ds\n",
-                                          time2string(), retry*10);
+                                          time2string(), retry * 10);
                         }
                     }
 
                     if (tpvonly &&
                         '{' != message[0]) {
                         if (1 < debug) {
-                            (void)fprintf(stdout,
-                                          "...{ [%s %d] '%s'\n", time2string(),
-                                          ind, message);
+                            (void)printf("...{ [%s %zu] '%s'\n",
+                                         time2string(), ind, message);
                         }
                         return 0;
                     }
                     if (aisonly &&
                         '!' != message[0]) {
                         if (1 < debug) {
-                            (void)fprintf(stdout,
-                                          "...! [%s %d] '%s'\n", time2string(),
-                                          ind, message);
+                            (void)printf("...! [%s %zu] '%s'\n",
+                                         time2string(), ind, message);
                         }
                         return 0;
                     }
@@ -329,7 +327,7 @@ static ssize_t read_gpsd(char *message, size_t len)
 
                 return (ssize_t)ind + 1;
             } else {
-                message[ind]= c;
+                message[ind] = c;
                 ind++;
             }
             break;
@@ -361,20 +359,20 @@ static unsigned char AISto6bit(unsigned char c)
 {
     unsigned char cp = c;
 
-    if((unsigned char)0x30 > c) {
+    if ((unsigned char)0x30 > c) {
         return (unsigned char)-1;
     }
-    if((unsigned char)0x77 < c) {
+    if ((unsigned char)0x77 < c) {
         return (unsigned char)-1;
     }
-    if(((unsigned char)0x57 < c) &&
-       ((unsigned char)0x60 > c)) {
+    if (((unsigned char)0x57 < c) &&
+        ((unsigned char)0x60 > c)) {
         return (unsigned char)-1;
     }
 
     cp += (unsigned char)0x28;
 
-    if((unsigned char)0x80 < cp) {
+    if ((unsigned char)0x80 < cp) {
         cp += (unsigned char)0x20;
     } else {
         cp += (unsigned char)0x28;
@@ -387,13 +385,13 @@ static unsigned int AISGetInt(unsigned char *bitbytes, unsigned int sp,
                               unsigned int len)
 {
     unsigned int acc = 0;
-    unsigned int s0p = sp-1;                          // to zero base
+    unsigned int s0p = sp - 1;                          // to zero base
     unsigned int i;
 
-    for(i = 0; i < len; i++) {
+    for (i = 0; i < len; i++) {
         unsigned int cp, cx, c0;
 
-        acc  = acc << 1;
+        acc = acc << 1;
         cp = (s0p + i) / 6;
         cx = (unsigned int)bitbytes[cp];      // what if cp >= byte_length?
         c0 = (cx >> (5 - ((s0p + i) % 6))) & 1;
@@ -410,19 +408,19 @@ int main(int argc, char **argv)
     char *udphostport[MAX_UDP_DEST];
     const char *optstring = "?abc:d:hjntu:V";
 #ifdef HAVE_GETOPT_LONG
-    int option_index = 0;
-    static struct option long_options[] = {
-        {"ais", no_argument, NULL, 'a'},
-        {"count", required_argument, NULL, 'c'},
-        {"daemon", no_argument, NULL, 'b'},
-        {"debug", required_argument, NULL, 'd'},
-        {"help", no_argument, NULL, 'h'},
-        {"json", no_argument, NULL, 'j'},
-        {"nmea", no_argument, NULL, 'n'},
-        {"udp", required_argument, NULL, 'u'},
-        {"version", no_argument, NULL, 'V' },
-        {NULL, 0, NULL, 0},
-    };
+        int option_index = 0;
+        static struct option long_options[] = {
+            {"ais", no_argument, NULL, 'a'},
+            {"count", required_argument, NULL, 'c'},
+            {"daemon", no_argument, NULL, 'b'},
+            {"debug", required_argument, NULL, 'd'},
+            {"help", no_argument, NULL, 'h'},
+            {"json", no_argument, NULL, 'j'},
+            {"nmea", no_argument, NULL, 'n'},
+            {"udp", required_argument, NULL, 'u'},
+            {"version", no_argument, NULL, 'V' },
+            {NULL, 0, NULL, 0},
+        };
 #endif
 
     // pacify covarity
@@ -433,9 +431,10 @@ int main(int argc, char **argv)
         int ch;
 
 #ifdef HAVE_GETOPT_LONG
-        ch = getopt_long(argc, argv, optstring, long_options, &option_index);
+            ch = getopt_long(argc, argv, optstring, long_options,
+                             &option_index);
 #else
-        ch = getopt(argc, argv, optstring);
+            ch = getopt(argc, argv, optstring);
 #endif
         if (-1 == ch) {
             break;
@@ -524,13 +523,14 @@ int main(int argc, char **argv)
     if (NULL == gpsd_source.device) {
         if (0 < debug) {
             (void)fprintf(stdout, "gpsd source %s:%s\n",
-            gpsd_source.server, gpsd_source.port);
+                          gpsd_source.server, gpsd_source.port);
         }
     } else {
         flags |= WATCH_DEVICE;
         if (0 < debug) {
             (void)fprintf(stdout, "gpsd source %s:%s:%s\n",
-            gpsd_source.server, gpsd_source.port, gpsd_source.device);
+                          gpsd_source.server, gpsd_source.port,
+                          gpsd_source.device);
         }
     }
 
@@ -558,7 +558,7 @@ int main(int argc, char **argv)
     // infinite loop to get data from gpsd and push them to aggregators
     for (;;) {
         char buffer[MAX_PACKET_LENGTH];
-        ssize_t  len;
+        ssize_t len;
 
         len = read_gpsd(buffer, sizeof(buffer));
 
@@ -575,11 +575,11 @@ int main(int argc, char **argv)
                 // Try to extract MMSI from AIS payload
                 if (str_starts_with(buffer, "!AIVDM")) {
 #define MAX_INFO 6
-                    unsigned  i, j;
+                    unsigned i, j;
                     char packet[MAX_PACKET_LENGTH];
                     char *adrpkt = packet;
                     unsigned char *info[MAX_INFO];
-                    unsigned int  mmsi;
+                    unsigned int mmsi;
                     unsigned char bitstrings[255];
                     size_t info_5_len;
 
@@ -599,7 +599,7 @@ int main(int argc, char **argv)
                     if ((sizeof(bitstrings) - 1) <= info_5_len) {
                         info_5_len = sizeof(bitstrings) - 1;
                     }
-                    for(i = 0 ; i < info_5_len; i++)  {
+                    for (i = 0 ; i < info_5_len; i++) {
                         bitstrings[i] = AISto6bit(info[5][i]);
                     }
 
