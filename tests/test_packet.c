@@ -207,6 +207,13 @@ static struct map singletests[] = {
         .type = EVERMORE_PACKET,
     },
     {
+        .legend = "zero-payload UBX packet",
+        .test = {0xb5, 0x62, 0x0a, 0x04, 0x00, 0x00, 0x0e, 0x34},
+        .testlen = 8,
+        .garbage_offset = 0,
+        .type = UBX_PACKET,
+    },
+    {
         // from page 4-3 of RTCM 10403.1
         .legend = "RTCM104V3 type 1005 packet",
         /*

@@ -1622,8 +1622,8 @@ static bool nextstate(struct gps_lexer_t *lexer, unsigned char c)
     case UBX_LENGTH_1:
         lexer->length += (c << 8);
         if (0 == lexer->length) {
-            // no payload
-            lexer->state = UBX_CHECKSUM_A;
+            // no payload; next byte is checksum A
+            lexer->state = UBX_PAYLOAD;
         } else if (MAX_PACKET_LENGTH >= lexer->length) {
             // normal size payload
             lexer->state = UBX_LENGTH_2;
@@ -1637,7 +1637,8 @@ static bool nextstate(struct gps_lexer_t *lexer, unsigned char c)
         lexer->state = UBX_PAYLOAD;
         break;
     case UBX_PAYLOAD:
-        if (0 == --lexer->length) {
+        if (0 == lexer->length ||
+            0 == --lexer->length) {
             lexer->state = UBX_CHECKSUM_A;
         }
         // else stay in payload state
