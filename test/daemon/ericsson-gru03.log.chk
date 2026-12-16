@@ -1,0 +1,35 @@
+$PERC,GPppr,000465,02048,00050,00,3,0*42
+{"class":"SKY","nSat":0,"uSat":0}
+{"class":"OSC","running":false,"reference":false,"disciplined":false,"delta":0}
+$PERC,GPsts,0,0,0,111111*7B
+$PERC,GPver,GPS 03 01,NCD 901 56/1,R1B,TU8KBU9552.1544*11
+$PERC,GPreh,00:00:00 00/00/0000,Other*24
+$PERC,GPppr,000485,02048,00050,00,3,0*4C
+{"class":"SKY","nSat":0,"uSat":0}
+{"class":"OSC","running":false,"reference":false,"disciplined":false,"delta":0}
+$PERC,GPsts,0,0,0,111111*7B
+$GPGGA,182300.00,5225.38450,N,01327.16970,E,1,16,0.65,37.6,M,44.7,M,,*61
+{"class":"TPV","mode":3,"lat":52.423075000,"lon":13.452828333,"altHAE":82.3000,"altMSL":37.6000,"alt":37.6000,"magvar":4.1,"geoidSep":44.700,"eph":12.350}
+{"class":"SKY","hdop":0.65,"uSat":16}
+{"class":"OSC","running":false,"reference":false,"disciplined":false,"delta":0}
+$PERC,GPppr,325399,02225,00050,16,0,0*4F
+{"class":"SKY","hdop":0.65,"nSat":0,"uSat":0}
+{"class":"OSC","running":false,"reference":true,"disciplined":false,"delta":0}
+$PERC,GPsts,1,0,0,111111*7A
+$GNGSA,A,3,30,13,05,14,07,20,15,08,18,,,,0.95,0.65,0.70*15
+{"class":"TPV","status":7,"mode":3,"lat":52.423075000,"lon":13.452828333,"altHAE":82.3000,"altMSL":37.6000,"alt":37.6000,"epv":16.100,"magvar":4.1,"geoidSep":44.700,"eph":12.350,"sep":18.050}
+{"class":"SKY","hdop":0.65,"pdop":0.95,"vdop":0.70,"uSat":16}
+{"class":"OSC","running":false,"reference":true,"disciplined":false,"delta":0}
+$GPGSA,A,3,30,13,05,14,07,20,15,08,18,,,,0.95,0.65,0.70*0B
+$GNGSA,A,3,75,76,82,72,65,66,74,,,,,,0.95,0.65,0.70*18
+{"class":"TPV","status":7,"mode":3,"lat":52.423075000,"lon":13.452828333,"altHAE":82.3000,"altMSL":37.6000,"alt":37.6000,"epv":16.100,"magvar":4.1,"geoidSep":44.700,"eph":12.350,"sep":18.050}
+$GLGSA,A,3,75,76,82,72,65,66,74,,,,,,0.95,0.65,0.70*1A
+{"class":"TPV","status":7,"mode":3,"lat":52.423075000,"lon":13.452828333,"altHAE":82.3000,"altMSL":37.6000,"alt":37.6000,"epv":16.100,"magvar":4.1,"geoidSep":44.700,"eph":12.350,"sep":18.050}
+{"class":"SKY","hdop":0.65,"pdop":0.95,"vdop":0.70,"uSat":16}
+$GPGSV,3,1,10,30,62,073,48,13,64,292,50,05,50,241,48,14,53,138,48*77
+$GPGSV,3,2,10,07,29,070,45,20,27,200,45,15,31,297,39,08,15,044,38*70
+$GPGSV,3,3,10,18,13,309,28,27,04,010,24,,,,,,,,*75
+{"class":"SKY","gdop":2.05,"hdop":0.65,"pdop":0.95,"tdop":0.98,"xdop":0.56,"ydop":0.77,"vdop":0.70,"nSat":10,"uSat":9,"satellites":[{"PRN":30,"gnssid":0,"svid":30,"az":73.0,"el":62.0,"ss":48.0,"used":true},{"PRN":13,"gnssid":0,"svid":13,"az":292.0,"el":64.0,"ss":50.0,"used":true},{"PRN":5,"gnssid":0,"svid":5,"az":241.0,"el":50.0,"ss":48.0,"used":true},{"PRN":14,"gnssid":0,"svid":14,"az":138.0,"el":53.0,"ss":48.0,"used":true},{"PRN":7,"gnssid":0,"svid":7,"az":70.0,"el":29.0,"ss":45.0,"used":true},{"PRN":20,"gnssid":0,"svid":20,"az":200.0,"el":27.0,"ss":45.0,"used":true},{"PRN":15,"gnssid":0,"svid":15,"az":297.0,"el":31.0,"ss":39.0,"used":true},{"PRN":8,"gnssid":0,"svid":8,"az":44.0,"el":15.0,"ss":38.0,"used":true},{"PRN":18,"gnssid":0,"svid":18,"az":309.0,"el":13.0,"ss":28.0,"used":true},{"PRN":27,"gnssid":0,"svid":27,"az":10.0,"el":4.0,"ss":24.0,"used":false}]}
+$GLGSV,2,1,08,75,85,141,47,76,29,214,44,82,11,329,29,72,24,143,26*63
+$GLGSV,2,2,08,65,76,164,41,66,40,317,45,74,32,042,43,83,13,012,00*60
+{"class":"SKY","gdop":2.05,"hdop":0.65,"pdop":0.95,"tdop":0.98,"xdop":0.56,"ydop":0.77,"vdop":0.70,"nSat":18,"uSat":16,"satellites":[{"PRN":30,"gnssid":0,"svid":30,"az":73.0,"el":62.0,"ss":48.0,"used":true},{"PRN":13,"gnssid":0,"svid":13,"az":292.0,"el":64.0,"ss":50.0,"used":true},{"PRN":5,"gnssid":0,"svid":5,"az":241.0,"el":50.0,"ss":48.0,"used":true},{"PRN":14,"gnssid":0,"svid":14,"az":138.0,"el":53.0,"ss":48.0,"used":true},{"PRN":7,"gnssid":0,"svid":7,"az":70.0,"el":29.0,"ss":45.0,"used":true},{"PRN":20,"gnssid":0,"svid":20,"az":200.0,"el":27.0,"ss":45.0,"used":true},{"PRN":15,"gnssid":0,"svid":15,"az":297.0,"el":31.0,"ss":39.0,"used":true},{"PRN":8,"gnssid":0,"svid":8,"az":44.0,"el":15.0,"ss":38.0,"used":true},{"PRN":18,"gnssid":0,"svid":18,"az":309.0,"el":13.0,"ss":28.0,"used":true},{"PRN":27,"gnssid":0,"svid":27,"az":10.0,"el":4.0,"ss":24.0,"used":false},{"PRN":75,"gnssid":6,"svid":11,"az":141.0,"el":85.0,"ss":47.0,"used":true},{"PRN":76,"gnssid":6,"svid":12,"az":214.0,"el":29.0,"ss":44.0,"used":true},{"PRN":82,"gnssid":6,"svid":18,"az":329.0,"el":11.0,"ss":29.0,"used":true},{"PRN":72,"gnssid":6,"svid":8,"az":143.0,"el":24.0,"ss":26.0,"used":true},{"PRN":65,"gnssid":6,"svid":1,"az":164.0,"el":76.0,"ss":41.0,"used":true},{"PRN":66,"gnssid":6,"svid":2,"az":317.0,"el":40.0,"ss":45.0,"used":true},{"PRN":74,"gnssid":6,"svid":10,"az":42.0,"el":32.0,"ss":43.0,"used":true},{"PRN":83,"gnssid":6,"svid":19,"az":12.0,"el":13.0,"ss":0.0,"used":false}]}
