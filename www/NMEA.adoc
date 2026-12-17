@@ -3484,7 +3484,7 @@ Example:  $PGRMZ,2282,f,3*21
 === $PJLT
 
 [.lead]
-Jackson Labs
+Jackson Labs.  Acquited by Viavi Solutions October 2022.
 
 ==== $PJLTS
 
@@ -3538,7 +3538,7 @@ Field Number:
 Example: $PJLTV,-1,-3,3,26,515247,1986,18*42
 
 
-=== $PMGNST
+=== $PMGN
 
 [.lead]
 Magellan.  See Ashtech.
@@ -3709,136 +3709,108 @@ Described in <<MALTESE>>, actually a Maltese government document.
 
 - [[[ANON]]] +
   Anonymous commentator(s) are persons who have volunteered information
-  about the NMEA standard(s) but do not wish to be identified. +
+  about the NMEA standard(s) but do not wish to be identified.
 
-- [[[BETKE]]] +
-  "The NMEA 0183 protocol"+
+- [[[BETKE]]] "The NMEA 0183 protocol" +
   http://www.scribd.com/mcocco/d/6365285-The-NMEA-0183-Protocol +
   Probably the ancestor of this document. Compiled by Klaus Betke
   and dated May 2000 with a revision in 2001.
 
-- [[[CANBUS]]] +
-  "Wikipedia: CAN bus"+
+- [[[CANBUS]]] "Wikipedia: CAN bus" +
   https://en.wikipedia.org/wiki/CAN_bus +
 
-- [[[CELESTRAK]]] +
-  "Satellite-Based Augmentation System"+
+- [[[CELESTRAK]]] "Satellite-Based Augmentation System" +
   https://celestrak.org/norad/elements/table.php?GROUP=sbas +
   List of current SBAS satellites.
 
-- [[[CDDSC]]] +
-  "Data Interface in Digital Selective Calling Class-D Radios"+
+- [[[CDDSC]]] "Data Interface in Digital Selective Calling Class-D Radios" +
   http://continuouswave.com/whaler/reference/DSC_Datagrams.html +
 
-- [[[DEPRIEST]]] +
-  "NMEA data"+
+- [[[DEPRIEST]]] "NMEA data" +
   http://www.gpsinformation.org/dale/nmea.htm +
   Used for PMGNST and the FAA mode code. +
 
-- [[[GEORGIA]]] +
-  "Wikipedia: Georgia v. Public.Resource.Org, Inc."+
+- [[[GEORGIA]]] "Wikipedia: Georgia v. Public.Resource.Org, Inc." +
   https://en.wikipedia.org/wiki/Georgia_v._Public.Resource.Org,_Inc. +
 
-- [[[GH79L4N]]] +
-  "Specifications for GPS Receiver GH-79L4-N"+
+- [[[GH79L4N]]] "Specifications for GPS Receiver GH-79L4-N" +
   http://www.tecsys.de/db/gps/gh79l1an_intant.pdf +
   Used for GPDTM. +
 
-- [[[GIDS]]] +
-  "GPS - NMEA sentence information"+
+- [[[GIDS]]] "GPS - NMEA sentence information" +
   http://aprs.gids.nl/nmea/ +
   Used for BWC, MSK, MSS. +
 
-- [[[GLOBALSAT]]] +
-  "iGlobalSat WorldCom Corporation"+
+- [[[GLOBALSAT]]] "iGlobalSat WorldCom Corporation" +
   https://www.globalsat.com.tw/ +
 
-- [[[KEVERSOFT]]] +
-  Packetlogger has been renamed Canboat.  Link is dead 2026. +
+- [[[KEVERSOFT]]] Packetlogger has been renamed Canboat.  Link is dead 2026. +
   http://www.keversoft.com/downloads/packetlogger_20120305_explain.txt +
 
-- [[[IEC61162-1]]] +
-  "International Standard IEC 61162-1" (preview)+
+- [[[IEC61162-1]]] "International Standard IEC 61162-1" (preview) +
   http://domino.iec.ch/preview/info_iec61162-1%7Bed2.0%7Den.pdf +
 
-- [[[IEC61162-1:2007]]] +
-  "International Standard IEC 61162-1 2007" +
+- [[[IEC61162-1:2007]]] "International Standard IEC 61162-1 2007" +
   https://law.resource.org/pub/us/cfr/ibr/inc/iec/iec.61162-1.2007.pdf +
   Freed from Copyright. +
 
-- [[[LUKE]]] +
-  "GRU 04 Protocol Reference"+
+- [[[LUKE]]] "GRU 04 Protocol Reference" +
   https://github.com/lukejenkins/gnss/blob/main/ericsson/gru_04/PROTOCOL_REFERENCE.md +
 
-- [[[MALTESE]]] +
-  "Procurement of a Fixed-Wing Maritime Patrol Aircraft"+
+- [[[MALTESE]]] "Procurement of a Fixed-Wing Maritime Patrol Aircraft" +
   https://secure2.gov.mt/eprocurement/Tenders/file.ashx?f=9832DB05E65C774258580284031EC72CC315D954A7108B5E. +
 
-- [[[MX521]]] +
-  "MX521 GPS/DGPS Sensor Installation Manual"+
+- [[[MX521]]] "MX521 GPS/DGPS Sensor Installation Manual" +
   http://www.mx-marine.com/downloads/MX521_Install_manual_051804.pdf +
   Used for GBS, GRS. +
 
-- [[[MX535]]] +
-  "MX535 UAIS Ship Borne Class A Transponder Unit Technical &+
-   Installation Manual"+
+- [[[MX535]]] "MX535 UAIS Ship Borne Class A Transponder Unit Technical &
+   Installation Manual" +
   http://www.mx-marine.com/downloads/mx535/MX535_Tech_Manual_Rev_E.pdf +
   Used for GNS. +
 
-- [[[NMEA-ADVANCE]]] +
-  "NMEA 0183 Advancements" (describes 'P' value of FAA mode)+
+- [[[NMEA-ADVANCE]]] "NMEA 0183 Advancements" (describes 'P' value of FAA mode) +
   http://www.nmea.org/Assets/0183_advancements_nmea_oct_1_2010%20(2).pdf +
 
-- [[[NMEAFAQ]]] +
-  "The NMEA FAQ"+
+- [[[NMEAFAQ]]] "The NMEA FAQ" +
   http://vancouver-webpages.com/peter/nmeafaq.txt +
   Used for R00. +
 
-- [[[NORWAY]]] +
-  "Etterretninger for sjøfarende" Notices to Mariners, see p26+
+- [[[NORWAY]]] "Etterretninger for sjøfarende" Notices to Mariners, see p26 +
   https://kartverket.no/efs-documents/editions/2015/efs01-2015.pdf +
 
-- [[[NTUM]]] +
-  "NemaTalker User Manual"+
-  http://www.sailsoft.nl/NemaTalker/UserManual/InstrGPS.htm+
+- [[[NTUM]]] "NemaTalker User Manual" +
+  http://www.sailsoft.nl/NemaTalker/UserManual/InstrGPS.htm +
   Source for the claim that Mode Indicator dominates Status. +
 
-- [[[PASHR]]] +
-  "News - NMEA PASHR Output Format Added"+
+- [[[PASHR]]] "News - NMEA PASHR Output Format Added" +
   http://www.oxts.com/default.asp?pageRef=76&newsID=69 +
 
-- [[[PPS]]] +
-  "Pulse per second"+
+- [[[PPS]]] "Pulse per second" +
   https://en.wikipedia.org/wiki/Pulse_per_second +
 
-- [[[SATSTAT]]] +
-  "NMEA IDs"+
+- [[[SATSTAT]]] "NMEA IDs" +
   https://github.com/mvglasow/satstat/wiki/NMEA-IDs +
 
-- [[[SEATALK]]] +
-  "SeaTalk Technical Reference"+
+- [[[SEATALK]]] "SeaTalk Technical Reference" +
   http://www.thomasknauf.de/seatalk.htm +
 
-- [[[TALKERS]]] +
-  "Talker Identifier Mnemonics"+
+- [[[TALKERS]]] "Talker Identifier Mnemonics" +
   https://www.nmea.org/Assets/NMEA%200183%20Talker%20Identifier%20Mnemonics.pdf +
 
-- [[[UNMEA]]] +
-  "Understanding NMEA 0183"+
+- [[[UNMEA]]] "Understanding NMEA 0183" +
   http://pcptpp030.psychologie.uni-regensburg.de/trafficresearch/NMEA0183/ +
   Source for the claim that NMEA requires undefined data fields to be empty. +
 
-- [[[WAAS]]] +
-  "WAAS Information"+
+- [[[WAAS]]] "WAAS Information" +
   http://gpsinformation.net/exe/waas.html +
 
-- [[[WASEEM]]] +
-  "Synchronization of RBS in a network using a configurable GPS Receiver
-  Emulator" -- Ashar Waseem+
+- [[[WASEEM]]] "Synchronization of RBS in a network using a configurable
+  GPS Receiver Emulator" +
+  Ashar Waseem +
   https://uu.diva-portal.org/smash/get/diva2:573991/FULLTEXT01.pdf +
 
-- [[[ZODIAC]]] +
-  "Zodiac Serial Data Interface Specification"+
+- [[[ZODIAC]]] "Zodiac Serial Data Interface Specification" +
   http://users.rcn.com/mardor/serial.pdf +
   Used for PRWIZCH. +
 
