@@ -78,28 +78,36 @@ static int pass(const char *legend, struct gps_device_t *session,
 static struct {
     const char *legend;
     const char *packet;
-    const char *expect;         // NULL: passed unchanged
+    const char *expect;  // NULL: passed unchanged
 } rewrite_tests[] = {
-    {"TPV",
-     "{\"class\":\"TPV\",\"device\":\"/dev/ttyS0\",\"mode\":3}",
-     "{\"class\":\"TPV\",\"device\":\"" SOURCE "#/dev/ttyS0\",\"mode\":3}"},
-    {"DEVICE",
-     "{\"class\":\"DEVICE\",\"path\":\"/dev/ttyS0\",\"driver\":\"u-blox\"}",
-     "{\"class\":\"DEVICE\",\"path\":\"" SOURCE "#/dev/ttyS0\","
-     "\"driver\":\"u-blox\"}"},
+    {
+        "TPV",
+        "{\"class\":\"TPV\",\"device\":\"/dev/ttyS0\",\"mode\":3}",
+        "{\"class\":\"TPV\",\"device\":\"" SOURCE "#/dev/ttyS0\",\"mode\":3}"
+    },
+    {
+        "DEVICE",
+        "{\"class\":\"DEVICE\",\"path\":\"/dev/ttyS0\",\"driver\":\"u-blox\"}",
+        "{\"class\":\"DEVICE\",\"path\":\"" SOURCE "#/dev/ttyS0\","
+        "\"driver\":\"u-blox\"}"
+    },
     // every path, the last one ending within a path's length of the end
-    {"DEVICES",
-     "{\"class\":\"DEVICES\",\"devices\":["
-     "{\"class\":\"DEVICE\",\"path\":\"/dev/ttyS0\"},"
-     "{\"class\":\"DEVICE\",\"path\":\"/dev/ttyS1\"}]}",
-     "{\"class\":\"DEVICES\",\"devices\":["
-     "{\"class\":\"DEVICE\",\"path\":\"" SOURCE "#/dev/ttyS0\"},"
-     "{\"class\":\"DEVICE\",\"path\":\"" SOURCE "#/dev/ttyS1\"}],"
-     "\"remote\":\"" SOURCE "\"}"},
+    {
+        "DEVICES",
+        "{\"class\":\"DEVICES\",\"devices\":["
+        "{\"class\":\"DEVICE\",\"path\":\"/dev/ttyS0\"},"
+        "{\"class\":\"DEVICE\",\"path\":\"/dev/ttyS1\"}]}",
+        "{\"class\":\"DEVICES\",\"devices\":["
+        "{\"class\":\"DEVICE\",\"path\":\"" SOURCE "#/dev/ttyS0\"},"
+        "{\"class\":\"DEVICE\",\"path\":\"" SOURCE "#/dev/ttyS1\"}],"
+        "\"remote\":\"" SOURCE "\"}"
+    },
     // already rewritten, as gpsmon may hand it back
-    {"TPV seen before",
-     "{\"class\":\"TPV\",\"device\":\"" SOURCE "#/dev/ttyS0\"}",
-     NULL},
+    {
+        "TPV seen before",
+        "{\"class\":\"TPV\",\"device\":\"" SOURCE "#/dev/ttyS0\"}",
+        NULL
+    },
 };
 
 static int check_rewrite(void)
@@ -147,7 +155,7 @@ static int check_embedded_nul(void)
 
 static struct {
     const char *legend;
-    const char *tail;           // the packet's end, after the tag
+    const char *tail;  // the packet's end, after the tag
     size_t over;
 } bound_tests[] = {
     {"path_rewrite fits exactly", "\",\"device\":\"/dev/ttyS0\"}", 0},
