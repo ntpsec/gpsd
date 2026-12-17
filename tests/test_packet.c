@@ -2,15 +2,15 @@
  * This file is Copyright by the GPSD project
  * SPDX-License-Identifier: BSD-2-clause
  */
-#include "../include/gpsd_config.h" // must be before all includes
+#include "../include/gpsd_config.h"  // must be before all includes
 
-#include <errno.h>                  // for errno
+#include <errno.h>    // for errno
 #include <fcntl.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <sys/stat.h>               // for open()
+#include <sys/stat.h> // for open()
 #include <sys/types.h>
 #include <unistd.h>
 
@@ -320,10 +320,10 @@ static struct map runontests[] = {
 static int packet_test(struct map *mp)
 {
     struct gps_lexer_t lexer;
-    struct gpsd_errout_t errout = {0}; // pacify Coverity.
+    struct gpsd_errout_t errout = {0};  // pacify Coverity.
     int failure = 0;
 
-    errout_reset(&errout);             // Do the real initialization of errout
+    errout_reset(&errout);  // Do the real initialization of errout
     errout.debug = verbose;
     lexer_init(&lexer, &errout);
     memcpy(lexer.inbufptr = lexer.inbuffer, mp->test, mp->testlen);
@@ -358,7 +358,7 @@ static void runon_test(struct map *mp)
                       errno);
         exit(EXIT_FAILURE);
     }
-    errout_reset(&errout);   // The real init of errout
+    errout_reset(&errout);  // The real init of errout
     errout.debug = verbose;
     lexer_init(&lexer, &errout);
     memcpy(lexer.inbufptr = lexer.inbuffer, mp->test, mp->testlen);
