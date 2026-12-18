@@ -2792,16 +2792,15 @@ class ubx(object):
          "RTCM DF003 reference station ID (input)"),
         ("CFG-RTCM-DF003_IN_FILTER", 0x20090009, "E1", 1, "",
          "RTCM input filter configuration based on DF003 value"),
-        ("CFG-RTCM-DF028_OUT", 0x30090010, "U2", 1e-3, "m",
+        ("CFG-RTCM-DF028_OUT", 0x30090010, "U2", 1e-4, "m",
          "RTCM DF028 (antenna height) output value"),
 
         ("CFG-RTCM-MSM_OUT_RANGERATE_SIGN", 0x10090011, "L", 1, "",
          "Sign of th Phaserangge rate in RTCM MSM7 and MSM5 output messages"),
-        ("CFG-RTCM-REDUCED_GNSS_TIMEOUT", 0x40090012, "U4", 1, "",
+        ("CFG-RTCM-REDUCED_GNSS_TIMEOUT", 0x40090012, "U4", 1, "ms",
          "Reduced GNSS observables timeout"),
         ("CFG-RTCM-EPOCH_COMPLETE_TIMEOUT", 0x40090013, "U4", 1,
-         "", "Epoch complete timeout"),
-
+         "ms", "Epoch complete timeout"),
 
         # CFG-SBAS-
         ("CFG-SBAS", 0x1036ffff, "", 0, "",
@@ -8349,6 +8348,7 @@ protVer 34 and up
                       'name': 'UBX-NAV-SIG'},
                0x45: {'str': 'DAHEADING', 'dec': nav_daheading, 'minlen': 60,
                       'name': 'UBX-NAV-DAHEADING'},
+               0x46: {'str': 'SBASX', 'minlen': 12, 'name': 'UBX-NAV-SBASX'},
                0x50: {'str': 'IMES', 'minlen': 4, 'name': 'UBX-NAV-IMES'},
                0x60: {'str': 'AOPSTATUS', 'dec': nav_aopstatus, 'minlen': 16,
                       'name': 'UBX-NAV-AOPSTATUS'},
@@ -8408,7 +8408,7 @@ Duplicate of UBX-NAV-CLOCK
                 0x26: {'str': 'TIMELS', 'minlen': 24,
                        'name': 'UBX-NAV2-TIMELS'},
                 0x27: {'str': 'TIMEQZSS',  'minlen': 20,
-                       'name': 'UBX-NAV2-QZSS'},
+                       'name': 'UBX-NAV2-TIMEQZSS'},
                 0x32: {'str': 'SBAS',  'minlen': 12,
                        'name': 'UBX-NAV2-SBAS'},
                 0x35: {'str': 'SAT',  'minlen': 8,
@@ -12669,6 +12669,10 @@ present in 9-series and higher
         "NAV-SBAS": {"pollcmd": send_poll, "mid": [0x01, 0x32],
                      "ablecmd": send_able,
                      "help": "UBX-NAV-SBAS SBAS Status Data"},
+        # UBX-NAV-SBASX
+        "NAV-SBASX": {"pollcmd": send_poll, "mid": [0x01, 0x46],
+                      "ablecmd": send_able,
+                      "help": "UBX-NAV-SBAS SBASX Status Data"},
         # UBX-NAV-SIG
         "NAV-SIG": {"ablecmd": send_able, "mid": NAV_SIG,
                     "pollcmd": send_poll,
