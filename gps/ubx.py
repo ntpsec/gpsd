@@ -586,7 +586,7 @@ class ubx(object):
          "I2C remapping"),
         # X20P
         ("CFG-I2C-PULL_UPS_DISABLED", 0x1051000b, "L", 1, "",
-          "Flag if the internal Pull-Ups (SDA and SCL lines) disabled"),
+         "Flag if the internal Pull-Ups (SDA and SCL lines) disabled"),
 
         # CFG-I2CINPROT
         ("CFG-I2CINPROT", 0x1071ffff, "", 0, "",
@@ -1867,17 +1867,6 @@ class ubx(object):
         ("CFG-MSGOUT-UBX_NAV_PL_SPI", 0x20910419, "U1", 1, "",
          "Output rate of the UBX-NAV-PL message on port SPI"),
 
-        ("CFG-MSGOUT-UBX_NAV_NMI_I2C", 0x20910590, "U1", 1, "",
-         "Output rate of the UBX-NAV-NMI message on port I2C"),
-        ("CFG-MSGOUT-UBX_NAV_NMI_UART1", 0x20910591, "U1", 1, "",
-         "Output rate of the UBX-NAV-NMI message on port UART1"),
-        ("CFG-MSGOUT-UBX_NAV_NMI_UART2", 0x20910592, "U1", 1, "",
-         "Output rate of the UBX-NAV-NMI message on port UART2"),
-        ("CFG-MSGOUT-UBX_NAV_NMI_USB", 0x20910593, "U1", 1, "",
-         "Output rate of the UBX-NAV-NMI message on port USB"),
-        ("CFG-MSGOUT-UBX_NAV_NMI_SPI", 0x20910594, "U1", 1, "",
-         "Output rate of the UBX-NAV-NMI message on port SPI"),
-
         ("CFG-MSGOUT-UBX_NAV_PVAT_I2C", 0x2091062a, "U1", 1, "",
          "Output rate of the UBX-NAV-PVAT message on port I2C"),
         ("CFG-MSGOUT-UBX_NAV_PVAT_UART1", 0x2091062b, "U1", 1, "",
@@ -1888,6 +1877,17 @@ class ubx(object):
          "Output rate of the UBX-NAV-PVAT message on port USB"),
         ("CFG-MSGOUT-UBX_NAV_PVAT_SPI", 0x2091062e, "U1", 1, "",
          "Output rate of the UBX-NAV-PVAT message on port SPI"),
+
+        ("CFG-MSGOUT-UBX_NAV_NMI_I2C", 0x20910590, "U1", 1, "",
+         "Output rate of the UBX-NAV-NMI message on port I2C"),
+        ("CFG-MSGOUT-UBX_NAV_NMI_UART1", 0x20910591, "U1", 1, "",
+         "Output rate of the UBX-NAV-NMI message on port UART1"),
+        ("CFG-MSGOUT-UBX_NAV_NMI_UART2", 0x20910592, "U1", 1, "",
+         "Output rate of the UBX-NAV-NMI message on port UART2"),
+        ("CFG-MSGOUT-UBX_NAV_NMI_USB", 0x20910593, "U1", 1, "",
+         "Output rate of the UBX-NAV-NMI message on port USB"),
+        ("CFG-MSGOUT-UBX_NAV_NMI_SPI", 0x20910594, "U1", 1, "",
+         "Output rate of the UBX-NAV-NMI message on port SPI"),
 
         ("CFG-MSGOUT-UBX_NAV_TIMENAVIC_I2C", 0x209106a2, "U1", 1, "",
          "Output rate of the UBX-NAV-TIMENAVIC message on port I2C"),
@@ -1910,6 +1910,28 @@ class ubx(object):
          "Output rate of the UBX_NAV-CFB port USB"),
         ("CFG-MSGOUT-UBX_NAV_CFB_SPI", 0x209106d8, "U1", 1, "",
          "Output rate of the UBX_NAV-CFB port SPI"),
+
+        ("CFG-MSGOUT-UBX_NAV_SBASX_I2C", 0x209106ed, "U1", 1, "",
+         "Output rate of the UBX-NAV-SBASX message on the I2C port"),
+        ("CFG-MSGOUT-UBX_NAV_SBASX_UART1", 0x209106ee, "U1", 1, "",
+         "Output rate of the UBX-NAV-SBASX message on the UART1 port"),
+        ("CFG-MSGOUT-UBX_NAV_SBASX_UART2", 0x209106ef, "U1", 1, "",
+         "Output rate of the UBX-NAV-SBASX message on the UART2 port"),
+        ("CFG-MSGOUT-UBX_NAV_SBASX_USB", 0x209106f0, "U1", 1, "",
+         "Output rate of the UBX-NAV-SBASX message on the USB port"),
+        ("CFG-MSGOUT-UBX_NAV_SBASX_SPI", 0x209106f1, "U1", 1, "",
+         "Output rate of the UBX-NAV-SBASX message on the SPI port"),
+
+        ("CFG-MSGOUT-PUBX_ID_SVSTATUS2_I2C", 0x209106f2, "U1", 1, "",
+         "Output rate of the NMEA-GX-PUBX08 message on the I2C port"),
+        ("CFG-MSGOUT-PUBX_ID_SVSTATUS2_UART1", 0x209106f3, "U1", 1, "",
+         "Output rate of the NMEA-GX-PUBX08 message on the UART1 port"),
+        ("CFG-MSGOUT-PUBX_ID_SVSTATUS2_UART2", 0x209106f4, "U1", 1, "",
+         "Output rate of the NMEA-GX-PUBX08 message on the UART2 port"),
+        ("CFG-MSGOUT-PUBX_ID_SVSTATUS2_USB", 0x209106f5, "U1", 1, "",
+         "Output rate of the NMEA-GX-PUBX08 message on the USB port"),
+        ("CFG-MSGOUT-PUBX_ID_SVSTATUS2_SPI", 0x209106f6, "U1", 1, "",
+         "Output rate of the NMEA-GX-PUBX08 message on the SPI port"),
 
         # CFG-MSGOUT-UBX_NAV2
         ("CFG-MSGOUT-UBX_NAV2_CLOCK_I2C", 0x20910430, "U1", 1, "",
@@ -2318,7 +2340,7 @@ class ubx(object):
         ("CFG-MSGOUT-UBX_RXM_MEASD12_USB", 0x2091063c, "U1", 1, "",
          "Output rate of the UBX-RXM-MEASD12 message on port USB"),
         ("CFG-MSGOUT-UBX_RXM_MEASD12_SPI", 0x2091063d, "U1", 1, "",
-        "Output rate of the UBX-RXM-MEASD12 message on port SPI"),
+         "Output rate of the UBX-RXM-MEASD12 message on port SPI"),
         ("CFG-MSGOUT-UBX_RXM_MEASC12_I2C", 0x2091063e, "U1", 1, "",
          "Output rate of the UBX-RXM-MEASC12 message on port I2C"),
         ("CFG-MSGOUT-UBX_RXM_MEASC12_UART1", 0x2091063f, "U1", 1, "",
@@ -2770,8 +2792,16 @@ class ubx(object):
          "RTCM DF003 reference station ID (input)"),
         ("CFG-RTCM-DF003_IN_FILTER", 0x20090009, "E1", 1, "",
          "RTCM input filter configuration based on DF003 value"),
-        ("CFG-RTCM-DF028_OUT", 0x30090010, "U2", 1, "",
+        ("CFG-RTCM-DF028_OUT", 0x30090010, "U2", 1e-3, "m",
          "RTCM DF028 (antenna height) output value"),
+
+        ("CFG-RTCM-MSM_OUT_RANGERATE_SIGN", 0x10090011, "L", 1, "",
+         "Sign of th Phaserangge rate in RTCM MSM7 and MSM5 output messages"),
+        ("CFG-RTCM-REDUCED_GNSS_TIMEOUT", 0x40090012, "U4", 1, "",
+         "Reduced GNSS observables timeout"),
+        ("CFG-RTCM-EPOCH_COMPLETE_TIMEOUT", 0x40090013, "U4", 1,
+         "", "Epoch complete timeout"),
+
 
         # CFG-SBAS-
         ("CFG-SBAS", 0x1036ffff, "", 0, "",
@@ -3320,8 +3350,8 @@ class ubx(object):
          "Four bytes float with scale 1/3"),
         ("CFG-UNITTEST-R8_SCALE3", 0x50fe0f72, "R8", 1.0 / 3.0, "",
          "Eight bytes float with scale 1/3"),
-        ("CFG-UNITTEST-SAME_AS_ENUM1", 0x20fe0f73, "E1", 1,
-        "", "One byte enumeration with the same values as ENUM1"),
+        ("CFG-UNITTEST-SAME_AS_ENUM1", 0x20fe0f73, "E1", 1, "",
+         "One byte enumeration with the same values as ENUM1"),
         ("CFG-UNITTEST-SAME_AS_ENUM2", 0x30fe0f74, "E2", 1, "",
          "Two byte enumeration with the same values as ENUM2"),
         ("CFG-UNITTEST-SAME_AS_ENUM4", 0x40fe0f75, "E4", 1, "",
@@ -8319,7 +8349,7 @@ protVer 34 and up
                       'name': 'UBX-NAV-SIG'},
                0x45: {'str': 'DAHEADING', 'dec': nav_daheading, 'minlen': 60,
                       'name': 'UBX-NAV-DAHEADING'},
-               0x50: {'str': 'IMES', 'minlen': 4 ,'name': 'UBX-NAV-IMES'},
+               0x50: {'str': 'IMES', 'minlen': 4, 'name': 'UBX-NAV-IMES'},
                0x60: {'str': 'AOPSTATUS', 'dec': nav_aopstatus, 'minlen': 16,
                       'name': 'UBX-NAV-AOPSTATUS'},
                # Broadcom calls this BRM-PVT-EOE
@@ -8355,9 +8385,9 @@ Duplicate of UBX-NAV-CLOCK
                        'name': 'UBX-NAV2-DOP'},
                 0x07: {'str': 'PVT', 'minlen': 92,
                        'name': 'UBX-NAV2-PVT'},
-                0x09: {'str': 'ODO','minlen': 20,
+                0x09: {'str': 'ODO', 'minlen': 20,
                        'name': 'UBX-NAV2-ODO'},
-                0x11: {'str': 'VELECEF',  'minlen': 20,
+                0x11: {'str': 'VELECEF', 'minlen': 20,
                        'name': 'UBX-NAV2-VELECEF'},
                 0x12: {'str': 'VELNED', 'minlen': 36,
                        'name': 'UBX-NAV2-VELNED'},
@@ -8428,10 +8458,10 @@ Present in some u-blox F9P
         if gps.VERB_DECODE <= self.verbosity:
             s += ('\n    statusinfo (%s)'
                   '\n    correctionId %u type (%s) subtype (%s)' %
-                   (flagm_s(u[4], self.rxm_cor_statusinfo),
-                    (u[4] >> 8) & 0x7fff,
-                    index_s(u[5], self.rxm_spartn_type),
-                    index_s(u[6], self.rxm_spartn_subtype)))
+                  (flagm_s(u[4], self.rxm_cor_statusinfo),
+                   (u[4] >> 8) & 0x7fff,
+                   index_s(u[5], self.rxm_spartn_type),
+                   index_s(u[6], self.rxm_spartn_subtype)))
         return s
 
     # used for RTCM3 rate config
@@ -11577,7 +11607,8 @@ Not supported on 9-series and later.
         elif len(args) == 0:
             m_data = bytearray(0)
         else:
-            sys.stderr.write('gps/ubx: ERROR: Invalid CFG-ANT options [flags,pincfg]\n')
+            sys.stderr.write('gps/ubx: ERROR: Invalid CFG-ANT options '
+                             'flags,pincfg]\n')
             sys.exit(2)
 
         self.gps_send(6, 0x13, m_data)
@@ -12214,8 +12245,8 @@ present in 9-series and higher
         # UBX-CFG-ANT
         "CFG-ANT": {"pollcmd": send_poll_antenna,
                     "help": "poll/set UBX-CFG-ANT antenna config\n"
-                               "                    "
-                               "UBX-CFG-ANT[,flags,pincfg]",
+                            "                    "
+                            "UBX-CFG-ANT[,flags,pincfg]",
                     "args": 2},
         # UBX-CFG-BATCH
         # Assume 23 is close enough to the proper 23.01
@@ -12395,7 +12426,7 @@ present in 9-series and higher
                  "help": "ECEF"},
         # basic ESF messages
         "ESF": {"pollcmd": send_poll_esf, "ablecmd": send_able_esf,
-                "help": "basic ESF messages", "args" : 1},
+                "help": "basic ESF messages", "args": 1},
         # UBX-EFS-
         # UBX-ESF-ALG
         "ESF-ALG": {"pollcmd": send_poll, "mid": ESF_ALG,
@@ -12744,7 +12775,7 @@ present in 9-series and higher
                      "help": "poll UBX-NAV2-SAT Satellite Information"},
         # UBX-NAV2-SBAS
         "NAV2-SBAS": {"pollcmd": send_poll, "mid": [0x29, 0x32],
-                     "ablecmd": send_able,
+                      "ablecmd": send_able,
                       "help": "poll UBX-NAV2-SBAS SBAS Status Data"},
         # UBX-NAV2-SIG
         "NAV2-SIG": {"pollcmd": send_poll, "mid": [0x29, 0x43],
@@ -12860,7 +12891,7 @@ present in 9-series and higher
         # UBX-RXM-SPARTN, protVer 27.50, F9P
         # can't poll
         "RXM-SPARTN": {"ablecmd": send_able, "mid": [0x02, 0x33],
-                      "help": "UBX-RXM-SPARTN SPARTN status"},
+                       "help": "UBX-RXM-SPARTN SPARTN status"},
         # UBX-RXM-SPARTNKEY, protVer 27.50, F9P
         "RXM-SPARTNKEY": {"pollcmd": send_poll, "mid": [0x02, 0x36],
                           "help": "UBX-RXM-SPARTNKEY get SPARTNKEY"},
