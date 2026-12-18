@@ -3622,24 +3622,26 @@ static gps_mask_t processPERCGPdbg(unsigned count, char *field[],
         switch (page_count) {
         case 10:
             // Page count 10: Special format with timing/phase data
-            unsigned flags = (unsigned)strtol(field[4], NULL, 16);
-            unsigned sats_used = gpsd_atou(field[5], &ok);
-            unsigned sats_seen = gpsd_atou(field[6], &ok);
-            unsigned fix_type = gpsd_atou(field[7], &ok);
-            unsigned rtk_status = gpsd_atou(field[8], &ok);
-            unsigned err = gpsd_atou(field[9], &ok);
-            double temp1 = safe_atof(field[15]);
-            double temp2 = safe_atof(field[16]);
-            unsigned fault = (unsigned)strtol(field[17], NULL, 16);
-            GPSD_LOG(LOG_PROG, &session->context->errout,
-                     "NMEA0183: PERC,GPdbg: type=1 page=%u/%u flags x%04x "
-                     "used %u seen %u fix_type %u rtk_status %u err %u "
-                     "timing [%s,%s] state [%s,%s] "
-                     "sensors [%s,%s] temp1 %.1f temp2 %.1f fault x%x\n",
-                     page_num, page_count, flags,
-                     sats_used, sats_seen, fix_type, rtk_status, err,
-                     field[9], field[10], field[11], field[12],
-                     field[13], field[14], temp1, temp2, fault);
+            {
+                unsigned flags = (unsigned)strtol(field[4], NULL, 16);
+                unsigned sats_used = gpsd_atou(field[5], &ok);
+                unsigned sats_seen = gpsd_atou(field[6], &ok);
+                unsigned fix_type = gpsd_atou(field[7], &ok);
+                unsigned rtk_status = gpsd_atou(field[8], &ok);
+                unsigned err = gpsd_atou(field[9], &ok);
+                double temp1 = safe_atof(field[15]);
+                double temp2 = safe_atof(field[16]);
+                unsigned fault = (unsigned)strtol(field[17], NULL, 16);
+                GPSD_LOG(LOG_PROG, &session->context->errout,
+                         "NMEA0183: PERC,GPdbg: type=1 page=%u/%u flags x%04x "
+                         "used %u seen %u fix_type %u rtk_status %u err %u "
+                         "timing [%s,%s] state [%s,%s] "
+                         "sensors [%s,%s] temp1 %.1f temp2 %.1f fault x%x\n",
+                         page_num, page_count, flags,
+                         sats_used, sats_seen, fix_type, rtk_status, err,
+                         field[9], field[10], field[11], field[12],
+                         field[13], field[14], temp1, temp2, fault);
+            }
             break;
         case 1:
             FALLTHROUGH
