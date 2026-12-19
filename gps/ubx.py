@@ -6804,11 +6804,13 @@ present F9T, protVer 29.
 
         # first seen in protver 27
         # at least protver 27
+        # recInfo is new in protVer 50
         if 27 > self.protver:
             self.protver = 27
 
         u = struct.unpack_from('<BBH', buf, 0)
-        s = ' version %u nBlocks %u reserved1 x%x\n' % u
+        s = ' version %u nBlocks %u refInf x%x(' % u
+        s += flagm_s(u[2], self.mon_span_recInf) + ')\n'
 
         if 0 == [1]:
             # avoid divide by zero
@@ -6950,11 +6952,18 @@ Deprecated in protVer 29.00
                    index_s(u[5], self.mon_smgr_discSrc)))
         return s
 
+    mon_span_recInf = {
+        (0, 3, "Single Ant"),
+        (1, 3, "Ant 1"),
+        (2, 3, "Ant 2"),
+        (3, 3, "Ant ?"),
+        }
+
     def mon_span(self, buf):
         """UBX-MON-SPAN decode, Signal characteristics
 
 protVer 27.00 and up
-Present in F9, M9, M10S
+Present in F9, M9, M10S, x20
 """
 
         # first seen in protver 27
@@ -6963,10 +6972,13 @@ Present in F9, M9, M10S
             self.protver = 27
 
         u = struct.unpack_from('<BBH', buf, 0)
-        s = "  version %u numRfBlocks %u reserved0 %u" % u
+        # recInf new in x20 protVer 50
+        s = "  version %u numRfBlocks %u recInf %u" % u
+        s += flagm_s(u[2], self.mon_span_recInf)
+
         for i in range(0, u[1]):
             u = struct.unpack_from('<LLLBHB', buf, 260 + i * 272)
-            s += "\n   span %u res %u center %u pga %u res x%x %x" % u
+            s += "\n   span %u res %u center %u pga %u reserved1 x%x %x" % u
             center = u[2]
             span = u[0]
 
@@ -7202,7 +7214,7 @@ protVer 34 and up
                 '  velCovEE %f velCovED  %f velCovDD %f\n' % u)
 
     def nav_daheading(self, buf):
-        """UBX-NAV-DAHEDING decode, Dual Antenna Status
+        """UBX-NAV-DAHEADING decode, Dual Antenna Status
 
 protVer 57, ZED-X20D
 """
@@ -8598,8 +8610,12 @@ protVer 34 and up
         return s
 
     rxm_rawx_recs = {
-        1: "leapSec",
-        2: "clkReset",
+        (1, 1, "leapSec"),
+        (2, 2, "clkReset"),
+        (0, 0x0c, "Single Ant"),
+        (4, 0x0c, "Ant 1"),
+        (8, 0x0c, "Ant 2"),
+        (0x0c, 0x0c, "Ant ?"),
         }
 
     rxm_rawx_trkStat = {
@@ -8614,11 +8630,23 @@ protVer 34 and up
         m_len = len(buf)
 
         # version not here before protver 18, I hope it is zero.
+        # u-blox 9, message version 0 (but no version byte!)
+        # u-blox 9, message version 1
+        # u-blox x20, message version 2, protVer 50
         u = struct.unpack_from('<dHbBBBH', buf, 0)
         s = (' rcvTow %.3f week %u leapS %d numMeas %u recStat %#x'
              ' version %u\n'
              ' reserved1 x%x\n  recStat (' % u)
-        s += flag_s(u[4], self.rxm_rawx_recs) + ')'
+        s += flagm_s(u[4], self.rxm_rawx_recs) + ')'
+
+        # first seen in protver 18
+        # at least protver 18
+        if 18 > self.protver:
+            if 2 == u[5]:
+                self.protver = 50
+                # version 1 protVer ??
+            else:
+                self.protver = 18
 
         m_len -= 16
         i = 0
