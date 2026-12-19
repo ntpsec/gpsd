@@ -85,6 +85,7 @@ except TypeError:
 # u-blox 9, firmware 1 is protver 27
 # u-blox F9T, firmware 2 is protver 29
 # u-blox F9N, firmware 4 is protver 32
+# u-blox X20, firmware HPG 2.12 is protver 50.12
 
 # instantiate the GPS class
 gps_model = gps.ubx.ubx()
