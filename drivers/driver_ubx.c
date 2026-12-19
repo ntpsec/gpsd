@@ -197,6 +197,15 @@ static const struct vlist_t vaStatus[] = {
     {0, NULL},
 };
 
+// UBX-MON-RF, UBX-MON-SPAN recInf
+static const struct flist_t frecInf[] = {
+    {0x00, 0x03, "Single Ant"},
+    {0x01, 0x03, "Ant 1"},
+    {0x02, 0x03, "Ant 2"},
+    {0x03, 0x03, "Ant ?"},
+    {0, 0, NULL},
+};
+
 // UBX-MON-RF blockId
 static const struct vlist_t vmon_rf_blockId[] = {
     {0, "L1 Unk"},
@@ -551,16 +560,25 @@ static const fw_protver_map_entry_t fw_protver_map[] = {
     {"2.10", 8.10},           // antaris 4, version 8 is a guess
     {"2.11", 8.11},           // antaris 4, version 8 is a guess
     {"3.04", 9.00},           // antaris 4, version 9 is a guess
+    // u-blox 5, firmware 4 to 6 is protver 10 to 12
     {"4.00", 10.00},          // antaris 4, and u-blox 5
     {"4.01", 10.01},          // antaris 4, and u-blox 5
     {"5.00", 11.00},          // u-blox 5 and antaris 4
+    // u-blox 6, firmware 6 to 7 is protver 12 to 13
     {"6.00", 12.00},          // u-blox 5 and 6
     {"6.02", 12.02},          // u-blox 5 and 6
     {"6.02", 12.03},          // u-blox 5 and 6
     {"7.01", 13.01},          // u-blox 7
     {"7.03", 13.03},          // u-blox 6 and 7
+    // u-blox 6, firmware 1 is protver 14
     {"1.00", 14.00},          // u-blox 6 w/ GLONASS, and 7
     // protVer >14 should carry explicit protVer in MON-VER extension
+    // u-blox 7, firmware 1 is protver 14
+    // u-blox 8, is protver 15 to 23
+    // u-blox 9, firmware 1 is protver 27
+    // u-blox F9T, firmware 2 is protver 29
+    // u-blox F9N, firmware 4 is protver 32
+    // u-blox X20, firmware HPG 2.12 is protver 50.12
     {NULL, 0.0},
 };
 
@@ -2355,10 +2373,12 @@ static gps_mask_t ubx_msg_mon_hw(struct gps_device_t *session,
 static gps_mask_t ubx_msg_mon_rf(struct gps_device_t *session,
                                  unsigned char *buf, size_t data_len)
 {
+    char buf2[80];
     unsigned i;
     gps_mask_t mask = 0;
     unsigned version;
     unsigned nBlocks;
+    unsigned recInf;
     unsigned blockSize = 0;
     bool compact;
 
@@ -2370,6 +2390,7 @@ static gps_mask_t ubx_msg_mon_rf(struct gps_device_t *session,
     }
     version = getub(buf, 0);
     nBlocks = getub(buf, 1);
+    recInf = getub(buf, 2);      // new in protVer 50
 
     if (0 != version) {
         GPSD_LOG(LOG_WARN, &session->context->errout,
@@ -2385,8 +2406,10 @@ static gps_mask_t ubx_msg_mon_rf(struct gps_device_t *session,
     blockSize = (data_len - 4) / nBlocks;
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
-             "UBX: MON-RF: version %u, nblocks %u blockSize %u\n",
-             version, nBlocks, blockSize);
+             "UBX: MON-RF: version %u, nblocks %u blockSize %u "
+             "recInf x%x(%s)\n",
+             version, nBlocks, blockSize, recInf,
+             flags2str(recInf, frecInf, buf2, sizeof(buf2)));
 
     if (4 != (data_len - blockSize * nBlocks)) {
         GPSD_LOG(LOG_WARN, &session->context->errout,
@@ -2399,6 +2422,7 @@ static gps_mask_t ubx_msg_mon_rf(struct gps_device_t *session,
         // ZED-F9R HPS 1.30 firmware
         compact = true;
     } else if (24 == blockSize) {
+        // x20
         compact = false;
     } else {
         GPSD_LOG(LOG_WARN, &session->context->errout,
@@ -4824,6 +4848,7 @@ static gps_mask_t ubx_msg_rxm_cor(struct gps_device_t *session,
  * Not in u-blox 5, 6 or 7
  * u-blox 9, message version 0 (but no version byte!)
  * u-blox 9, message version 1
+ * u-blox x20, message version 2, protVer 50
  */
 static gps_mask_t ubx_msg_rxm_rawx(struct gps_device_t *session,
                                    const unsigned char *buf,
@@ -4838,6 +4863,16 @@ static gps_mask_t ubx_msg_rxm_rawx(struct gps_device_t *session,
     unsigned i;
     const char *obs_code;
     timespec_t ts_tow;
+    char buf2[80];
+    static const struct flist_t frecStat[] = {
+        {1, 1, "LeapSec"},
+        {2, 2, "clockReset"},
+        {0x00, 0x0c, "Single Ant"},  // version 2
+        {0x04, 0x0c, "Ant 1"},
+        {0x08, 0x0c, "Ant 2"},
+        {0x0c, 0x0c, "Ant ?"},
+        {0, 0, NULL},
+    };
 
     if (16 > data_len) {
         GPSD_LOG(LOG_WARN, &session->context->errout,
@@ -4859,9 +4894,11 @@ static gps_mask_t ubx_msg_rxm_rawx(struct gps_device_t *session,
     version = getub(buf, 13);
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
-             "UBX: RXM-RAWX: rcvTow %f week %u leapS %d numMeas %u recStat %d"
-             " version %u\n",
-             rcvTow, week, leapS, numMeas, recStat, version);
+             "UBX: RXM-RAWX: rcvTow %f week %u leapS %d numMeas %u "
+             "recStat %d(%s) version %u\n",
+             rcvTow, week, leapS, numMeas, recStat,
+             flags2str(recStat, frecStat, buf2, sizeof(buf2)),
+             version);
 
     if (recStat & 1) {
         // Valid leap seconds
@@ -4888,7 +4925,7 @@ static gps_mask_t ubx_msg_rxm_rawx(struct gps_device_t *session,
     }
 
     for (i = 0; i < numMeas; i++) {
-        int off = 32 * i;
+        unsigned off = 32 * i;
         // pseudorange in meters
         double prMes = getled64((const char *)buf, off + 16);
         // carrier phase in cycles
@@ -4897,7 +4934,7 @@ static gps_mask_t ubx_msg_rxm_rawx(struct gps_device_t *session,
         double doMes = getlef32((const char *)buf, off + 32);
         uint8_t gnssId = getub(buf, off + 36);
         uint8_t svId = getub(buf, off + 37);
-        // reserved in u-blox 8, sigId in u-blox 9 (version 1)
+        // reserved in u-blox 8, sigId in u-blox 9 (version 1) protVer 27
         uint8_t sigId = getub(buf, off + 38);
         // GLONASS frequency slot
         uint8_t freqId = getub(buf, off + 39);
