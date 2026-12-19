@@ -3145,9 +3145,10 @@ extern short ubx2_to_prn(int gnssId, int svId);
 // Knots to meters per second, exact, sort of.
 // (double) needed to prevent non conforming CC from promoting to long double
 #define KNOTS_TO_MPS (double)(KNOTS_TO_KPH / 3.6)
-#define MPS_TO_KPH      3.6            // Meters per second to klicks/hr, exact
+#define MPS_TO_KPH      3.6           // Meters per second to klicks/hr, exact
 #define MPS_TO_MPH   (1 / 0.44704)    // Meters/second to miles per hour, exact
 #define MPS_TO_KNOTS (3600.0 / 1852.0)     // Meters per second to knots, exact
+#define KPH_TO_MPS   (1 / 3.6)        // klicks/hr to Meters per second, exact
 // miles and knots are both the international standard versions of the units
 
 // angle conversion multipliers
