@@ -6284,9 +6284,14 @@ static gps_mask_t processTHS(unsigned count UNUSED, char *field[],
         return mask;
     }
 
+    /* Seems to conflict with GPS: test/daemon/skytraq-PX1172RH_DS.log
+     * session->newdata.track = heading;
+     * mask |= TRACK_SET;
+     */
+
     GPSD_LOG(LOG_PROG, &session->context->errout,
-             "NMEA0183: $xxTHS heading %lf mode %s\n",
-             heading, field[2]);
+             "NMEA0183: $xxTHS heading %lf mode %s(%s)\n",
+             heading, field[12], char2str(field[2][0], c_faa_mode));
 
     return mask;
 }
@@ -6550,6 +6555,12 @@ static gps_mask_t processVHW(unsigned count UNUSED, char *field[],
         speedkm = NAN;
     }
 
+    /* Conflicts with GPS speeds: test/daemon/bundg_zeus_9.log
+     * session->newdata.speed = speedkm * KPH_TO_MPS;
+     * session->newdata.track = headingt;
+     * session->newdata.track = headingt;
+     * mask |= SPEED_SET | TRACK_SET;
+     */
     GPSD_LOG(LOG_PROG, &session->context->errout,
              "NMEA0183: %s headingt %0.1f headingm %0.1f speedk %0.1f "
              "speedkm %0.1f\n",
