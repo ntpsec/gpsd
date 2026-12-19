@@ -2768,10 +2768,10 @@ static gps_mask_t ubx_msg_nav_daheading(struct gps_device_t *session,
 
     if (4 & flags) {
         // rePosValid
-        session->newdata.NED.relPosN = getles32(buf, 8) * 1e-4;
-        session->newdata.NED.relPosE = getles32(buf, 12) * 1e-4;
-        session->newdata.NED.relPosD = getles32(buf, 16) * 1e-4;
-        session->newdata.NED.relPosL = getles32(buf, 20) * 1e-4;
+        session->newdata.NED.relPosN = getles32(buf, 8) * 1e-3;
+        session->newdata.NED.relPosE = getles32(buf, 12) * 1e-3;
+        session->newdata.NED.relPosD = getles32(buf, 16) * 1e-3;
+        session->newdata.NED.relPosL = getles32(buf, 20) * 1e-3;
         if (0x100 & flags) {
             // relPosHeadingValid
             session->newdata.NED.relPosH = 1e-5 * getles32(buf, 24);

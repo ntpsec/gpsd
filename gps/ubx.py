@@ -7216,11 +7216,11 @@ protVer 34 and up
     def nav_daheading(self, buf):
         """UBX-NAV-DAHEADING decode, Dual Antenna Status
 
-protVer 57, ZED-X20D
+protVer 50, ZED-X20D
 """
         # at least protver 15
-        if 57 > self.protver:
-            self.protver = 57
+        if 50 > self.protver:
+            self.protver = 50
 
         u = struct.unpack_from('<BBHLlllllLLLLLLLL', buf, 0)
         if 2 != u[0]:
