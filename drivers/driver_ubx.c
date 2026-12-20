@@ -3596,6 +3596,7 @@ static gps_mask_t ubx_msg_nav_pvt(struct gps_device_t *session,
  * High Precision Relative Positioning Information in NED frame
  * UBX-NAV-RELPOSNED, Class 1, ID x3c
  * HP GNSS only, protver 20+
+ * Version 1: x20, protVer 50
  */
 static gps_mask_t ubx_msg_nav_relposned(struct gps_device_t *session,
                                         unsigned char *buf, size_t data_len)
@@ -3677,7 +3678,7 @@ static gps_mask_t ubx_msg_nav_relposned(struct gps_device_t *session,
     GPSD_LOG(LOG_PROG, &session->context->errout,
              "UBX: NAV-RELPOSNED: version %d iTOW=%lld refStationId %u "
              "flags x%x\n"
-             "UBX: NAV-RELPOSNED: relPos N=%.4f E=%.4f D=%.4f\n"
+             "UBX: NAV-RELPOSNED: relPos N=%.4f E=%.4f D=%.4f L=%.4f H=%a.5f\n"
              "UBX: NAV-RELPOSNED: acc N=%.4f E=%.4f D=%.4f L=%.4f H=%.4f\n",
              version,
              (long long)session->driver.ubx.iTOW,
@@ -3686,6 +3687,8 @@ static gps_mask_t ubx_msg_nav_relposned(struct gps_device_t *session,
              session->newdata.NED.relPosN,
              session->newdata.NED.relPosE,
              session->newdata.NED.relPosD,
+             session->newdata.NED.relPosL,
+             session->newdata.NED.relPosH,
              accN, accE, accD, accL, accH);
 
     if (5 != (flags & 5)) {
