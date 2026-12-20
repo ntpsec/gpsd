@@ -2079,12 +2079,20 @@
                          "NMEA2000: pgn %u SA %u pgn not found\n",
                          source_pgn, source_addr);
             } else if (0 == work->fast) {
-                // not FAST, one packet is one complete message
+                /* not FAST, one packet is one complete message
+                 * data length is 0 to 8 bytes */
+                unsigned dlc = frame->can_dlc & 0x0f;
 
                 GPSD_LOG(LOG_DATA, &session->context->errout,
-                         "NMEA2000: pgn %6d:%s \n", work->pgn, work->name);
+                         "NMEA2000: pgn %6d:%s dlc %u \n",
+                         work->pgn, work->name, dlc);
                 session->driver.nmea2000.workpgn = (const void *)work;
-                session->lexer.outbuflen = frame->can_dlc & 0x0f; // max 15
+                if (8 < dlc) {
+                    /* force to 8 bytes.
+                     * https://en.wikipedia.org/wiki/CAN_bus */
+                    dlc = 8;
+                }
+                session->lexer.outbuflen = dlc;
                 memcpy(session->lexer.outbuffer, frame->data,
                        session->lexer.outbuflen);
             } else if (0 == (frame->data[0] & 0x1f)) {
