@@ -271,6 +271,18 @@ static const struct flist_t fnav_pvt_flags[] = {
     {0, 0, NULL},
 };
 
+// UBX-NAV-DAHEADING flags
+static const struct flist_t fnav_daheading_flags[] = {
+    {1, 1, "gnssFixOK"},
+    {2, 2, "diffSoln"},
+    {4, 4, "relPosValid"},
+    {0x00, 0x18, "no carrierPhase"},
+    {0x08, 0x18, "carrierPhase float"},
+    {0x10, 0x18, "carrierPhase fixed"},
+    {0x18, 0x18, "carrierPhase unk?"},
+    {0, 0, NULL},
+};
+
 // UBX-NAV-PVT flags2
 static const struct flist_t fpvt_flags2[] = {
     {0x20, 0x20, "confirmedAvai"},   // protver 19+
@@ -299,6 +311,23 @@ static const int pvt_dgps_age[] = {
     -1, 1, 2, 5, 10,
     15, 20, 30, 45, 60,
     90, 120, 240
+};
+
+// UBX-NAV-RELPOSNED flags
+static const struct flist_t fnav_relposned_flags[] = {
+    {1, 1, "gnssFixOK"},
+    {2, 2, "diffSoln"},
+    {4, 4, "relPosValid"},
+    {0x00, 0x18, "no carrierPhase"},
+    {0x08, 0x18, "carrierPhase float"},
+    {0x10, 0x18, "carrierPhase fixed"},
+    {0x18, 0x18, "carrierPhase unk?"},
+    {0x20, 0x20, "isMoving"},
+    {0x40, 0x40, "relPosMiss"},
+    {0x80, 0x80, "relObsMiss"},
+    {0x100, 0x100, "relPosValid"},
+    {0x200, 0x200, "relPosNormalized"},
+    {0, 0, NULL},
 };
 
 // UBX-NAV-SAT flags
@@ -2735,19 +2764,20 @@ static gps_mask_t ubx_msg_nav_clock(struct gps_device_t *session,
 
 /**
  * UBX-NAV-DAHEADING, Class 1, ID x45
- * protver 57+
+ * ZED-X20D, protver 57+
  */
 static gps_mask_t ubx_msg_nav_daheading(struct gps_device_t *session,
                                         unsigned char *buf, size_t data_len)
 {
     int version;
     unsigned flags;
-    double accN = NAN, accE = NAN, accD = NAN, accL = NAN, accH = NAN;
     gps_mask_t mask = 0;
+    char buf2[80];
+    ned_t *NED1 = &session->newdata.NED1;
 
-    if (60 > data_len) {
+    if (60 != data_len) {
         GPSD_LOG(LOG_WARN, &session->context->errout,
-                 "UBX: NAV-DAHEADING: runt payload len %zd",
+                 "UBX: NAV-DAHEADING: wrong payload len %zd",
                  data_len);
         return mask;
     }
@@ -2768,36 +2798,45 @@ static gps_mask_t ubx_msg_nav_daheading(struct gps_device_t *session,
 
     if (4 & flags) {
         // rePosValid
-        session->newdata.NED.relPosN = getles32(buf, 8) * 1e-3;
-        session->newdata.NED.relPosE = getles32(buf, 12) * 1e-3;
-        session->newdata.NED.relPosD = getles32(buf, 16) * 1e-3;
-        session->newdata.NED.relPosL = getles32(buf, 20) * 1e-3;
-        if (0x100 & flags) {
+        NED1->relPosN = getles32(buf, 8) * 1e-3;
+        NED1->relPosE = getles32(buf, 12) * 1e-3;
+        NED1->relPosD = getles32(buf, 16) * 1e-3;
+        NED1->relPosL = getles32(buf, 20) * 1e-3;
+        if (0x40 & flags) {
             // relPosHeadingValid
-            session->newdata.NED.relPosH = 1e-5 * getles32(buf, 24);
+            NED1->relPosH = getles32(buf, 24) * 1e-5;
         }
+        NED1->accN = getles32(buf, 32) * 1e-3;
+        NED1->accE = getles32(buf, 36) * 1e-3;
+        NED1->accD = getles32(buf, 40) * 1e-3;
+        NED1->accL = getles32(buf, 44) * 1e-3;
+        NED1->accH = getles32(buf, 48) * 1e-5;
 
-        accN = 1e-4 * getles32(buf, 36);
-        accE = 1e-4 * getles32(buf, 40);
-        accD = 1e-4 * getles32(buf, 44);
-        accL = 1e-4 * getles32(buf, 48);
-        accH = 1e-4 * getles32(buf, 52);
-        mask |= NED_SET;
+    } else {
+        gps_clear_ned(NED1);
     }
+    // buf[28] reserved
+    // buf[52] reserved
+    mask |= NED_SET;
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
-             "UBX: NAV-DAHEADING: version %d iTOW %lld flags x%x"
+             "UBX: NAV-DAHEADING: version %d iTOW %lld flags x%x(%s)"
              " relPos N %.4f E %.4f D %.4f L %.4f D %.4f"
              " acc N %.4f E %.4f D %.4f L %.4f H %.4f\n",
              version,
              (long long)session->driver.ubx.iTOW,
              flags,
-             session->newdata.NED.relPosN,
-             session->newdata.NED.relPosE,
-             session->newdata.NED.relPosD,
-             session->newdata.NED.relPosL,
-             session->newdata.NED.relPosH,
-             accN, accE, accD, accL, accH);
+             flags2str(flags, fnav_daheading_flags, buf2, sizeof(buf2)),
+             NED1->relPosN,
+             NED1->relPosE,
+             NED1->relPosD,
+             NED1->relPosL,
+             NED1->relPosH,
+             NED1->accN,
+             NED1->accE,
+             NED1->accD,
+             NED1->accL,
+             NED1->accH);
 
     return mask;
 }
@@ -3604,6 +3643,7 @@ static gps_mask_t ubx_msg_nav_relposned(struct gps_device_t *session,
     int version;
     unsigned flags;
     double accN = NAN, accE = NAN, accD = NAN, accL = NAN, accH = NAN;
+    char buf2[80];
     gps_mask_t mask = 0;
 
     if (40 > data_len) {
@@ -3671,19 +3711,19 @@ static gps_mask_t ubx_msg_nav_relposned(struct gps_device_t *session,
                 session->newdata.NED.relPosH = 1e-5 * getles32(buf, 24);
             }
             mask |= NED_SET;
-            // FIXME: RTK flags?
         }
     }
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
              "UBX: NAV-RELPOSNED: version %d iTOW=%lld refStationId %u "
-             "flags x%x\n"
+             "flags x%x(%s)\n"
              "UBX: NAV-RELPOSNED: relPos N=%.4f E=%.4f D=%.4f L=%.4f H=%a.5f\n"
              "UBX: NAV-RELPOSNED: acc N=%.4f E=%.4f D=%.4f L=%.4f H=%.4f\n",
              version,
              (long long)session->driver.ubx.iTOW,
              session->newdata.dgps_station,
              flags,
+             flags2str(flags, fnav_relposned_flags, buf2, sizeof(buf2)),
              session->newdata.NED.relPosN,
              session->newdata.NED.relPosE,
              session->newdata.NED.relPosD,
@@ -5647,6 +5687,7 @@ static gps_mask_t ubx_parse(struct gps_device_t *session, unsigned char *buf,
         mask = ubx_msg_nav_clock(session, &buf[UBX_PREFIX_LEN], data_len);
         break;
     case UBX_NAV_DAHEADING:
+        min_protver = 57;
         mask = ubx_msg_nav_daheading(session, &buf[UBX_PREFIX_LEN], data_len);
         break;
     case UBX_NAV_DGPS:

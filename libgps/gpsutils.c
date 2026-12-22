@@ -622,6 +622,29 @@ static void gps_clear_base(struct baseline_t *base)
 }
 
 // stuff a fix structure with recognizable out-of-band values
+void gps_clear_ned(ned_t *ned)
+{
+    static ned_t ned_clear = {
+        .relStatus = STATUS_UNK,
+        .accN = NAN,
+        .accE = NAN,
+        .accD = NAN,
+        .accL = NAN,
+        .accH = NAN,
+        .relPosN = NAN,
+        .relPosE = NAN,
+        .relPosD = NAN,
+        .relPosL = NAN,
+        .relPosH = NAN,
+        .velN = NAN,
+        .velE = NAN,
+        .velD = NAN,
+        .relRatio = NAN,
+    };
+    *ned = ned_clear;
+}
+
+// stuff a fix structure with recognizable out-of-band values
 void gps_clear_fix(struct gps_fix_t *fixp)
 {
     memset(fixp, 0, sizeof(struct gps_fix_t));
@@ -659,12 +682,8 @@ void gps_clear_fix(struct gps_fix_t *fixp)
     fixp->errEllipseOrient = NAN;
     fixp->errEllipseMajor = NAN;
     fixp->errEllipseMinor = NAN;
-    fixp->NED.relPosN = NAN;
-    fixp->NED.relPosE = NAN;
-    fixp->NED.relPosD = NAN;
-    fixp->NED.velN = NAN;
-    fixp->NED.velE = NAN;
-    fixp->NED.velD = NAN;
+    gps_clear_ned(&fixp->NED);
+    gps_clear_ned(&fixp->NED1);
     fixp->geoid_sep = NAN;
     fixp->dgps_age = NAN;
     fixp->dgps_station = -1;
@@ -864,19 +883,40 @@ void gps_merge_fix(struct gps_fix_t *to,
         to->errEllipseMinor = from->errEllipseMinor;
     }
     if (0 != (transfer & NED_SET)) {
-        to->NED.relPosN = from->NED.relPosN;
-        to->NED.relPosE = from->NED.relPosE;
-        to->NED.relPosD = from->NED.relPosD;
-        if ((0 != isfinite(from->NED.relPosH)) &&
-            (0 != isfinite(from->NED.relPosL))) {
-            to->NED.relPosH = from->NED.relPosH;
-            to->NED.relPosL = from->NED.relPosL;
+        if (0 != isfinite(from->NED.relPosN)) {
+            // assume all or none
+            to->NED.relPosN = from->NED.relPosN;
+            to->NED.relPosE = from->NED.relPosE;
+            to->NED.relPosD = from->NED.relPosD;
+            to->NED.relPosD = from->NED.relPosL;
+            if (0 != isfinite(from->NED.relPosH)) {
+                to->NED.relPosH = from->NED.relPosH;
+            }
+        }
+        if (0 != isfinite(from->NED1.relPosN)) {
+            // assume all or none
+            to->NED1.relPosN = from->NED1.relPosN;
+            to->NED1.relPosE = from->NED1.relPosE;
+            to->NED1.relPosD = from->NED1.relPosD;
+            to->NED1.relPosL = from->NED1.relPosL;
+            if (0 != isfinite(from->NED1.relPosH)) {
+                to->NED1.relPosH = from->NED1.relPosH;
+            }
         }
     }
     if (0 != (transfer & VNED_SET)) {
-        to->NED.velN = from->NED.velN;
-        to->NED.velE = from->NED.velE;
-        to->NED.velD = from->NED.velD;
+        if (0 != isfinite(from->NED.velN)) {
+            // assume all or none
+            to->NED.velN = from->NED.velN;
+            to->NED.velE = from->NED.velE;
+            to->NED.velD = from->NED.velD;
+        }
+        if (0 != isfinite(from->NED1.velN)) {
+            // assume all or none
+            to->NED1.velN = from->NED1.velN;
+            to->NED1.velE = from->NED1.velE;
+            to->NED1.velD = from->NED1.velD;
+        }
     }
     if ('\0' != from->datum[0]) {
         strlcpy(to->datum, from->datum, sizeof(to->datum));

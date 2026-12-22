@@ -126,6 +126,7 @@ extern "C" {
  * 17    Release 3.28
  * 17.1  3.28.1~dev
  *       Move hex2bin() here, and rename to hex2byte()
+ *       add ned_t, gps_clear_ned().
  */
 
 // API version should match in SConscript
@@ -218,7 +219,7 @@ typedef struct timespec timespec_t;     // Unix time as sec, nsec
  */
 struct baseline_t {
     /* status, aka mode, valid values:
-     * STATUS_UNK, STATUS_RTK_FIX, STATUS_RTK_FLT
+     * STATUS_UNK, STATUS_GPS,  STATUS_DGPS,  STATUS_RTK_FIX, STATUS_RTK_FLT
      */
     int status;
     double east;        // East projection of baseline, meters
@@ -228,6 +229,21 @@ struct baseline_t {
     double course;      // course, degrees
     double ratio;       // RTK AR Ratio
 };
+
+// Place for NED data.  Why is this not baseline_t??
+typedef struct {
+    /* status, aka mode, valid values:
+     * STATUS_UNK, STATUS_GPS,  STATUS_DGPS,  STATUS_RTK_FIX, STATUS_RTK_FLT
+     */
+    int relStatus;
+    // NED data, all data in meters, meters/second and degrees, or NaN
+    double accN, accE, accD;            // NED accuracies
+    double accL, accH;                  // Lenght and Heading accuracies
+    double relPosN, relPosE, relPosD;   // NED relative positions
+    double relPosL, relPosH;            // relative length and heading
+    double velN, velE, velD;            // NED velocities
+    double relRatio;       // RTK AR Ratio
+} ned_t;
 
 /* GPS error estimates are all over the map, and often unspecified.
  * try for 1-sigma if we can... */
@@ -326,12 +342,8 @@ struct gps_fix_t {
         double vx, vy, vz;      // ECEF x, y, z velocity
         double vAcc;            // Velocity Accuracy Estimate, probably SEP
     } ecef;
-    // NED data, all data in meters, and meters/second, or NaN
-    struct {
-        double relPosN, relPosE, relPosD;   // NED relative positions
-        double relPosL, relPosH;            // relative length and heading
-        double velN, velE, velD;            // NED velocities
-    } NED;
+    ned_t NED;                  // NED from base to rover
+    ned_t NED1;                 // NED from rover1 to rover2
     char datum[40];             // map datum
     // DGPS stuff, often from xxGGA, or xxGNS
     // SiRF II is %.1f, Skytraq is %,4fm others seem to be int
@@ -3075,6 +3087,7 @@ extern void gps_clear_fix(struct gps_fix_t *);
 extern void gps_clear_gst( struct gst_t *);
 extern void gps_clear_log(struct gps_log_t *);
 extern void gps_merge_fix(struct gps_fix_t *, gps_mask_t, struct gps_fix_t *);
+extern void gps_clear_ned(ned_t *);
 extern void gps_enable_debug(int, FILE *);
 extern const char *gps_maskdump(gps_mask_t);
 

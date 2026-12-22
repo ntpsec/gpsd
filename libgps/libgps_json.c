@@ -130,6 +130,16 @@ static int json_tpv_read(const char *buf, struct gps_data_t *gpsdata,
                                  .dflt.real = NAN},
         {"mode",   t_integer, .addr.integer = &gpsdata->fix.mode,
                                  .dflt.integer = MODE_NOT_SEEN},
+        {"rel1D", t_real,  .addr.real = &gpsdata->fix.NED1.relPosD,
+                                 .dflt.real = NAN},
+        {"rel1E", t_real,  .addr.real = &gpsdata->fix.NED1.relPosE,
+                                 .dflt.real = NAN},
+        {"rel1N", t_real,  .addr.real = &gpsdata->fix.NED1.relPosN,
+                                 .dflt.real = NAN},
+        {"rel1H", t_real,  .addr.real = &gpsdata->fix.NED1.relPosH,
+                                 .dflt.real = NAN},
+        {"rel1L", t_real,  .addr.real = &gpsdata->fix.NED1.relPosL,
+                                 .dflt.real = NAN},
         {"relD", t_real,  .addr.real = &gpsdata->fix.NED.relPosD,
                                  .dflt.real = NAN},
         {"relE", t_real,  .addr.real = &gpsdata->fix.NED.relPosE,
@@ -152,6 +162,12 @@ static int json_tpv_read(const char *buf, struct gps_data_t *gpsdata,
                                  .dflt.real = NAN},
         {"status", t_integer, .addr.integer = &gpsdata->fix.status,
                                  .dflt.integer = STATUS_UNK},
+        {"vel1D", t_real,  .addr.real = &gpsdata->fix.NED1.velD,
+                                 .dflt.real = NAN},
+        {"vel1E", t_real,  .addr.real = &gpsdata->fix.NED1.velE,
+                                 .dflt.real = NAN},
+        {"vel1N", t_real,  .addr.real = &gpsdata->fix.NED1.velN,
+                                 .dflt.real = NAN},
         {"velD", t_real,  .addr.real = &gpsdata->fix.NED.velD,
                                  .dflt.real = NAN},
         {"velE", t_real,  .addr.real = &gpsdata->fix.NED.velE,
@@ -886,11 +902,16 @@ int libgps_json_unpack(const char *buf,
             0 != isfinite(gpsdata->fix.NED.relPosE) ||
             0 != isfinite(gpsdata->fix.NED.relPosD) ||
             0 != isfinite(gpsdata->fix.NED.relPosH) ||
-            0 != isfinite(gpsdata->fix.NED.relPosL) ||
-            0 != isfinite(gpsdata->fix.NED.velN) ||
-            0 != isfinite(gpsdata->fix.NED.velE) ||
-            0 != isfinite(gpsdata->fix.NED.velD)) {
+            0 != isfinite(gpsdata->fix.NED.relPosL)) {
             gpsdata->set |= NED_SET;
+        }
+        if (0 != isfinite(gpsdata->fix.NED.velN) ||
+            0 != isfinite(gpsdata->fix.NED.velE) ||
+            0 != isfinite(gpsdata->fix.NED.velD) ||
+            0 != isfinite(gpsdata->fix.NED1.velN) ||
+            0 != isfinite(gpsdata->fix.NED1.velE) ||
+            0 != isfinite(gpsdata->fix.NED1.velD)) {
+            gpsdata->set |= VNED_SET;
         }
         if ((0 != isfinite(gpsdata->fix.ecef.x)) &&
             (0 != isfinite(gpsdata->fix.ecef.y)) &&

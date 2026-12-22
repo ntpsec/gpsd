@@ -439,6 +439,40 @@ void json_tpv_dump(const gps_mask_t changed, struct gps_device_t *session,
                                 fix_zero(gpsdata->fix.NED.velD, 0.0005));
                 }
             }
+            // NED1
+            if (0 != isfinite(gpsdata->fix.NED1.relPosN) &&
+                0 != isfinite(gpsdata->fix.NED1.relPosE)) {
+                // 2D fix needs rel1N and rel1E
+                str_appendf(reply, replylen, ",\"rel1N\":%.3f,\"rel1E\":%.3f",
+                            gpsdata->fix.NED1.relPosN,
+                            gpsdata->fix.NED1.relPosE);
+                if (0 != isfinite(gpsdata->fix.NED1.relPosD)) {
+                    // 3D fix add relD
+                    str_appendf(reply, replylen, ",\"rel1D\":%.3f",
+                                gpsdata->fix.NED1.relPosD);
+                }
+                if (0 != isfinite(gpsdata->fix.NED1.relPosH) &&
+                    0 != isfinite(gpsdata->fix.NED1.relPosL)) {
+                    // 2D fix needs relN and relE
+                    str_appendf(reply, replylen,
+                                ",\"rel1H\":%.3f,\"rel1L\":%.3f",
+                                gpsdata->fix.NED1.relPosH,
+                                gpsdata->fix.NED1.relPosL);
+                }
+            }
+            if (0 != isfinite(gpsdata->fix.NED1.velN) &&
+                0 != isfinite(gpsdata->fix.NED1.velE)) {
+                // 2D fix needs velN and velE
+                str_appendf(reply, replylen,
+                            ",\"vel1N\":%.3f,\"vel1E\":%.3f",
+                            fix_zero(gpsdata->fix.NED1.velN, 0.0005),
+                            fix_zero(gpsdata->fix.NED1.velE, 0.0005));
+                if (0 != isfinite(gpsdata->fix.NED1.velD)) {
+                    // 3D fix add vel1D
+                    str_appendf(reply, replylen, ",\"vel1D\":%.3f",
+                                fix_zero(gpsdata->fix.NED1.velD, 0.0005));
+                }
+            }
             if (0 != isfinite(gpsdata->fix.geoid_sep)) {
                 str_appendf(reply, replylen, ",\"geoidSep\":%.3f",
                             gpsdata->fix.geoid_sep);
