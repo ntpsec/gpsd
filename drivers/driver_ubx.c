@@ -271,18 +271,6 @@ static const struct flist_t fnav_pvt_flags[] = {
     {0, 0, NULL},
 };
 
-// UBX-NAV-DAHEADING flags
-static const struct flist_t fnav_daheading_flags[] = {
-    {1, 1, "gnssFixOK"},
-    {2, 2, "diffSoln"},
-    {4, 4, "relPosValid"},
-    {0x00, 0x18, "no carrierPhase"},
-    {0x08, 0x18, "carrierPhase float"},
-    {0x10, 0x18, "carrierPhase fixed"},
-    {0x18, 0x18, "carrierPhase unk?"},
-    {0, 0, NULL},
-};
-
 // UBX-NAV-PVT flags2
 static const struct flist_t fpvt_flags2[] = {
     {0x20, 0x20, "confirmedAvai"},   // protver 19+
@@ -311,23 +299,6 @@ static const int pvt_dgps_age[] = {
     -1, 1, 2, 5, 10,
     15, 20, 30, 45, 60,
     90, 120, 240
-};
-
-// UBX-NAV-RELPOSNED flags
-static const struct flist_t fnav_relposned_flags[] = {
-    {1, 1, "gnssFixOK"},
-    {2, 2, "diffSoln"},
-    {4, 4, "relPosValid"},
-    {0x00, 0x18, "no carrierPhase"},
-    {0x08, 0x18, "carrierPhase float"},
-    {0x10, 0x18, "carrierPhase fixed"},
-    {0x18, 0x18, "carrierPhase unk?"},
-    {0x20, 0x20, "isMoving"},
-    {0x40, 0x40, "relPosMiss"},
-    {0x80, 0x80, "relObsMiss"},
-    {0x100, 0x100, "relPosValid"},
-    {0x200, 0x200, "relPosNormalized"},
-    {0, 0, NULL},
 };
 
 // UBX-NAV-SAT flags
@@ -2762,6 +2733,18 @@ static gps_mask_t ubx_msg_nav_clock(struct gps_device_t *session,
     return 0;
 }
 
+// UBX-NAV-DAHEADING flags
+static const struct flist_t fnav_daheading_flags[] = {
+    {1, 1, "gnssFixOK"},
+    {2, 2, "diffSoln"},
+    {4, 4, "relPosValid"},
+    {0x00, 0x18, "no carrierPhase"},
+    {0x08, 0x18, "carrierPhase float"},
+    {0x10, 0x18, "carrierPhase fixed"},
+    {0x18, 0x18, "carrierPhase unk?"},
+    {0, 0, NULL},
+};
+
 /**
  * UBX-NAV-DAHEADING, Class 1, ID x45
  * ZED-X20D, protver 57+
@@ -2796,6 +2779,19 @@ static gps_mask_t ubx_msg_nav_daheading(struct gps_device_t *session,
         return mask;
     }
 
+    if (4 != (4 & flags)) {
+        NED1->relStatus = STATUS_UNK;
+    } else if (0x10 == (0x18 & flags)) {
+        NED1->relStatus = STATUS_RTK_FIX;
+    } else if (0x08 == (0x18 & flags)) {
+        NED1->relStatus = STATUS_RTK_FLT;
+    } else if (2 == (2 & flags)) {
+        NED1->relStatus = STATUS_DGPS;
+    } else if (1 == (1 & flags)) {
+        NED1->relStatus = STATUS_GPS;
+    } else {
+        NED1->relStatus = STATUS_UNK;
+    }
     if (4 & flags) {
         // rePosValid
         NED1->relPosN = getles32(buf, 8) * 1e-3;
@@ -2821,12 +2817,14 @@ static gps_mask_t ubx_msg_nav_daheading(struct gps_device_t *session,
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
              "UBX: NAV-DAHEADING: version %d iTOW %lld flags x%x(%s)"
+             " status %u "
              " relPos N %.4f E %.4f D %.4f L %.4f D %.4f"
              " acc N %.4f E %.4f D %.4f L %.4f H %.4f\n",
              version,
              (long long)session->driver.ubx.iTOW,
              flags,
-             flags2str(flags, fnav_daheading_flags, buf2, sizeof(buf2)),
+             flags2str (flags, fnav_daheading_flags, buf2, sizeof(buf2)),
+             NED1->relStatus,
              NED1->relPosN,
              NED1->relPosE,
              NED1->relPosD,
@@ -3631,20 +3629,42 @@ static gps_mask_t ubx_msg_nav_pvt(struct gps_device_t *session,
     return mask;
 }
 
+// UBX-NAV-RELPOSNED flags
+static const struct flist_t fnav_relposned_flags[] = {
+    {1, 1, "gnssFixOK"},
+    {2, 2, "diffSoln"},
+    {4, 4, "relPosValid"},
+    {0x00, 0x18, "no carrierPhase"},
+    {0x08, 0x18, "carrierPhase float"},
+    {0x10, 0x18, "carrierPhase fixed"},
+    {0x18, 0x18, "carrierPhase unk?"},
+    {0x20, 0x20, "isMoving"},
+    {0x40, 0x40, "relPosMiss"},
+    {0x80, 0x80, "relObsMiss"},
+    {0x100, 0x100, "relPosValid"},
+    {0x200, 0x200, "relPosNormalized"},
+    {0, 0, NULL},
+};
+
 /**
  * High Precision Relative Positioning Information in NED frame
  * UBX-NAV-RELPOSNED, Class 1, ID x3c
- * HP GNSS only, protver 20+
- * Version 1: x20, protVer 50
+ * version 0:
+ *   40 bytes
+ *   u-blox 8, HP GNSS only, protver 20+
+ * version 1:
+ *   64 bytes
+ *   u-blox 9, protVer 27+ 64 bytes
+ *   u-blox x20, protVer 50+
  */
 static gps_mask_t ubx_msg_nav_relposned(struct gps_device_t *session,
                                         unsigned char *buf, size_t data_len)
 {
     int version;
     unsigned flags;
-    double accN = NAN, accE = NAN, accD = NAN, accL = NAN, accH = NAN;
     char buf2[80];
     gps_mask_t mask = 0;
+    ned_t *NED = &session->newdata.NED;
 
     if (40 > data_len) {
         GPSD_LOG(LOG_WARN, &session->context->errout,
@@ -3659,64 +3679,82 @@ static gps_mask_t ubx_msg_nav_relposned(struct gps_device_t *session,
 
     session->newdata.dgps_station = getleu16(buf, 2);          // 0 to 4095
     session->driver.ubx.iTOW = getleu32(buf, 4);
-    if (1 > version) {
+
+    if (0 == version) {
         // version 0
         flags = getleu32(buf, 36);
-        if (1 != (1 & flags)) {
-            // not gnssFixOK
-            GPSD_LOG(LOG_PROG, &session->context->errout,
-                     "UBX: NAV-RELPOSNED:0 no fix");
-            return mask;
+        if (4 != (4 & flags)) {
+            NED->relStatus = STATUS_UNK;
+        } else if (0x10 == (0x18 & flags)) {
+            NED->relStatus = STATUS_RTK_FIX;
+        } else if (0x08 == (0x18 & flags)) {
+            NED->relStatus = STATUS_RTK_FLT;
+        } else if (2 == (2 & flags)) {
+            NED->relStatus = STATUS_DGPS;
+        } else if (1 == (1 & flags)) {
+            NED->relStatus = STATUS_GPS;
+        } else {
+            NED->relStatus = STATUS_UNK;
         }
         if (4 & flags) {
             // rePosValid
-            session->newdata.NED.relPosN = getles32x100s8d(buf, 8, 20, 1e-4);
-            session->newdata.NED.relPosE = getles32x100s8d(buf, 12, 21, 1e-4);
-            session->newdata.NED.relPosD = getles32x100s8d(buf, 16, 22, 1e-4);
+            NED->relPosN = getles32x100s8d(buf, 8, 20, 1e-4);
+            NED->relPosE = getles32x100s8d(buf, 12, 21, 1e-4);
+            NED->relPosD = getles32x100s8d(buf, 16, 22, 1e-4);
 
-            accN = 1e-4 * getles32(buf, 24);
-            accE = 1e-4 * getles32(buf, 28);
-            accD = 1e-4 * getles32(buf, 32);
+            NED->accN = 1e-4 * getles32(buf, 24);
+            NED->accE = 1e-4 * getles32(buf, 28);
+            NED->accD = 1e-4 * getles32(buf, 32);
             mask |= NED_SET;
         }
-    } else {
-        // assume version 1
-        if (64 > data_len) {
+    } else if (1 == version) {
+        if (64 != data_len) {
             GPSD_LOG(LOG_WARN, &session->context->errout,
-                     "UBX: NAV-RELPOSNED:1: runt payload len %zd",
+                     "UBX: NAV-RELPOSNED:1: wrong payload len %zd",
                      data_len);
             return mask;
         }
         flags = getleu32(buf, 60);
-        if (1 != (1 & flags)) {
-            // not gnssFixOK
-            GPSD_LOG(LOG_PROG, &session->context->errout,
-                     "UBX: NAV-RELPOSNED:1 no fix");
-            return mask;
+        if (4 != (4 & flags)) {
+            NED->relStatus = STATUS_UNK;
+        } else if (0x10 == (0x18 & flags)) {
+            NED->relStatus = STATUS_RTK_FIX;
+        } else if (0x08 == (0x18 & flags)) {
+            NED->relStatus = STATUS_RTK_FLT;
+        } else if (2 == (2 & flags)) {
+            NED->relStatus = STATUS_DGPS;
+        } else if (1 == (1 & flags)) {
+            NED->relStatus = STATUS_GPS;
+        } else {
+            NED->relStatus = STATUS_UNK;
         }
         if (4 & flags) {
             // rePosValid
-            session->newdata.NED.relPosN = getles32x100s8d(buf, 8, 32, 1e-4);
-            session->newdata.NED.relPosE = getles32x100s8d(buf, 12, 33, 1e-4);
-            session->newdata.NED.relPosD = getles32x100s8d(buf, 16, 34, 1e-4);
-            session->newdata.NED.relPosL = getles32x100s8d(buf, 20, 35, 1e-4);
+            NED->relPosN = getles32x100s8d(buf, 8, 32, 1e-4);
+            NED->relPosE = getles32x100s8d(buf, 12, 33, 1e-4);
+            NED->relPosD = getles32x100s8d(buf, 16, 34, 1e-4);
+            NED->relPosL = getles32x100s8d(buf, 20, 35, 1e-4);
 
-            accN = 1e-4 * getles32(buf, 36);
-            accE = 1e-4 * getles32(buf, 40);
-            accD = 1e-4 * getles32(buf, 44);
-            accL = 1e-4 * getles32(buf, 48);
-            accH = 1e-4 * getles32(buf, 52);
+            NED->accN = 1e-4 * getles32(buf, 36);
+            NED->accE = 1e-4 * getles32(buf, 40);
+            NED->accD = 1e-4 * getles32(buf, 44);
+            NED->accL = 1e-4 * getles32(buf, 48);
+            NED->accH = 1e-4 * getles32(buf, 52);
             if (0x100 & flags) {
                 // relPosHeadingValid
-                session->newdata.NED.relPosH = 1e-5 * getles32(buf, 24);
+                NED->relPosH = 1e-5 * getles32(buf, 24);
             }
             mask |= NED_SET;
         }
+    } else {
+        GPSD_LOG(LOG_WARN, &session->context->errout,
+                 "UBX: NAV-RELPOSNED unknown version %d\n", version);
+        return ONLINE_SET;
     }
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
              "UBX: NAV-RELPOSNED: version %d iTOW=%lld refStationId %u "
-             "flags x%x(%s)\n"
+             "flags x%x(%s) status %u\n"
              "UBX: NAV-RELPOSNED: relPos N=%.4f E=%.4f D=%.4f L=%.4f H=%a.5f\n"
              "UBX: NAV-RELPOSNED: acc N=%.4f E=%.4f D=%.4f L=%.4f H=%.4f\n",
              version,
@@ -3724,17 +3762,18 @@ static gps_mask_t ubx_msg_nav_relposned(struct gps_device_t *session,
              session->newdata.dgps_station,
              flags,
              flags2str(flags, fnav_relposned_flags, buf2, sizeof(buf2)),
-             session->newdata.NED.relPosN,
-             session->newdata.NED.relPosE,
-             session->newdata.NED.relPosD,
-             session->newdata.NED.relPosL,
-             session->newdata.NED.relPosH,
-             accN, accE, accD, accL, accH);
+             NED->relStatus,
+             NED->relPosN,
+             NED->relPosE,
+             NED->relPosD,
+             NED->relPosL,
+             NED->relPosH,
+             NED->accN,
+             NED->accE,
+             NED->accD,
+             NED->accL,
+             NED->accH);
 
-    if (5 != (flags & 5)) {
-        // gnssFixOK or relPosValid are false, no fix
-        return 0;
-    }
     return mask;
 }
 

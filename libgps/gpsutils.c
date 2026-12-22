@@ -885,16 +885,25 @@ void gps_merge_fix(struct gps_fix_t *to,
     if (0 != (transfer & NED_SET)) {
         if (0 != isfinite(from->NED.relPosN)) {
             // assume all or none
+            // Maybe use relStatus to decide to copy?
+            to->NED.relStatus = from->NED.relStatus;
             to->NED.relPosN = from->NED.relPosN;
             to->NED.relPosE = from->NED.relPosE;
             to->NED.relPosD = from->NED.relPosD;
-            to->NED.relPosD = from->NED.relPosL;
+            to->NED.relPosL = from->NED.relPosL;
             if (0 != isfinite(from->NED.relPosH)) {
                 to->NED.relPosH = from->NED.relPosH;
             }
+            to->NED.accN = from->NED.accN;
+            to->NED.accE = from->NED.accE;
+            to->NED.accD = from->NED.accD;
+            to->NED.accL = from->NED.accL;
+            to->NED.accH = from->NED.accH;
         }
         if (0 != isfinite(from->NED1.relPosN)) {
             // assume all or none
+            // Maybe use relStatus to decide to copy?
+            to->NED1.relStatus = from->NED1.relStatus;
             to->NED1.relPosN = from->NED1.relPosN;
             to->NED1.relPosE = from->NED1.relPosE;
             to->NED1.relPosD = from->NED1.relPosD;
@@ -902,6 +911,11 @@ void gps_merge_fix(struct gps_fix_t *to,
             if (0 != isfinite(from->NED1.relPosH)) {
                 to->NED1.relPosH = from->NED1.relPosH;
             }
+            to->NED1.accN = from->NED1.accN;
+            to->NED1.accE = from->NED1.accE;
+            to->NED1.accD = from->NED1.accD;
+            to->NED1.accL = from->NED1.accL;
+            to->NED1.accH = from->NED1.accH;
         }
     }
     if (0 != (transfer & VNED_SET)) {

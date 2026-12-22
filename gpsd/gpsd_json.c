@@ -406,6 +406,10 @@ void json_tpv_dump(const gps_mask_t changed, struct gps_device_t *session,
                             gpsdata->fix.errEllipseMinor);
             }
             // NED is in meters, so %.3f is millimeter resolution
+            if (STATUS_UNK != gpsdata->fix.NED.relStatus) {
+                str_appendf(reply, replylen, ",\"relStatus\":%u",
+                            gpsdata->fix.NED.relStatus);
+            }
             if (0 != isfinite(gpsdata->fix.NED.relPosN) &&
                 0 != isfinite(gpsdata->fix.NED.relPosE)) {
                 // 2D fix needs relN and relE
@@ -425,6 +429,16 @@ void json_tpv_dump(const gps_mask_t changed, struct gps_device_t *session,
                                 gpsdata->fix.NED.relPosH,
                                 gpsdata->fix.NED.relPosL);
                 }
+                f_appendf(reply, replylen, ",\"accN\":%.3f",
+                          gpsdata->fix.NED.accN);
+                f_appendf(reply, replylen, ",\"accE\":%.3f",
+                          gpsdata->fix.NED.accE);
+                f_appendf(reply, replylen, ",\"accD\":%.3f",
+                          gpsdata->fix.NED.accD);
+                f_appendf(reply, replylen, ",\"accL\":%.3f",
+                          gpsdata->fix.NED.accL);
+                f_appendf(reply, replylen, ",\"accH\":%.3f",
+                          gpsdata->fix.NED.accH);
             }
             if (0 != isfinite(gpsdata->fix.NED.velN) &&
                 0 != isfinite(gpsdata->fix.NED.velE)) {
@@ -440,6 +454,10 @@ void json_tpv_dump(const gps_mask_t changed, struct gps_device_t *session,
                 }
             }
             // NED1
+            if (STATUS_UNK != gpsdata->fix.NED1.relStatus) {
+                str_appendf(reply, replylen, ",\"rel1Status\":%u",
+                            gpsdata->fix.NED1.relStatus);
+            }
             if (0 != isfinite(gpsdata->fix.NED1.relPosN) &&
                 0 != isfinite(gpsdata->fix.NED1.relPosE)) {
                 // 2D fix needs rel1N and rel1E
@@ -459,6 +477,16 @@ void json_tpv_dump(const gps_mask_t changed, struct gps_device_t *session,
                                 gpsdata->fix.NED1.relPosH,
                                 gpsdata->fix.NED1.relPosL);
                 }
+                f_appendf(reply, replylen, ",\"accN\":%.3f",
+                          gpsdata->fix.NED.accN);
+                f_appendf(reply, replylen, ",\"accE\":%.3f",
+                          gpsdata->fix.NED.accE);
+                f_appendf(reply, replylen, ",\"accD\":%.3f",
+                          gpsdata->fix.NED.accD);
+                f_appendf(reply, replylen, ",\"accL\":%.3f",
+                          gpsdata->fix.NED.accL);
+                f_appendf(reply, replylen, ",\"accH\":%.3f",
+                          gpsdata->fix.NED.accH);
             }
             if (0 != isfinite(gpsdata->fix.NED1.velN) &&
                 0 != isfinite(gpsdata->fix.NED1.velE)) {
