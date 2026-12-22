@@ -53,7 +53,7 @@ static inline void str_rstrip_char(char *str, char ch)
  */
 static inline void memset_volatile(volatile void *dest, char c, size_t count)
 {
-    volatile char *ptr = (volatile char*)dest;
+    volatile char *ptr = (volatile char *)dest;
     while (0 < count--) {
         *ptr++ = c;
     }
