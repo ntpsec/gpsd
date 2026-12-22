@@ -1,27 +1,27 @@
 /****************************************************************************
-
-NAME
-   libgps_json.c - deserialize gpsd data coming from the server
-
-DESCRIPTION
-   This module uses the generic JSON parser to get data from JSON
-representations to libgps structures.
-
-PERMISSIONS
-   Written by Eric S. Raymond, 2009
-   This file is Copyright by the GPSD project
-   SPDX-License-Identifier: BSD-2-clause
-
-***************************************************************************/
+ *
+ *  NAME
+ *  libgps_json.c - deserialize gpsd data coming from the server
+ *
+ *  DESCRIPTION
+ *  This module uses the generic JSON parser to get data from JSON
+ *  representations to libgps structures.
+ *
+ *  PERMISSIONS
+ *  Written by Eric S. Raymond, 2009
+ *  This file is Copyright by the GPSD project
+ *  SPDX-License-Identifier: BSD-2-clause
+ *
+ ***************************************************************************/
 
 /* isfinite() needs _POSIX_C_SOURCE >= 200112L
  * isnan(+Inf) is false, isfinite(+Inf) is false
  * use isfinite() to make sure a float or double is valid
  */
 
-#include "../include/gpsd_config.h"   // must be before all includes
+#include "../include/gpsd_config.h" // must be before all includes
 
-#include <assert.h>                  // for assert()  :-(
+#include <assert.h>                 // for assert()  :-(
 #include <math.h>
 #include <stdbool.h>
 #include <stddef.h>
@@ -501,7 +501,8 @@ static int json_att_read(const char *buf, struct gps_data_t *gpsdata,
          .dflt.real = NAN},
         {"temp",      t_real,      .addr.real = &datap->temp,
          .dflt.real = NAN},
-        {"time",      t_time,      .addr.ts = &datap->mtime, .dflt.ts = {0, 0}},
+        {"time",      t_time,      .addr.ts = &datap->mtime,
+         .dflt.ts = {0, 0}},
         {"timeTag",   t_ulongint,  .addr.ulongint = &datap->timeTag,
          .dflt.ulongint = 0},
         {"yaw_st",    t_character, .addr.character = &datap->yaw_st},
@@ -569,7 +570,8 @@ static int json_imu_read(const char *buf, struct gps_data_t *gpsdata,
          .dflt.real = NAN},
         {"temp",      t_real,      .addr.real = &datap->temp,
          .dflt.real = NAN},
-        {"time",      t_time,      .addr.ts = &datap->mtime, .dflt.ts = {0, 0}},
+        {"time",      t_time,      .addr.ts = &datap->mtime,
+         .dflt.ts = {0, 0}},
         {"timeTag",   t_ulongint,  .addr.ulongint = &datap->timeTag,
          .dflt.ulongint = 0},
         {"yaw_st",    t_character, .addr.character = &datap->yaw_st},
@@ -624,9 +626,11 @@ static int json_devicelist_read(const char *buf, struct gps_data_t *gpsdata,
     };
     const struct json_attr_t json_attrs_devices[] = {
         {"class", t_check,.dflt.check = "DEVICES"},
-        {"devices", t_array, STRUCTARRAY(gpsdata->devices.list,
-                                         json_attrs_subdevices,
-                                         &gpsdata->devices.ndevices)},
+        {
+            "devices", t_array, STRUCTARRAY(gpsdata->devices.list,
+                                            json_attrs_subdevices,
+                                            &gpsdata->devices.ndevices)
+        },
         // ignore unknown keys, for cross-version compatibility
         {"", t_ignore},
         {NULL},
@@ -692,14 +696,15 @@ static int json_error_read(const char *buf, struct gps_data_t *gpsdata,
 
     memset(&gpsdata->error, 0, sizeof(gpsdata->error));
     status = json_read_object(buf, json_attrs_error, endptr);
-    if (status != 0)
+    if (status != 0) {
         return status;
+    }
 
     return status;
 }
 
 int json_toff_read(const char *buf, struct gps_data_t *gpsdata,
-                           const char **endptr)
+                   const char **endptr)
 {
     int real_sec = 0, real_nsec = 0, clock_sec = 0, clock_nsec = 0;
     const struct json_attr_t json_attrs_toff[] = {
@@ -728,8 +733,9 @@ int json_toff_read(const char *buf, struct gps_data_t *gpsdata,
     gpsdata->toff.real.tv_nsec = (long)real_nsec;
     gpsdata->toff.clock.tv_sec = (time_t)clock_sec;
     gpsdata->toff.clock.tv_nsec = (long)clock_nsec;
-    if (status != 0)
+    if (status != 0) {
         return status;
+    }
 
     return status;
 }
@@ -737,7 +743,8 @@ int json_toff_read(const char *buf, struct gps_data_t *gpsdata,
 int json_pps_read(const char *buf, struct gps_data_t *gpsdata,
                   const char **endptr)
 {
-    int real_sec = 0, real_nsec = 0, clock_sec = 0, clock_nsec = 0, precision=0;
+    int real_sec = 0, real_nsec = 0, clock_sec = 0, clock_nsec = 0;
+    int precision = 0;
     int qErr = 0;
 
     const struct json_attr_t json_attrs_pps[] = {
@@ -963,8 +970,9 @@ int libgps_json_unpack(const char *buf,
     }
     if (str_starts_with(classtag, "\"class\":\"DEVICE\"")) {
         status = json_device_read(buf, &gpsdata->dev, end);
-        if (PASS(status))
+        if (PASS(status)) {
             gpsdata->set |= DEVICE_SET;
+        }
         return FILTER(status);
     }
     if (str_starts_with(classtag, "\"class\":\"WATCH\"")) {
@@ -977,7 +985,7 @@ int libgps_json_unpack(const char *buf,
     }
     if (str_starts_with(classtag, "\"class\":\"VERSION\"")) {
         status = json_version_read(buf, gpsdata, end);
-        if (status ==  0) {
+        if (status == 0) {
             gpsdata->set &= ~UNION_SET;
             gpsdata->set |= VERSION_SET;
         }
@@ -1004,16 +1012,17 @@ int libgps_json_unpack(const char *buf,
         return FILTER(status);
     }
 #ifdef AIVDM_ENABLE
-    if (str_starts_with(classtag, "\"class\":\"AIS\"")) {
-        status = json_ais_read(buf,
-                               gpsdata->dev.path, sizeof(gpsdata->dev.path),
-                               &gpsdata->ais, end);
-        if (PASS(status)) {
-            gpsdata->set &= ~UNION_SET;
-            gpsdata->set |= AIS_SET;
+        if (str_starts_with(classtag, "\"class\":\"AIS\"")) {
+            status = json_ais_read(buf,
+                                   gpsdata->dev.path,
+                                   sizeof(gpsdata->dev.path),
+                                   &gpsdata->ais, end);
+            if (PASS(status)) {
+                gpsdata->set &= ~UNION_SET;
+                gpsdata->set |= AIS_SET;
+            }
+            return FILTER(status);
         }
-        return FILTER(status);
-    }
 #endif  // AIVDM_ENABLE
     if (str_starts_with(classtag, "\"class\":\"ERROR\"")) {
         status = json_error_read(buf, gpsdata, end);
@@ -1058,7 +1067,5 @@ int libgps_json_unpack(const char *buf,
     // else, unknown class type
     return -1;
 }
-
-
 
 // vim: set expandtab shiftwidth=4
