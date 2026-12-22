@@ -709,13 +709,19 @@ void json_device_dump(const struct gps_device_t *device,
             if (0 < gpsd_serial_isatty(device) &&
                 0 != (speed = gpsd_get_speed(device))) {
 
-                str_appendf(reply, replylen,
-                            ",\"native\":%d,\"bps\":%d,\"parity\":\"%c\","
-                            "\"stopbits\":%u,\"cycle\":%lld.%02ld",
-                            device->gpsdata.dev.driver_mode,
-                            (int)speed,
-                            device->gpsdata.dev.parity,
-                            device->gpsdata.dev.stopbits,
+                str_appendf(reply, replylen, ",\"native\":%d",
+                            device->gpsdata.dev.driver_mode);
+                // tty without speed, speed and framing are meaningless
+                if (FIXED_SPEED_NONE !=
+                    device->context->fixed_port_speed) {
+                    str_appendf(reply, replylen,
+                                ",\"bps\":%d,\"parity\":\"%c\","
+                                "\"stopbits\":%u",
+                                (int)speed,
+                                device->gpsdata.dev.parity,
+                                device->gpsdata.dev.stopbits);
+                }
+                str_appendf(reply, replylen, ",\"cycle\":%lld.%02ld",
                             (long long)device->gpsdata.dev.cycle.tv_sec,
                             device->gpsdata.dev.cycle.tv_nsec / 10000000);
             }
