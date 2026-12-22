@@ -30,6 +30,14 @@ static inline void str_appendf(char *str, size_t alloc_size,
     va_end(ap);
 }
 
+// if val is finite, append the formated string to s.
+static inline void f_appendf(char *s, size_t slen,
+                              const char *fmt, double val)
+{
+    if (0 != isfinite(val)) {
+        str_appendf(s, slen, fmt, val);
+    }
+}
 
 static inline void str_vappendf(char *str, size_t alloc_size,
                                 const char *format, va_list ap)
