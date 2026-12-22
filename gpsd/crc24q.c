@@ -48,39 +48,42 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#define CRCSEED 0               // could be NZ to detect leading zeros
-#define CRCPOLY 0x1864CFBu      // encodes all info about the polynomial
+#define CRCSEED 0          // could be NZ to detect leading zeros
+#define CRCPOLY 0x1864CFBu // encodes all info about the polynomial
 
-static void crc_init(unsigned int table[256])
-{
-    unsigned i, j;
-    unsigned h;
+    static void crc_init(unsigned int table[256])
+    {
+        unsigned i, j;
+        unsigned h;
 
-    table[0] = CRCSEED;
-    table[1] = h = CRCPOLY;
+        table[0] = CRCSEED;
+        table[1] = h = CRCPOLY;
 
-    for (i = 2; i < 256; i *= 2) {
-        if ((h <<= 1) & 0x1000000)
-            h ^= CRCPOLY;
-        for (j = 0; j < i; j++)
-            table[i + j] = table[j] ^ h;
-    }
-}
-
-int main(int argc, char *argv[])
-{
-    int i;
-
-    crc_init(table);
-
-    for (i = 0; i < 256; i++) {
-        printf("0x%08X, ", table[i]);
-        if ((i % 4) == 3)
-            putchar('\n');
+        for (i = 2; i < 256; i *= 2) {
+            if ((h <<= 1) & 0x1000000) {
+                h ^= CRCPOLY;
+            }
+            for (j = 0; j < i; j++) {
+                table[i + j] = table[j] ^ h;
+            }
+        }
     }
 
-    exit(EXIT_SUCCESS);
-}
+    int main(int argc, char *argv[])
+    {
+        int i;
+
+        crc_init(table);
+
+        for (i = 0; i < 256; i++) {
+            printf("0x%08X, ", table[i]);
+            if ((i % 4) == 3) {
+                putchar('\n');
+            }
+        }
+
+        exit(EXIT_SUCCESS);
+    }
 #endif
 
 static const int unsigned crc24q[256] = {
@@ -173,14 +176,14 @@ unsigned crc24q_hash(const unsigned char *data, int len)
 #define HI(x)   (unsigned char)(((x) >> 16) & 0xff)
 
 #ifdef __UNUSED__
-void crc24q_sign(unsigned char *data, int len)
-{
-    unsigned crc = crc24q_hash(data, len);
+    void crc24q_sign(unsigned char *data, int len)
+    {
+        unsigned crc = crc24q_hash(data, len);
 
-    data[len] = HI(crc);
-    data[len + 1] = MID(crc);
-    data[len + 2] = LO(crc);
-}
+        data[len] = HI(crc);
+        data[len + 1] = MID(crc);
+        data[len + 2] = LO(crc);
+    }
 #endif  // __UNUSED__
 
 // len includes the data to CRC, and the 3 CRC bytes to check with.
