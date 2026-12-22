@@ -1,7 +1,7 @@
 = NMEA Revealed
 Eric S. Raymond <esr@thyrsus.com>
 :author: Eric S. Raymond
-:date: 15 December 2026
+:date: 22 December 2026
 :description: A programmer's guide to NMEA0183, the GPS protocol reporting standard
 :email: <esr@thyrsus.com>
 :keywords: NMEA0183, GPS, standard, protocol
@@ -96,6 +96,8 @@ be transmitted over serial links.
 While newer marine electronics uses this protocol, general-purpose
 GPSes have not adopted it.  Thus we do not attempt to document NMEA
 2000 here; see <<CANBUS>>, <<NMEA2000>>, and <<KEVERSOFT>> instead.
+
+NMEA 2000 is standardized as IEC 61162-3.   No public copy is known.
 
 == NMEA versions
 
@@ -3142,7 +3144,6 @@ Ericsson  - Firmware version and status information
 
 Field Number:
 
-0. $PERC
 1. FWsts
 2. xxyyzz - Status group 1 (6 digits, format XXYYZZ)
 3. xxyyzz - Status group 2 (6 digits, format XXYYZZ)
@@ -3168,7 +3169,6 @@ Ericsson - Averaged Position
  $PERC,GPavp,ddmm.mmmm,a,dddmm.mmmm,a,dddddd,d,a*xx
 ----
 
-0. $PERC
 1. GPavp
 2. Latitude in ddmm.mmmm format.  d is degrees.  m is minutes
 3. Latitude hemisphere (N/S)
@@ -3199,11 +3199,14 @@ Periodic heartbeat and configuration status message for timing modules
  $PERC,GPctr,<direction>,<data>,<f3>,<f4>,<f5>,<f6>,<f7>*XX
 ----
 
-0.  $PERC
 1.  GPctr
 2.  direction - 'R'=Read response, 'V'=Value notification
 3.  data - Configuration data (21 bytes per sentence)
-4-8. Additional config fields
+4.  Undocuemnted config
+5.  Undocuemnted config
+6.  Undocuemnted config
+7.  Undocuemnted config
+8.  Undocuemnted config
 9.  checksum
 
 Example: $PERC,GPctr,R,,,1,,*39
@@ -3217,7 +3220,6 @@ Ericsson - Debug output
 
 Satellite tracking debug and status counter for Ericsson timing modules
 
-0. $PERC
 1. GPdbg
 2. type
 
@@ -3231,15 +3233,22 @@ Type 1: Satellite tracking debug (4 messages per second when enabled)
  $PERC,GPdbg,1,page_count,page_num,sv1,sv2,sv3,sv4,sv5,sv6,sv7*XX
 ----
 
-0. $PERC
+Up to 7 satellites per page in PPPSSXX format:
+   PPP = PRN (3 digits)
+   SS = SNR (2 digits)
+   XX = Status (2 hex digits: 00=solid, 01=weak, 05=acquiring)
+
 1. GPdbg
 2. type
 3. number of pages in this set.  1 to 3.
 4. page number in this set.
-5-11. - Up to 7 satellites per page in PPPSSXX format:
-   PPP = PRN (3 digits)
-   SS = SNR (2 digits)
-   XX = Status (2 hex digits: 00=solid, 01=weak, 05=acquiring)
+5. Sat 1
+6. Sat 2
+7. Sat 3
+8. Sat 4
+9. Sat 5
+10. Sat 6
+11. Sat 7
 12. checksum
 
 Example:
@@ -3256,15 +3265,16 @@ Type 1 variant, page count is 10: Timing/phase measurements with bitmask
  $PERC,GPdbg,1,10,mask,used,seen,ftype,rtk,err,u,uu,uu,uu,uu,tp1,tp2,xx,xx*XX
 ----
 
-0. $PERC
 1. GPdbg
 2. type set to 1
 3. page count set to 10.
-6. sats_used
-7. sats_seen
-8. fix_type
-9. rtk_status
-10. err
+4. mask ?
+5. sats_used
+6. sats_seen
+7. fix_type
+8. rtk_status
+9. err
+10. ?
 11. ?
 12. ?
 13. ?
@@ -3295,7 +3305,6 @@ Ericsson - Position phase/frequency error
  $PERC,GPppf,phase_error,freq_error,status,leap_sec,quality*XX
 ----
 
-0. $PERC
 1. GPppf
 2. phase_error - Phase error in nanoseconds (signed)
 3. freq_error - Frequency error in ppb (parts per billion, signed)
@@ -3318,7 +3327,6 @@ Ericsson - Position pulse reference
 $PERC,GPppr,tow_sec,gps_week,param,sv_count,pps_flag,reserved*XX
 ----
 
-0. $PERC
 1. GPppr
 2. GPS Time of Week in seconds (0-604799)
 3. GPS week number
@@ -3343,7 +3351,6 @@ Ericsson - Receiver health
 $PERC,GPreh,timestamp,health*XX
 ----
 
-0. $PERC
 1. GPreh
 2. Time/date string, format varies, often "00:00:00 00/00/0000"
 3. Health status code, 0 = Good time, 8 = healthy but no time yet
@@ -3366,7 +3373,6 @@ Ericsson - Receiver status
 $PERC,GPsts,mode,survey_flag,constellation,capabilities*XX
 ----
 
-0. $PERC
 1. GPsts
 2. Operating mode (0=acquiring, 1=survey, 2=position-hold,
           3=acquiring, have position)
@@ -3385,7 +3391,6 @@ Ericsson - Receiver identification
 
 $PERC,GPver,<model>,<part_num>,<hw_rev>,<serial>*XX
 
-0. $PERC
 1. GPver
 2. model - "GRU 04 01" or "GRU 04 02"
 3. part_num - "NCD 901 65/1" or "NCD 901 78/1"
@@ -3771,6 +3776,9 @@ Described in <<MALTESE>>, actually a Maltese government document.
 
 - [[[NMEA-ADVANCE]]] "NMEA 0183 Advancements" (describes 'P' value of FAA mode) +
   http://www.nmea.org/Assets/0183_advancements_nmea_oct_1_2010%20(2).pdf +
+
+- [[[NMEA2000]]] "NMEA 2000" +
+  https://en.wikipedia.org/wiki/NMEA_2000
 
 - [[[NMEAFAQ]]] "The NMEA FAQ" +
   http://vancouver-webpages.com/peter/nmeafaq.txt +
