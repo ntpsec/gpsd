@@ -3455,6 +3455,24 @@ ssize_t packet_get(int fd, struct gps_lexer_t *lexer)
 }
 
 
+/* chunked_put_back() -- put the still chunked bytes, that were hidden
+ * from the RTCM3 search and packet_parse(), back after the unchunked
+ * data.  They are at inbuffer[raw_at], raw_len long.  packet_parse()
+ * only moves bytes inside inbuffer[0, raw_at), so they are still there.
+ */
+static void chunked_put_back(struct gps_lexer_t *lexer, size_t raw_at,
+                             size_t raw_len)
+{
+    if (0 == raw_len ||
+        raw_at < lexer->inbuflen ||
+        sizeof(lexer->inbuffer) < raw_at + raw_len) {
+        return;
+    }
+    memmove(lexer->inbuffer + lexer->inbuflen, lexer->inbuffer + raw_at,
+            raw_len);
+    lexer->inbuflen += raw_len;
+}
+
 /* packet_get1_chunked() - grab an http/1.1 chunked packet;
  *
  * Handle http/1.1 chunking as a layer above the packet layer.
@@ -3480,6 +3498,11 @@ static ssize_t packet_get1_chunked(struct gps_device_t *session)
     ssize_t taken;
     // make tmp_buffer large, to simplify overflow prevention
     unsigned char tmp_buffer[sizeof(lexer->inbuffer) * 2];
+    size_t raw_at;             // where the still chunked bytes start
+    size_t raw_len = 0;        // how many still chunked bytes
+    /* The stream has a bad chunk header.  Deliver what was unchunked
+     * before it, then report an error so the connection is reopened. */
+    bool bad_header = false;
 
     GPSD_LOG(LOG_PROG, &lexer->errout,
              "PACKET: packet_get1_chunked(fd %d) enter inbuflen %zu "
@@ -3497,10 +3520,12 @@ static ssize_t packet_get1_chunked(struct gps_device_t *session)
 
     errno = 0;
     recvd = 0;
-    if (2048 > lexer->inbuflen) {
-        /* Do not bother to read if we already have enough for longest
-         * RTCM3 message.  Longest RTCM3 message is 1023 plus header
-         * and chunk overhead.
+    if (2048 > lexer->chunk_remaining) {
+        /* Do not bother to read if we already have enough unchunked
+         * data for longest RTCM3 message.  Longest RTCM3 message is
+         * 1023 plus header.  Count only the unchunked bytes: a chunk
+         * that is not complete yet can be larger than 2048, and it
+         * needs more input before any of it can be used.
          * O_NONBLOCK set, so this should not block.
          * Best not to block on an unresponsive NTRIP server.
          * They tend to be bursty.  Like 18kb, then nothing for many
@@ -3628,8 +3653,11 @@ static ssize_t packet_get1_chunked(struct gps_device_t *session)
                          "PACKET: NTRIP: packet_get1_chunked(fd %d) "
                          "invalid ending idx %zu (x%x).\n",
                          fd, idx, *endptr);
-                // unrecoverable?
-                break; // assume we need more input??
+                if (idx < tmp_buflen) {
+                    // not the end of the input, so not a chunk header
+                    bad_header = true;
+                }
+                break; // need more input to complete the chunk size
             }
             idx++;     // skip past the ":" or "\r"
 
@@ -3646,6 +3674,11 @@ static ssize_t packet_get1_chunked(struct gps_device_t *session)
                          "PACKET: NTRIP: packet_get1_chunked(fd %d) "
                          "invalid ending 2, idx %zu x%02x\n",
                          fd, idx, tmp_bufptr[idx]);
+                if ('\r' == *endptr &&
+                    idx < tmp_buflen) {
+                    // "\r" not followed by "\n": not a chunk header
+                    bad_header = true;
+                }
                 break; // assume we need more input.
             }
             idx++;     // move past the trailing '\n'
@@ -3665,8 +3698,6 @@ static ssize_t packet_get1_chunked(struct gps_device_t *session)
                  * Like this: "64\r\n".
                  * Save the fragment back into inbuffer
                  */
-                memcpy(lexer->inbufptr, tmp_bufptr, tmp_buflen);
-                lexer->inbuflen += tmp_buflen;
                 GPSD_LOG(LOG_IO, &lexer->errout,
                          "PACKET: NTRIP: packet_get1_chunked(fd %d) "
                          "chunk %d not full needed %zd tmp_buflen %zu\n",
@@ -3706,12 +3737,24 @@ static ssize_t packet_get1_chunked(struct gps_device_t *session)
                 break;
             }
         }
+        /* Whatever was not unchunked (a partial chunk header, a partial
+         * chunk, a short left over) is still needed: the next read
+         * completes it.  Save it after the unchunked data, but keep it
+         * out of inbuflen so the RTCM3 search and packet_parse() see
+         * only unchunked bytes. */
+        raw_len = tmp_buflen;
+        memcpy(lexer->inbufptr, tmp_bufptr, raw_len);
     }  // else, inbuf already unchunked
+    raw_at = lexer->inbuflen;
 
     if (0 == lexer->inbuflen) {
         GPSD_LOG(LOG_IO, &lexer->errout,
                  "PACKET: NTRIP: packet_get1_chunked(fd %d) got nothing,\n",
                  fd);
+        if (bad_header) {
+            return -1;  // nothing more can come out of this stream
+        }
+        chunked_put_back(lexer, raw_at, raw_len);
         return 1;  // not right, close enough
     }
     // data starts at lexer->inbuffer[0]
@@ -3746,6 +3789,10 @@ static ssize_t packet_get1_chunked(struct gps_device_t *session)
                  "PACKET: packet_get1_chunked(fd %d) RTCM3 too short "
                  "inbuflen %zu\n",
                  fd, lexer->inbuflen);
+        if (bad_header) {
+            return -1;  // nothing more can come out of this stream
+        }
+        chunked_put_back(lexer, raw_at, raw_len);
         return 1;  // not right, close enough
     }
     if (0xd3 != lexer->inbuffer[idx]) {
@@ -3756,6 +3803,10 @@ static ssize_t packet_get1_chunked(struct gps_device_t *session)
                  fd, idx,
                  gps_hexdump(scratchbuf, sizeof(scratchbuf),
                              lexer->inbuffer, lexer->inbuflen));
+        if (bad_header) {
+            return -1;  // nothing more can come out of this stream
+        }
+        chunked_put_back(lexer, raw_at, raw_len);
         return 1;  // not right, close enough
     }
     /* Prolly should check for start of next RTCM3, to ensure we
@@ -3798,6 +3849,10 @@ static ssize_t packet_get1_chunked(struct gps_device_t *session)
              lexer->chunk_remaining, (int) packet_buffered_input(lexer),
              gps_hexdump(scratchbuf, sizeof(scratchbuf),
                          lexer->inbufptr, lexer->inbuflen));
+    /* inbufptr was moved back to the start of inbuffer, so parse from
+     * the start again.  A state left from an earlier partial frame would
+     * not match the bytes at inbuffer[0]. */
+    lexer->state = GROUND_STATE;
     taken = lexer->inbuflen;
     packet_parse(lexer);
     taken -= lexer->inbuflen;
@@ -3818,6 +3873,11 @@ static ssize_t packet_get1_chunked(struct gps_device_t *session)
                  fd, lexer->inbuflen);
         return -1;  // unrecoverable error
     }
+    if (bad_header &&
+        0 == lexer->outbuflen) {
+        return -1;  // nothing more can come out of this stream
+    }
+    chunked_put_back(lexer, raw_at, raw_len);
     return (ssize_t)lexer->outbuflen;
 }
 
