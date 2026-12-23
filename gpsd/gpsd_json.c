@@ -155,33 +155,15 @@ static void json_log_dump(const struct gps_device_t *session,
         str_appendf(reply, replylen, ",\"lat\":%.9f,\"lon\":%.9f",
                     logp->lat, logp->lon);
     }
-    if (0 != isfinite(logp->altHAE)) {
-        str_appendf(reply, replylen, ",\"altHAE\":%.4f", logp->altHAE);
-    }
-    if (0 != isfinite(logp->altMSL)) {
-        str_appendf(reply, replylen, ",\"altMSL\":%.4f", logp->altMSL);
-    }
-    if (0 != isfinite(logp->gSpeed)) {
-        str_appendf(reply, replylen, ",\"gSpeed\":%.0f", logp->gSpeed);
-    }
-    if (0 != isfinite(logp->heading)) {
-        str_appendf(reply, replylen, ",\"heading\":%.0f", logp->heading);
-    }
-    if (0 != isfinite(logp->tAcc)) {
-        str_appendf(reply, replylen, ",\"tAcc\":%.0f", logp->tAcc);
-    }
-    if (0 != isfinite(logp->hAcc)) {
-        str_appendf(reply, replylen, ",\"hAcc\":%.0f", logp->hAcc);
-    }
-    if (0 != isfinite(logp->vAcc)) {
-        str_appendf(reply, replylen, ",\"vAcc\":%.0f", logp->vAcc);
-    }
-    if (0 != isfinite(logp->sAcc)) {
-        str_appendf(reply, replylen, ",\"sAcc\":%.0f", logp->sAcc);
-    }
-    if (0 != isfinite(logp->headAcc)) {
-        str_appendf(reply, replylen, ",\"headAcc\":%.0f", logp->headAcc);
-    }
+    f_appendf(reply, replylen, ",\"altHAE\":%.4f", logp->altHAE);
+    f_appendf(reply, replylen, ",\"altMSL\":%.4f", logp->altMSL);
+    f_appendf(reply, replylen, ",\"gSpeed\":%.0f", logp->gSpeed);
+    f_appendf(reply, replylen, ",\"heading\":%.0f", logp->heading);
+    f_appendf(reply, replylen, ",\"tAcc\":%.0f", logp->tAcc);
+    f_appendf(reply, replylen, ",\"hAcc\":%.0f", logp->hAcc);
+    f_appendf(reply, replylen, ",\"vAcc\":%.0f", logp->vAcc);
+    f_appendf(reply, replylen, ",\"sAcc\":%.0f", logp->sAcc);
+    f_appendf(reply, replylen, ",\"headAcc\":%.0f", logp->headAcc);
     if (0 != isfinite(logp->velN) &&
         0 != isfinite(logp->velE)) {
         // 2D fix needs velN and velE
@@ -195,20 +177,10 @@ static void json_log_dump(const struct gps_device_t *session,
                         logp->velD);
         }
     }
-    if (0 != isfinite(logp->pDOP)) {
-        str_appendf(reply, replylen, ",\"pDOP\":%.1f", logp->pDOP);
-    }
-    if (0 != isfinite(logp->distance)) {
-        str_appendf(reply, replylen, ",\"distance\":%.0f", logp->distance);
-    }
-    if (0 != isfinite(logp->totalDistance)) {
-        str_appendf(reply, replylen, ",\"tDistance\":%.0f",
-                    logp->totalDistance);
-    }
-    if (0 != isfinite(logp->distanceStd)) {
-        str_appendf(reply, replylen, ",\"distStd\":%.1f",
-                    logp->distanceStd);
-    }
+    f_appendf(reply, replylen, ",\"pDOP\":%.1f", logp->pDOP);
+    f_appendf(reply, replylen, ",\"distance\":%.0f", logp->distance);
+    f_appendf(reply, replylen, ",\"tDistance\":%.0f", logp->totalDistance);
+    f_appendf(reply, replylen, ",\"distStd\":%.1f", logp->distanceStd);
 
     (void)strlcat(reply, "}\r\n", replylen);
 }
@@ -273,9 +245,7 @@ void json_tpv_dump(const gps_mask_t changed, struct gps_device_t *session,
     }
     if (0 < gpsdata->fix.time.tv_sec) {
         // do not output ept if no time.
-        if (isfinite(gpsdata->fix.ept) != 0) {
-            str_appendf(reply, replylen, ",\"ept\":%.3f", gpsdata->fix.ept);
-        }
+        f_appendf(reply, replylen, ",\"ept\":%.3f", gpsdata->fix.ept);
     }
     /*
      * Suppressing TPV fields that would be invalid because the fix
@@ -288,103 +258,53 @@ void json_tpv_dump(const gps_mask_t changed, struct gps_device_t *session,
      * chips, which are quite common.
      */
     if (MODE_2D <= gpsdata->fix.mode) {
-        if (0 != isfinite(gpsdata->fix.latitude)) {
-            str_appendf(reply, replylen,
-                        ",\"lat\":%.9f", gpsdata->fix.latitude);
-        }
-        if (0 != isfinite(gpsdata->fix.longitude)) {
-            str_appendf(reply, replylen,
-                        ",\"lon\":%.9f", gpsdata->fix.longitude);
-        }
-        if (0 != isfinite(gpsdata->fix.altHAE)) {
-            str_appendf(reply, replylen,
-                        ",\"altHAE\":%.4f", gpsdata->fix.altHAE);
-        }
-        if (0 != isfinite(gpsdata->fix.altMSL)) {
-            str_appendf(reply, replylen,
-                        ",\"altMSL\":%.4f", gpsdata->fix.altMSL);
-        }
-        if (0 != isfinite(gpsdata->fix.epx)) {
-            str_appendf(reply, replylen, ",\"epx\":%.3f", gpsdata->fix.epx);
-        }
-        if (0 != isfinite(gpsdata->fix.epy)) {
-            str_appendf(reply, replylen, ",\"epy\":%.3f", gpsdata->fix.epy);
-        }
-        if (0 != isfinite(gpsdata->fix.epv)) {
-            str_appendf(reply, replylen, ",\"epv\":%.3f", gpsdata->fix.epv);
-        }
-        if (0 != isfinite(gpsdata->fix.track)) {
-            str_appendf(reply, replylen, ",\"track\":%.4f",
-                        gpsdata->fix.track);
-        }
-        if (0 != isfinite(gpsdata->fix.magnetic_dev)) {
-            str_appendf(reply, replylen, ",\"magdev\":%.1f",
-                        gpsdata->fix.magnetic_dev);
-        }
-        if (0 != isfinite(gpsdata->fix.magnetic_track)) {
-            str_appendf(reply, replylen, ",\"magtrack\":%.4f",
-                        gpsdata->fix.magnetic_track);
-        }
-        if (0 != isfinite(gpsdata->fix.magnetic_var)) {
-            str_appendf(reply, replylen, ",\"magvar\":%.1f",
-                        gpsdata->fix.magnetic_var);
-        }
-        if (0 != isfinite(gpsdata->fix.speed)) {
-            str_appendf(reply, replylen, ",\"speed\":%.3f",
-                        gpsdata->fix.speed);
-        }
+        f_appendf(reply, replylen, ",\"lat\":%.9f", gpsdata->fix.latitude);
+        f_appendf(reply, replylen, ",\"lon\":%.9f", gpsdata->fix.longitude);
+        f_appendf(reply, replylen, ",\"altHAE\":%.4f", gpsdata->fix.altHAE);
+        f_appendf(reply, replylen, ",\"altMSL\":%.4f", gpsdata->fix.altMSL);
+        f_appendf(reply, replylen, ",\"epx\":%.3f", gpsdata->fix.epx);
+        f_appendf(reply, replylen, ",\"epy\":%.3f", gpsdata->fix.epy);
+        f_appendf(reply, replylen, ",\"epv\":%.3f", gpsdata->fix.epv);
+        f_appendf(reply, replylen, ",\"track\":%.4f", gpsdata->fix.track);
+        f_appendf(reply, replylen, ",\"magdev\":%.1f",
+                  gpsdata->fix.magnetic_dev);
+        f_appendf(reply, replylen, ",\"magtrack\":%.4f",
+                  gpsdata->fix.magnetic_track);
+        f_appendf(reply, replylen, ",\"magvar\":%.1f",
+                  gpsdata->fix.magnetic_var);
+        f_appendf(reply, replylen, ",\"speed\":%.3f", gpsdata->fix.speed);
         if (MODE_3D <= gpsdata->fix.mode &&
             0 != isfinite(gpsdata->fix.climb)) {
             str_appendf(reply, replylen, ",\"climb\":%.3f",
                         fix_zero(gpsdata->fix.climb, 0.0005));
         }
-        if (0 != isfinite(gpsdata->fix.epd)) {
-            str_appendf(reply, replylen, ",\"epd\":%.4f", gpsdata->fix.epd);
-        }
-        if (0 != isfinite(gpsdata->fix.eps)) {
-            str_appendf(reply, replylen, ",\"eps\":%.2f", gpsdata->fix.eps);
-        }
+        f_appendf(reply, replylen, ",\"epd\":%.4f", gpsdata->fix.epd);
+        f_appendf(reply, replylen, ",\"eps\":%.2f", gpsdata->fix.eps);
         if (MODE_3D <= gpsdata->fix.mode) {
-            if (0 != isfinite(gpsdata->fix.epc)) {
-                str_appendf(reply, replylen, ",\"epc\":%.2f",
-                            gpsdata->fix.epc);
-            }
+            f_appendf(reply, replylen, ",\"epc\":%.2f", gpsdata->fix.epc);
+
             // ECEF is in meters, so %.3f is millimeter resolution
             // UBX ECEF can be 0.1 mm
-            if (0 != isfinite(gpsdata->fix.ecef.x)) {
-                str_appendf(reply, replylen, ",\"ecefx\":%.4f",
-                            gpsdata->fix.ecef.x);
-            }
-            if (0 != isfinite(gpsdata->fix.ecef.y)) {
-                str_appendf(reply, replylen, ",\"ecefy\":%.4f",
-                            gpsdata->fix.ecef.y);
-            }
-            if (0 != isfinite(gpsdata->fix.ecef.z)) {
-                str_appendf(reply, replylen, ",\"ecefz\":%.4f",
-                            gpsdata->fix.ecef.z);
-            }
+            f_appendf(reply, replylen, ",\"ecefx\":%.4f",
+                      gpsdata->fix.ecef.x);
+            f_appendf(reply, replylen, ",\"ecefy\":%.4f",
+                      gpsdata->fix.ecef.y);
+            f_appendf(reply, replylen, ",\"ecefz\":%.4f",
+                      gpsdata->fix.ecef.z);
+
             // UBX ECEFv can be cm
-            if (0 != isfinite(gpsdata->fix.ecef.vx)) {
-                str_appendf(reply, replylen, ",\"ecefvx\":%.2f",
-                            fix_zero(gpsdata->fix.ecef.vx, 0.005));
-            }
-            if (0 != isfinite(gpsdata->fix.ecef.vy)) {
-                str_appendf(reply, replylen, ",\"ecefvy\":%.2f",
-                            fix_zero(gpsdata->fix.ecef.vy, 0.005));
-            }
-            if (0 != isfinite(gpsdata->fix.ecef.vz)) {
-                str_appendf(reply, replylen, ",\"ecefvz\":%.2f",
-                            fix_zero(gpsdata->fix.ecef.vz, 0.005));
-            }
+            f_appendf(reply, replylen, ",\"ecefvx\":%.2f",
+                      fix_zero(gpsdata->fix.ecef.vx, 0.005));
+            f_appendf(reply, replylen, ",\"ecefvy\":%.2f",
+                      fix_zero(gpsdata->fix.ecef.vy, 0.005));
+            f_appendf(reply, replylen, ",\"ecefvz\":%.2f",
+                      fix_zero(gpsdata->fix.ecef.vz, 0.005));
+
             // UBX ECEFp can be 0.1 mm
-            if (0 != isfinite(gpsdata->fix.ecef.pAcc)) {
-                str_appendf(reply, replylen, ",\"ecefpAcc\":%.4f",
-                            gpsdata->fix.ecef.pAcc);
-            }
-            if (0 != isfinite(gpsdata->fix.ecef.vAcc)) {
-                str_appendf(reply, replylen, ",\"ecefvAcc\":%.4f",
-                            gpsdata->fix.ecef.vAcc);
-            }
+            f_appendf(reply, replylen, ",\"ecefpAcc\":%.4f",
+                      gpsdata->fix.ecef.pAcc);
+            f_appendf(reply, replylen, ",\"ecefvAcc\":%.4f",
+                      gpsdata->fix.ecef.vAcc);
             if (0 != isfinite(gpsdata->fix.errEllipseOrient) &&
                 0 != isfinite(gpsdata->fix.errEllipseMajor) &&
                 0 != isfinite(gpsdata->fix.errEllipseMinor)) {
@@ -406,11 +326,9 @@ void json_tpv_dump(const gps_mask_t changed, struct gps_device_t *session,
                 str_appendf(reply, replylen, ",\"relN\":%.3f,\"relE\":%.3f",
                             gpsdata->fix.NED.relPosN,
                             gpsdata->fix.NED.relPosE);
-                if (0 != isfinite(gpsdata->fix.NED.relPosD)) {
-                    // 3D fix add relD
-                    str_appendf(reply, replylen, ",\"relD\":%.3f",
-                                gpsdata->fix.NED.relPosD);
-                }
+                // 3D fix add relD
+                f_appendf(reply, replylen, ",\"relD\":%.3f",
+                          gpsdata->fix.NED.relPosD);
                 if (0 != isfinite(gpsdata->fix.NED.relPosH) &&
                     0 != isfinite(gpsdata->fix.NED.relPosL)) {
                     // 2D fix needs relN and relE
@@ -437,11 +355,9 @@ void json_tpv_dump(const gps_mask_t changed, struct gps_device_t *session,
                             ",\"velN\":%.3f,\"velE\":%.3f",
                             fix_zero(gpsdata->fix.NED.velN, 0.0005),
                             fix_zero(gpsdata->fix.NED.velE, 0.0005));
-                if (0 != isfinite(gpsdata->fix.NED.velD)) {
-                    // 3D fix add velD
-                    str_appendf(reply, replylen, ",\"velD\":%.3f",
-                                fix_zero(gpsdata->fix.NED.velD, 0.0005));
-                }
+                // 3D fix add velD
+                f_appendf(reply, replylen, ",\"velD\":%.3f",
+                          fix_zero(gpsdata->fix.NED.velD, 0.0005));
             }
             // NED1
             if (STATUS_UNK != gpsdata->fix.NED1.relStatus) {
@@ -454,11 +370,9 @@ void json_tpv_dump(const gps_mask_t changed, struct gps_device_t *session,
                 str_appendf(reply, replylen, ",\"rel1N\":%.3f,\"rel1E\":%.3f",
                             gpsdata->fix.NED1.relPosN,
                             gpsdata->fix.NED1.relPosE);
-                if (0 != isfinite(gpsdata->fix.NED1.relPosD)) {
-                    // 3D fix add relD
-                    str_appendf(reply, replylen, ",\"rel1D\":%.3f",
-                                gpsdata->fix.NED1.relPosD);
-                }
+                // 3D fix add relD
+                f_appendf(reply, replylen, ",\"rel1D\":%.3f",
+                          gpsdata->fix.NED1.relPosD);
                 if (0 != isfinite(gpsdata->fix.NED1.relPosH) &&
                     0 != isfinite(gpsdata->fix.NED1.relPosL)) {
                     // 2D fix needs relN and relE
@@ -485,16 +399,12 @@ void json_tpv_dump(const gps_mask_t changed, struct gps_device_t *session,
                             ",\"vel1N\":%.3f,\"vel1E\":%.3f",
                             fix_zero(gpsdata->fix.NED1.velN, 0.0005),
                             fix_zero(gpsdata->fix.NED1.velE, 0.0005));
-                if (0 != isfinite(gpsdata->fix.NED1.velD)) {
-                    // 3D fix add vel1D
-                    str_appendf(reply, replylen, ",\"vel1D\":%.3f",
-                                fix_zero(gpsdata->fix.NED1.velD, 0.0005));
-                }
+                // 3D fix add vel1D
+                f_appendf(reply, replylen, ",\"vel1D\":%.3f",
+                          fix_zero(gpsdata->fix.NED1.velD, 0.0005));
             }
-            if (0 != isfinite(gpsdata->fix.geoid_sep)) {
-                str_appendf(reply, replylen, ",\"geoidSep\":%.3f",
-                            gpsdata->fix.geoid_sep);
-            }
+            f_appendf(reply, replylen, ",\"geoidSep\":%.3f",
+                      gpsdata->fix.geoid_sep);
         }
         if (policy->timing) {
             char rtime_str[TIMESPEC_LEN];
@@ -527,35 +437,24 @@ void json_tpv_dump(const gps_mask_t changed, struct gps_device_t *session,
                         session->context->gps_tow.tv_nsec / 1000000L,
                         session->context->rollovers);
         }
-        // at the end because it is new and microjson chokes on new items
-        if (0 != isfinite(gpsdata->fix.eph)) {
-            str_appendf(reply, replylen, ",\"eph\":%.3f", gpsdata->fix.eph);
-        }
-        if (0 != isfinite(gpsdata->fix.sep)) {
-            str_appendf(reply, replylen, ",\"sep\":%.3f", gpsdata->fix.sep);
-        }
+        // at end because it is new and microjson used to choke on new items
+        f_appendf(reply, replylen, ",\"eph\":%.3f", gpsdata->fix.eph);
+        f_appendf(reply, replylen, ",\"sep\":%.3f", gpsdata->fix.sep);
         if ('\0' != gpsdata->fix.datum[0]) {
             str_appendf(reply, replylen, ",\"datum\":\"%.40s\"",
                         gpsdata->fix.datum);
         }
-        if (0 != isfinite(gpsdata->fix.depth)) {
-            str_appendf(reply, replylen,
-                        ",\"depth\":%.3f", gpsdata->fix.depth);
-        }
+        f_appendf(reply, replylen, ",\"depth\":%.3f", gpsdata->fix.depth);
+
         // Skytraq $PSTI, and u-blox, can have Age but no Station
-        if (0 != isfinite(gpsdata->fix.dgps_age)) {
-            str_appendf(reply, replylen,
-                        ",\"dgpsAge\":%.1f", gpsdata->fix.dgps_age);
-        }
+        f_appendf(reply, replylen, ",\"dgpsAge\":%.1f", gpsdata->fix.dgps_age);
         if (0 <= gpsdata->fix.dgps_station) {
-            str_appendf(reply, replylen,
-                        ",\"dgpsSta\":%d", gpsdata->fix.dgps_station);
+            str_appendf(reply, replylen, ",\"dgpsSta\":%d",
+                        gpsdata->fix.dgps_station);
         }
-        if (0 != isfinite(gpsdata->fix.base.ratio)) {
-            // Skytraq reports ratiiio to .3f
-            str_appendf(reply, replylen,
-                        ",\"dgpsRatio\":%.3f", gpsdata->fix.base.ratio);
-        }
+        // Skytraq reports ratiio to .3f
+        f_appendf(reply, replylen, ",\"dgpsRatio\":%.3f",
+                  gpsdata->fix.base.ratio);
     }
     if (ANT_OK < gpsdata->fix.ant_stat) {
         str_appendf(reply, replylen, ",\"ant\":%d", gpsdata->fix.ant_stat);
@@ -575,37 +474,17 @@ void json_tpv_dump(const gps_mask_t changed, struct gps_device_t *session,
                     (long long)gpsdata->fix.clockdrift);
     }
     if (0 != (changed & NAVDATA_SET)) {
-        if (0 != isfinite(gpsdata->fix.wanglem)) {
-            str_appendf(reply, replylen,
-                        ",\"wanglem\":%.1f", gpsdata->fix.wanglem);
-        }
-        if (0 != isfinite(gpsdata->fix.wangler)) {
-            str_appendf(reply, replylen,
-                        ",\"wangler\":%.1f", gpsdata->fix.wangler);
-        }
-        if (0 != isfinite(gpsdata->fix.wanglet)) {
-            str_appendf(reply, replylen,
-                        ",\"wanglet\":%.1f", gpsdata->fix.wanglet);
-        }
-        if (0 != isfinite(gpsdata->fix.wspeedr)) {
-            str_appendf(reply, replylen,
-                        ",\"wspeedr\":%.1f", gpsdata->fix.wspeedr);
-        }
-        if (0 != isfinite(gpsdata->fix.wspeedt)) {
-            str_appendf(reply, replylen,
-                        ",\"wspeedt\":%.1f", gpsdata->fix.wspeedt);
-        }
+        f_appendf(reply, replylen, ",\"wanglem\":%.1f", gpsdata->fix.wanglem);
+        f_appendf(reply, replylen, ",\"wangler\":%.1f", gpsdata->fix.wangler);
+        f_appendf(reply, replylen, ",\"wanglet\":%.1f", gpsdata->fix.wanglet);
+        f_appendf(reply, replylen, ",\"wspeedr\":%.1f", gpsdata->fix.wspeedr);
+        f_appendf(reply, replylen, ",\"wspeedt\":%.1f", gpsdata->fix.wspeedt);
     }
-    if (0 != isfinite(gpsdata->fix.temp)) {
-        // Receiver Temp, in degrees C
-        str_appendf(reply, replylen,
-                    ",\"temp\":%.3f", gpsdata->fix.temp);
-    }
-    if (0 != isfinite(gpsdata->fix.wtemp)) {
-        // Water Temp, in degrees C
-        str_appendf(reply, replylen,
-                    ",\"wtemp\":%.3f", gpsdata->fix.wtemp);
-    }
+    // Receiver Temp, in degrees C
+    f_appendf(reply, replylen, ",\"temp\":%.3f", gpsdata->fix.temp);
+    // Water Temp, in degrees C
+    f_appendf(reply, replylen, ",\"wtemp\":%.3f", gpsdata->fix.wtemp);
+
     if (STATUS_UNK != gpsdata->fix.base.status) {
         json_base_dump(&gpsdata->fix.base, reply, replylen);
     }
