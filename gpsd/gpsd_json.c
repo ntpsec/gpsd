@@ -1256,15 +1256,11 @@ void json_raw_dump(const struct gps_data_t *gpsdata,
             str_appendf(reply, replylen, ",\"pseudorange\":%f",
                         gpsdata->raw.meas[i].pseudorange);
 
-            if (0 != isfinite(gpsdata->raw.meas[i].carrierphase)) {
-                str_appendf(reply, replylen, ",\"carrierphase\":%f",
-                            gpsdata->raw.meas[i].carrierphase);
-            }
+            f_appendf(reply, replylen, ",\"carrierphase\":%f",
+                      gpsdata->raw.meas[i].carrierphase);
         }
-        if (0 != isfinite(gpsdata->raw.meas[i].doppler)) {
-            str_appendf(reply, replylen, ",\"doppler\":%f",
-                        gpsdata->raw.meas[i].doppler);
-        }
+        f_appendf(reply, replylen, ",\"doppler\":%f",
+                  gpsdata->raw.meas[i].doppler);
 
         // L2 C/A pseudo range, RINEX C2C
         if (0 != isfinite(gpsdata->raw.meas[i].c2c) &&
@@ -1272,11 +1268,8 @@ void json_raw_dump(const struct gps_data_t *gpsdata,
             str_appendf(reply, replylen, ",\"c2c\":%f",
                         gpsdata->raw.meas[i].c2c);
 
-            // L2 C/A carrier phase, RINEX L2C
-            if (0 != isfinite(gpsdata->raw.meas[i].l2c)) {
-                str_appendf(reply, replylen, ",\"l2c\":%f",
-                            gpsdata->raw.meas[i].l2c);
-            }
+        // L2 C/A carrier phase, RINEX L2C
+        f_appendf(reply, replylen, ",\"l2c\":%f", gpsdata->raw.meas[i].l2c);
         }
         (void)strlcat(reply, "},", replylen);
     }
@@ -1495,28 +1488,16 @@ static void json_rtcm2_dump(struct rtcm2_t *rtcm,
     case 22:
         str_appendf(buf, buflen, "\"gs\":%u,", rtcm->ref_sta.gs);
 
-        if (0 != isfinite(rtcm->ref_sta.dx) &&
-            0 != isfinite(rtcm->ref_sta.dy) &&
-            0 != isfinite(rtcm->ref_sta.dz)) {
-            // L1 ECEF deltas
-            str_appendf(buf, buflen,
-                        "\"dx\":%.6f,\"dy\":%.6f,\"dz\":%.6f,",
-                        rtcm->ref_sta.dx, rtcm->ref_sta.dy,
-                        rtcm->ref_sta.dz);
-        }
-        if (0 != isfinite(rtcm->ref_sta.ah)) {
-            // Antenna Height above reference point, cm
-            str_appendf(buf, buflen, "\"ah\":%.6f,", rtcm->ref_sta.ah);
-        }
-        if (0 != isfinite(rtcm->ref_sta.dx2) &&
-            0 != isfinite(rtcm->ref_sta.dy2) &&
-            0 != isfinite(rtcm->ref_sta.dz2)) {
-            // L2 ECEF deltas
-            str_appendf(buf, buflen,
-                        "\"dx2\":%.6f,\"dy2\":%.6f,\"dz2\":%.6f,",
-                        rtcm->ref_sta.dx, rtcm->ref_sta.dy2,
-                        rtcm->ref_sta.dz);
-        }
+        // L1 ECEF deltas
+        f_appendf(buf, buflen, "\"dx\":%.6f,", rtcm->ref_sta.dx);
+        f_appendf(buf, buflen, "\"dy\":%.6f,", rtcm->ref_sta.dy);
+        f_appendf(buf, buflen, "\"dz\":%.6f,", rtcm->ref_sta.dz);
+        // Antenna Height above reference point, cm
+        f_appendf(buf, buflen, "\"ah\":%.6f,", rtcm->ref_sta.ah);
+        // L2 ECEF deltas
+        f_appendf(buf, buflen, "\"dx2\":%.6f,", rtcm->ref_sta.dx2);
+        f_appendf(buf, buflen, "\"dy2\":%.6f,", rtcm->ref_sta.dy2);
+        f_appendf(buf, buflen, "\"dz2\":%.6f,", rtcm->ref_sta.dz2);
         break;
 
     case 23:
