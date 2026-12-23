@@ -1517,18 +1517,12 @@ static void json_rtcm2_dump(struct rtcm2_t *rtcm,
     case 24:
         str_appendf(buf, buflen, "\"gs\":%u,", rtcm->ref_sta.gs);
 
-        if (0 != isfinite(rtcm->ref_sta.x) &&
-            0 != isfinite(rtcm->ref_sta.y) &&
-            0 != isfinite(rtcm->ref_sta.z)) {
-            // L1 ECEF
-            str_appendf(buf, buflen,
-                        "\"x\":%.4f,\"y\":%.4f,\"z\":%.4f,",
-                        rtcm->ref_sta.x, rtcm->ref_sta.y, rtcm->ref_sta.z);
-        }
-        if (0 != isfinite(rtcm->ref_sta.ah)) {
-            // Antenna Height above reference point, cm
-            str_appendf(buf, buflen, "\"ah\":%.4f,", rtcm->ref_sta.ah);
-        }
+        // L1 ECEF
+        f_appendf(buf, buflen, "\"x\":%.4f,", rtcm->ref_sta.x);
+        f_appendf(buf, buflen, "\"y\":%.4f,", rtcm->ref_sta.y);
+        f_appendf(buf, buflen, "\"z\":%.4f,", rtcm->ref_sta.z);
+        // Antenna Height above reference point, cm
+        f_appendf(buf, buflen, "\"ah\":%.4f,", rtcm->ref_sta.ah);
         break;
 
     case 31:
@@ -1874,12 +1868,8 @@ static void json_rtcm3_dump(const struct rtcm3_t *rtcm,
                         INT(R1011.L1.locktime),
                         CODE(R1011.L2.indicator));
             // NaN when the L2-L1 pseudorange difference is invalid
-            if (0 != isfinite(R1011.L2.pseudorange)) {
-                str_appendf(buf, buflen, "\"prange\":%.2f,",
-                            R1011.L2.pseudorange);
-            }
-            str_appendf(buf, buflen,
-                        "\"delta\":%.4f,\"lockt\":%u}"
+            f_appendf(buf, buflen, "\"prange\":%.2f,", R1011.L2.pseudorange);
+            str_appendf(buf, buflen, "\"delta\":%.4f,\"lockt\":%u}"
                         "},",
                         R1011.L2.rangediff,
                         INT(R1011.L2.locktime));
@@ -4550,9 +4540,7 @@ void json_att_dump(const struct gps_data_t *gpsdata,
             str_appendf(reply, replylen, ",\"mag_st\":\"%c\"", att->mag_st);
         }
     }
-    if (0 != isfinite(att->mheading)) {
-        str_appendf(reply, replylen, ",\"mheading\":%.3f", att->mheading);
-    }
+    f_appendf(reply, replylen, ",\"mheading\":%.3f", att->mheading);
     if (0 != isfinite(att->pitch)) {
         // pypilot reports %.3f
         str_appendf(reply, replylen, ",\"pitch\":%.3f", att->pitch);
@@ -4574,59 +4562,22 @@ void json_att_dump(const struct gps_data_t *gpsdata,
             str_appendf(reply, replylen, ",\"roll_st\":\"%c\"", att->roll_st);
         }
     }
-    if (0 != isfinite(att->rot)) {
-        str_appendf(reply, replylen, ",\"rot\":%.3f", att->rot);
-    }
-
-    if (0 != isfinite(att->dip)) {
-        str_appendf(reply, replylen, ",\"dip\":%.3f", att->dip);
-    }
-
-    if (0 != isfinite(att->mag_len)) {
-        str_appendf(reply, replylen, ",\"mag_len\":%.3f", att->mag_len);
-    }
-    if (0 != isfinite(att->mag_x)) {
-        str_appendf(reply, replylen, ",\"mag_x\":%.5f", att->mag_x);
-    }
-    if (0 != isfinite(att->mag_y)) {
-        str_appendf(reply, replylen, ",\"mag_y\":%.5f", att->mag_y);
-    }
-    if (0 != isfinite(att->mag_z)) {
-        str_appendf(reply, replylen, ",\"mag_z\":%.5f", att->mag_z);
-    }
-
-    if (0 != isfinite(att->acc_len)) {
-        str_appendf(reply, replylen, ",\"acc_len\":%.5f", att->acc_len);
-    }
-    if (0 != isfinite(att->acc_x)) {
-        str_appendf(reply, replylen, ",\"acc_x\":%.5f", att->acc_x);
-    }
-    if (0 != isfinite(att->acc_y)) {
-        str_appendf(reply, replylen, ",\"acc_y\":%.5f", att->acc_y);
-    }
-    if (0 != isfinite(att->acc_z)) {
-        str_appendf(reply, replylen, ",\"acc_z\":%.5f", att->acc_z);
-    }
-
-    if (0 != isfinite(att->gyro_temp)) {
-        str_appendf(reply, replylen, ",\"gyro_temp\":%.2f", att->gyro_temp);
-    }
-    if (0 != isfinite(att->gyro_x)) {
-        str_appendf(reply, replylen, ",\"gyro_x\":%.5f", att->gyro_x);
-    }
-    if (0 != isfinite(att->gyro_y)) {
-        str_appendf(reply, replylen, ",\"gyro_y\":%.5f", att->gyro_y);
-    }
-    if (0 != isfinite(att->gyro_z)) {
-        str_appendf(reply, replylen, ",\"gyro_z\":%.5f", att->gyro_z);
-    }
-
-    if (0 != isfinite(att->temp)) {
-        str_appendf(reply, replylen, ",\"temp\":%.3f", att->temp);
-    }
-    if (0 != isfinite(att->depth)) {
-        str_appendf(reply, replylen, ",\"depth\":%.3f", att->depth);
-    }
+    f_appendf(reply, replylen, ",\"rot\":%.3f", att->rot);
+    f_appendf(reply, replylen, ",\"dip\":%.3f", att->dip);
+    f_appendf(reply, replylen, ",\"mag_len\":%.3f", att->mag_len);
+    f_appendf(reply, replylen, ",\"mag_x\":%.5f", att->mag_x);
+    f_appendf(reply, replylen, ",\"mag_y\":%.5f", att->mag_y);
+    f_appendf(reply, replylen, ",\"mag_z\":%.5f", att->mag_z);
+    f_appendf(reply, replylen, ",\"acc_len\":%.5f", att->acc_len);
+    f_appendf(reply, replylen, ",\"acc_x\":%.5f", att->acc_x);
+    f_appendf(reply, replylen, ",\"acc_y\":%.5f", att->acc_y);
+    f_appendf(reply, replylen, ",\"acc_z\":%.5f", att->acc_z);
+    f_appendf(reply, replylen, ",\"gyro_temp\":%.2f", att->gyro_temp);
+    f_appendf(reply, replylen, ",\"gyro_x\":%.5f", att->gyro_x);
+    f_appendf(reply, replylen, ",\"gyro_y\":%.5f", att->gyro_y);
+    f_appendf(reply, replylen, ",\"gyro_z\":%.5f", att->gyro_z);
+    f_appendf(reply, replylen, ",\"temp\":%.3f", att->temp);
+    f_appendf(reply, replylen, ",\"depth\":%.3f", att->depth);
 
     if (STATUS_UNK != att->base.status) {
         json_base_dump(&att->base, reply, replylen);
