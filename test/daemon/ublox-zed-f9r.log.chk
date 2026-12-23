@@ -129,7 +129,7 @@ $GNGST,231409.00,32,0.19,0.12,97,0.049,0.077,0.088*4D
 {"class":"GST","time":"2025-04-11T23:14:09.000Z","rms":32.000,"major":0.190,"minor":0.120,"orient":97.000,"lat":0.049,"lon":0.077,"alt":0.088}
 $GNZDA,231409.00,11,04,2025,00,00*74
 $GNGBS,231409.00,0.0,0.1,0.1,,,,,,*52
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:09.000Z","leapseconds":18,"ept":0.005,"lat":45.065771833,"lon":7.659061667,"altHAE":304.6000,"altMSL":257.4000,"alt":257.4000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.008,"climb":0.000,"eps":11.20,"epc":0.20,"geoidSep":47.200,"eph":16.530,"sep":27.740,"dgpsAge":0.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:09.000Z","leapseconds":18,"ept":0.005,"lat":45.065771833,"lon":7.659061667,"altHAE":304.6000,"altMSL":257.4000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.008,"climb":0.000,"eps":11.20,"epc":0.20,"geoidSep":47.200,"eph":16.530,"sep":27.740,"dgpsAge":0.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:09.000Z","rms":32.000,"major":0.190,"minor":0.120,"orient":97.000,"lat":0.049,"lon":0.077,"alt":0.088}
 {"class":"SKY","gdop":1.69,"hdop":0.87,"pdop":1.46,"tdop":0.82,"xdop":0.47,"ydop":0.63,"vdop":1.17,"uSat":12}
 {"class":"RTCM3","type":1125,"length":364,"station_id":41,"gnssid":3,"subtype":"MSM5","tow":515653000,"sync":"0","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":612509946264682496,"MaskSig":1090781698,"MaskCell":1016906382176123,"NSat":10,"NSig":5,"NCell":50}
@@ -173,7 +173,7 @@ $GPGGA,231409.00,4503.9463100,N,00739.5437000,E,5,38,0.87,257.40,M,47.200,M,0.0,
 $GPRMC,231409.00,A,4503.9463100,N,0739.5437000,E,0.0150,,110425,2.3,E*7E
 $GPGSA,A,3,5,7,9,11,,,,,,,,,1.5,0.9,1.2*07
 $GPGBS,231409.00,5.250,11.850,0.100,,,,*72
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:09.000Z","leapseconds":18,"ept":0.005,"lat":45.065771833,"lon":7.659061667,"altHAE":304.6000,"altMSL":257.4000,"alt":257.4000,"epx":5.250,"epy":11.850,"epv":0.100,"magvar":2.3,"speed":0.008,"climb":0.000,"eps":22.95,"epc":0.20,"geoidSep":47.200,"eph":16.530,"sep":27.740,"dgpsAge":0.0,"dgpsSta":41,"clockbias":816743,"clockdrift":367}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:09.000Z","leapseconds":18,"ept":0.005,"lat":45.065771833,"lon":7.659061667,"altHAE":304.6000,"altMSL":257.4000,"epx":5.250,"epy":11.850,"epv":0.100,"magvar":2.3,"speed":0.008,"climb":0.000,"eps":22.95,"epc":0.20,"geoidSep":47.200,"eph":16.530,"sep":27.740,"dgpsAge":0.0,"dgpsSta":41,"clockbias":816743,"clockdrift":367}
 {"class":"SKY","time":"2025-04-11T23:14:09.000Z","gdop":1.66,"hdop":0.87,"pdop":1.46,"tdop":0.80,"xdop":0.35,"ydop":0.79,"vdop":1.17,"uSat":12}
 {"class":"RTCM3","type":1075,"length":303,"station_id":41,"gnssid":0,"subtype":"MSM5","tow":515668000,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":1057237621891137536,"MaskSig":1078067712,"MaskCell":64407719887,"NSat":9,"NSig":4,"NCell":36}
 {"class":"RTCM3","type":1085,"length":262,"station_id":41,"gnssid":6,"subtype":"MSM5","tow":813356368,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":2019613744224534528,"MaskSig":1098907648,"MaskCell":133431295,"NSat":9,"NSig":3,"NCell":27}
@@ -221,7 +221,7 @@ $GNGST,231410.00,28,0.19,0.12,97,0.048,0.077,0.087*40
 {"class":"GST","time":"2025-04-11T23:14:10.000Z","rms":28.000,"major":0.190,"minor":0.120,"orient":97.000,"lat":0.048,"lon":0.077,"alt":0.087}
 $GNZDA,231410.00,11,04,2025,00,00*7C
 $GNGBS,231410.00,0.0,0.1,0.1,,,,,,*5A
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:10.000Z","leapseconds":18,"ept":0.005,"lat":45.065771833,"lon":7.659062167,"altHAE":304.6000,"altMSL":257.4000,"alt":257.4000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.014,"climb":0.000,"eps":11.95,"epc":0.20,"geoidSep":47.200,"eph":17.290,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:10.000Z","leapseconds":18,"ept":0.005,"lat":45.065771833,"lon":7.659062167,"altHAE":304.6000,"altMSL":257.4000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.014,"climb":0.000,"eps":11.95,"epc":0.20,"geoidSep":47.200,"eph":17.290,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:10.000Z","rms":28.000,"major":0.190,"minor":0.120,"orient":97.000,"lat":0.048,"lon":0.077,"alt":0.087}
 {"class":"SKY","gdop":1.79,"hdop":0.91,"pdop":1.52,"tdop":0.85,"xdop":0.48,"ydop":0.59,"vdop":1.23,"uSat":12}
 {"class":"RTCM3","type":1125,"length":372,"station_id":41,"gnssid":3,"subtype":"MSM5","tow":515654000,"sync":"0","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":612509946264682496,"MaskSig":1090781698,"MaskCell":1016906383224699,"NSat":10,"NSig":5,"NCell":50}
@@ -264,7 +264,7 @@ $GPGGA,231410.00,4503.9463100,N,00739.5437300,E,5,39,0.91,257.40,M,47.200,M,0.0,
 $GPRMC,231410.00,A,4503.9463100,N,0739.5437300,E,0.0280,,110425,2.3,E*7B
 $GPGSA,A,3,5,6,7,9,11,,,,,,,,1.5,0.9,1.2*31
 $GPGBS,231410.00,5.250,12.450,0.100,,,,*75
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:10.000Z","leapseconds":18,"ept":0.005,"lat":45.065771833,"lon":7.659062167,"altHAE":304.6000,"altMSL":257.4000,"alt":257.4000,"epx":5.250,"epy":12.450,"epv":0.100,"magvar":2.3,"speed":0.014,"climb":0.000,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":17.290,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41,"clockbias":817111,"clockdrift":367}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:10.000Z","leapseconds":18,"ept":0.005,"lat":45.065771833,"lon":7.659062167,"altHAE":304.6000,"altMSL":257.4000,"epx":5.250,"epy":12.450,"epv":0.100,"magvar":2.3,"speed":0.014,"climb":0.000,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":17.290,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41,"clockbias":817111,"clockdrift":367}
 {"class":"SKY","time":"2025-04-11T23:14:10.000Z","gdop":1.73,"hdop":0.91,"pdop":1.52,"tdop":0.81,"xdop":0.35,"ydop":0.83,"vdop":1.23,"uSat":12}
 {"class":"RTCM3","type":1075,"length":303,"station_id":41,"gnssid":0,"subtype":"MSM5","tow":515669000,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":1057237621891137536,"MaskSig":1078067712,"MaskCell":64407719887,"NSat":9,"NSig":4,"NCell":36}
 {"class":"RTCM3","type":1085,"length":262,"station_id":41,"gnssid":6,"subtype":"MSM5","tow":813357368,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":2019613744224534528,"MaskSig":1098907648,"MaskCell":133431295,"NSat":9,"NSig":3,"NCell":27}
@@ -312,7 +312,7 @@ $GNGST,231411.00,27,0.19,0.13,91,0.052,0.079,0.10*72
 {"class":"GST","time":"2025-04-11T23:14:11.000Z","rms":27.000,"major":0.190,"minor":0.130,"orient":91.000,"lat":0.052,"lon":0.079,"alt":0.100}
 $GNZDA,231411.00,11,04,2025,00,00*7D
 $GNGBS,231411.00,0.1,0.1,0.1,,,,,,*5A
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:11.000Z","leapseconds":18,"ept":0.005,"lat":45.065772000,"lon":7.659062667,"altHAE":304.5000,"altMSL":257.3000,"alt":257.3000,"epx":0.100,"epy":0.100,"epv":0.100,"magvar":2.3,"speed":0.013,"climb":-0.100,"eps":12.55,"epc":0.20,"geoidSep":47.200,"eph":17.290,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:11.000Z","leapseconds":18,"ept":0.005,"lat":45.065772000,"lon":7.659062667,"altHAE":304.5000,"altMSL":257.3000,"epx":0.100,"epy":0.100,"epv":0.100,"magvar":2.3,"speed":0.013,"climb":-0.100,"eps":12.55,"epc":0.20,"geoidSep":47.200,"eph":17.290,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:11.000Z","rms":27.000,"major":0.190,"minor":0.130,"orient":91.000,"lat":0.052,"lon":0.079,"alt":0.100}
 {"class":"SKY","gdop":1.79,"hdop":0.91,"pdop":1.52,"tdop":0.85,"xdop":0.48,"ydop":0.59,"vdop":1.23,"uSat":12}
 {"class":"RTCM3","type":1125,"length":364,"station_id":41,"gnssid":3,"subtype":"MSM5","tow":515655000,"sync":"0","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":612509946264682496,"MaskSig":1090781698,"MaskCell":1016906383159163,"NSat":10,"NSig":5,"NCell":50}
@@ -356,7 +356,7 @@ $GPGGA,231411.00,4503.9463200,N,00739.5437600,E,5,39,0.91,257.30,M,47.200,M,0.0,
 $GPRMC,231411.00,A,4503.9463200,N,0739.5437600,E,0.0250,,110425,2.3,E*71
 $GPGSA,A,3,5,6,7,9,11,,,,,,,,1.5,0.9,1.2*31
 $GPGBS,231411.00,5.250,12.450,0.100,,,,*74
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:11.000Z","leapseconds":18,"ept":0.005,"lat":45.065772000,"lon":7.659062667,"altHAE":304.5000,"altMSL":257.3000,"alt":257.3000,"epx":5.250,"epy":12.450,"epv":0.100,"magvar":2.3,"speed":0.013,"climb":-0.100,"eps":24.90,"epc":0.20,"geoidSep":47.200,"eph":17.290,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41,"clockbias":817478,"clockdrift":367}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:11.000Z","leapseconds":18,"ept":0.005,"lat":45.065772000,"lon":7.659062667,"altHAE":304.5000,"altMSL":257.3000,"epx":5.250,"epy":12.450,"epv":0.100,"magvar":2.3,"speed":0.013,"climb":-0.100,"eps":24.90,"epc":0.20,"geoidSep":47.200,"eph":17.290,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41,"clockbias":817478,"clockdrift":367}
 {"class":"SKY","time":"2025-04-11T23:14:11.000Z","gdop":1.73,"hdop":0.91,"pdop":1.52,"tdop":0.81,"xdop":0.35,"ydop":0.83,"vdop":1.23,"uSat":12}
 {"class":"RTCM3","type":1006,"length":21,"station_id":41,"system":["GPS","GLONASS"],"refstation":false,"sro":false,"x":4472544.6659,"y":601634.1000,"z":4492545.0279,"h":0.0790}
 {"class":"RTCM3","type":1075,"length":303,"station_id":41,"gnssid":0,"subtype":"MSM5","tow":515670000,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":1057237621891137536,"MaskSig":1078067712,"MaskCell":64407719887,"NSat":9,"NSig":4,"NCell":36}
@@ -405,7 +405,7 @@ $GNGST,231412.00,27,0.20,0.13,90,0.052,0.080,0.10*7C
 {"class":"GST","time":"2025-04-11T23:14:12.000Z","rms":27.000,"major":0.200,"minor":0.130,"orient":90.000,"lat":0.052,"lon":0.080,"alt":0.100}
 $GNZDA,231412.00,11,04,2025,00,00*7E
 $GNGBS,231412.00,0.1,0.1,0.1,04,,73.7,45.5,1,1*5A
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:12.000Z","leapseconds":18,"ept":0.005,"lat":45.065772167,"lon":7.659063167,"altHAE":304.5000,"altMSL":257.3000,"alt":257.3000,"epx":0.100,"epy":0.100,"epv":0.100,"magvar":2.3,"speed":0.024,"climb":0.000,"eps":12.55,"epc":0.20,"geoidSep":47.200,"eph":17.100,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:12.000Z","leapseconds":18,"ept":0.005,"lat":45.065772167,"lon":7.659063167,"altHAE":304.5000,"altMSL":257.3000,"epx":0.100,"epy":0.100,"epv":0.100,"magvar":2.3,"speed":0.024,"climb":0.000,"eps":12.55,"epc":0.20,"geoidSep":47.200,"eph":17.100,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:12.000Z","rms":27.000,"major":0.200,"minor":0.130,"orient":90.000,"lat":0.052,"lon":0.080,"alt":0.100}
 {"class":"SKY","gdop":1.79,"hdop":0.90,"pdop":1.52,"tdop":0.85,"xdop":0.48,"ydop":0.59,"vdop":1.23,"uSat":12}
 {"class":"RTCM3","type":1125,"length":364,"station_id":41,"gnssid":3,"subtype":"MSM5","tow":515656000,"sync":"0","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":612509946264682496,"MaskSig":1090781698,"MaskCell":1016906383159163,"NSat":10,"NSig":5,"NCell":50}
@@ -449,7 +449,7 @@ $GPGGA,231412.00,4503.9463300,N,00739.5437900,E,5,38,0.90,257.30,M,47.200,M,0.0,
 $GPRMC,231412.00,A,4503.9463300,N,0739.5437900,E,0.0460,,110425,2.3,E*79
 $GPGSA,A,3,5,6,7,9,11,,,,,,,,1.5,0.9,1.2*31
 $GPGBS,231412.00,5.250,12.450,0.100,,,,*77
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:12.000Z","leapseconds":18,"ept":0.005,"lat":45.065772167,"lon":7.659063167,"altHAE":304.5000,"altMSL":257.3000,"alt":257.3000,"epx":5.250,"epy":12.450,"epv":0.100,"magvar":2.3,"speed":0.024,"climb":0.000,"eps":24.90,"epc":0.20,"geoidSep":47.200,"eph":17.100,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41,"clockbias":817846,"clockdrift":368}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:12.000Z","leapseconds":18,"ept":0.005,"lat":45.065772167,"lon":7.659063167,"altHAE":304.5000,"altMSL":257.3000,"epx":5.250,"epy":12.450,"epv":0.100,"magvar":2.3,"speed":0.024,"climb":0.000,"eps":24.90,"epc":0.20,"geoidSep":47.200,"eph":17.100,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41,"clockbias":817846,"clockdrift":368}
 {"class":"SKY","time":"2025-04-11T23:14:12.000Z","gdop":1.73,"hdop":0.90,"pdop":1.52,"tdop":0.81,"xdop":0.35,"ydop":0.83,"vdop":1.23,"uSat":12}
 {"class":"RTCM3","type":1075,"length":303,"station_id":41,"gnssid":0,"subtype":"MSM5","tow":515671000,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":1057237621891137536,"MaskSig":1078067712,"MaskCell":64407719887,"NSat":9,"NSig":4,"NCell":36}
 {"class":"RTCM3","type":1085,"length":262,"station_id":41,"gnssid":6,"subtype":"MSM5","tow":813359368,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":2019613744224534528,"MaskSig":1098907648,"MaskCell":133431295,"NSat":9,"NSig":3,"NCell":27}
@@ -497,7 +497,7 @@ $GNGST,231413.00,28,0.20,0.13,90,0.051,0.080,0.10*71
 {"class":"GST","time":"2025-04-11T23:14:13.000Z","rms":28.000,"major":0.200,"minor":0.130,"orient":90.000,"lat":0.051,"lon":0.080,"alt":0.100}
 $GNZDA,231413.00,11,04,2025,00,00*7F
 $GNGBS,231413.00,0.1,0.1,0.1,,,,,,*58
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:13.000Z","leapseconds":18,"ept":0.005,"lat":45.065772167,"lon":7.659063500,"altHAE":304.4000,"altMSL":257.2000,"alt":257.2000,"epx":0.100,"epy":0.100,"epv":0.100,"magvar":2.3,"speed":0.015,"climb":-0.100,"eps":12.55,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":28.690,"dgpsAge":0.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:13.000Z","leapseconds":18,"ept":0.005,"lat":45.065772167,"lon":7.659063500,"altHAE":304.4000,"altMSL":257.2000,"epx":0.100,"epy":0.100,"epv":0.100,"magvar":2.3,"speed":0.015,"climb":-0.100,"eps":12.55,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":28.690,"dgpsAge":0.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:13.000Z","rms":28.000,"major":0.200,"minor":0.130,"orient":90.000,"lat":0.051,"lon":0.080,"alt":0.100}
 {"class":"SKY","gdop":1.79,"hdop":0.88,"pdop":1.51,"tdop":0.85,"xdop":0.48,"ydop":0.59,"vdop":1.22,"uSat":12}
 {"class":"RTCM3","type":1125,"length":364,"station_id":41,"gnssid":3,"subtype":"MSM5","tow":515657000,"sync":"0","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":612509946264682496,"MaskSig":1090781698,"MaskCell":1016906383159163,"NSat":10,"NSig":5,"NCell":50}
@@ -536,7 +536,7 @@ $GPGGA,231413.00,4503.9463300,N,00739.5438100,E,5,39,0.88,257.20,M,47.200,M,0.0,
 $GPRMC,231413.00,A,4503.9463300,N,0739.5438100,E,0.0290,,110425,2.3,E*76
 $GPGSA,A,3,5,6,7,9,11,13,20,,,,,,1.5,0.9,1.2*31
 $GPGBS,231413.00,5.250,12.150,0.100,,,,*73
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:13.000Z","leapseconds":18,"ept":0.005,"lat":45.065772167,"lon":7.659063500,"altHAE":304.4000,"altMSL":257.2000,"alt":257.2000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.015,"climb":-0.100,"eps":24.60,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":28.690,"dgpsAge":0.0,"dgpsSta":41,"clockbias":818213,"clockdrift":368}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:13.000Z","leapseconds":18,"ept":0.005,"lat":45.065772167,"lon":7.659063500,"altHAE":304.4000,"altMSL":257.2000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.015,"climb":-0.100,"eps":24.60,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":28.690,"dgpsAge":0.0,"dgpsSta":41,"clockbias":818213,"clockdrift":368}
 {"class":"SKY","time":"2025-04-11T23:14:13.000Z","gdop":1.71,"hdop":0.88,"pdop":1.51,"tdop":0.81,"xdop":0.35,"ydop":0.81,"vdop":1.22,"uSat":12}
 {"class":"RTCM3","type":1008,"length":20,"station_id":41,"desc":"GPPNULLANTENNA","setup_id":0,"serial":""}
 {"class":"RTCM3","type":1033,"length":44,"station_id":41,"desc":"GPPNULLANTENNA","setup_id":0,"serial":"","receiver":"LEICA GR30","firmware":"4.80"}
@@ -587,7 +587,7 @@ $GNGST,231414.00,27,0.18,0.12,89,0.051,0.074,0.098*40
 {"class":"GST","time":"2025-04-11T23:14:14.000Z","rms":27.000,"major":0.180,"minor":0.120,"orient":89.000,"lat":0.051,"lon":0.074,"alt":0.098}
 $GNZDA,231414.00,11,04,2025,00,00*78
 $GNGBS,231414.00,0.1,0.1,0.1,23,,71.9,49.2,1,1*5E
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:14.000Z","leapseconds":18,"ept":0.005,"lat":45.065772167,"lon":7.659063833,"altHAE":304.4000,"altMSL":257.2000,"alt":257.2000,"epx":0.100,"epy":0.100,"epv":0.100,"magvar":2.3,"speed":0.014,"climb":0.000,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:14.000Z","leapseconds":18,"ept":0.005,"lat":45.065772167,"lon":7.659063833,"altHAE":304.4000,"altMSL":257.2000,"epx":0.100,"epy":0.100,"epv":0.100,"magvar":2.3,"speed":0.014,"climb":0.000,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:14.000Z","rms":27.000,"major":0.180,"minor":0.120,"orient":89.000,"lat":0.051,"lon":0.074,"alt":0.098}
 {"class":"SKY","gdop":1.79,"hdop":0.88,"pdop":1.45,"tdop":0.85,"xdop":0.48,"ydop":0.59,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1125,"length":364,"station_id":41,"gnssid":3,"subtype":"MSM5","tow":515658000,"sync":"0","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":612509946264682496,"MaskSig":1090781698,"MaskCell":1016906383159163,"NSat":10,"NSig":5,"NCell":50}
@@ -630,7 +630,7 @@ $GPGGA,231414.00,4503.9463300,N,00739.5438300,E,5,39,0.88,257.20,M,47.200,M,0.0,
 $GPRMC,231414.00,A,4503.9463300,N,0739.5438300,E,0.0280,,110425,2.3,E*72
 $GPGSA,A,3,5,6,7,9,11,,,,,,,,1.4,0.9,1.1*33
 $GPGBS,231414.00,5.250,12.150,0.100,,,,*74
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:14.000Z","leapseconds":18,"ept":0.005,"lat":45.065772167,"lon":7.659063833,"altHAE":304.4000,"altMSL":257.2000,"alt":257.2000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.014,"climb":0.000,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":818581,"clockdrift":368}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:14.000Z","leapseconds":18,"ept":0.005,"lat":45.065772167,"lon":7.659063833,"altHAE":304.4000,"altMSL":257.2000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.014,"climb":0.000,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":818581,"clockdrift":368}
 {"class":"SKY","time":"2025-04-11T23:14:14.000Z","gdop":1.65,"hdop":0.88,"pdop":1.45,"tdop":0.79,"xdop":0.35,"ydop":0.81,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1075,"length":303,"station_id":41,"gnssid":0,"subtype":"MSM5","tow":515673000,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":1057237621891137536,"MaskSig":1078067712,"MaskCell":64407719887,"NSat":9,"NSig":4,"NCell":36}
 {"class":"RTCM3","type":1085,"length":262,"station_id":41,"gnssid":6,"subtype":"MSM5","tow":813361368,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":2019613744224534528,"MaskSig":1098907648,"MaskCell":133431295,"NSat":9,"NSig":3,"NCell":27}
@@ -678,7 +678,7 @@ $GNGST,231415.00,28,0.18,0.12,89,0.051,0.073,0.097*46
 {"class":"GST","time":"2025-04-11T23:14:15.000Z","rms":28.000,"major":0.180,"minor":0.120,"orient":89.000,"lat":0.051,"lon":0.073,"alt":0.097}
 $GNZDA,231415.00,11,04,2025,00,00*79
 $GNGBS,231415.00,0.1,0.1,0.1,,,,,,*5E
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:15.000Z","leapseconds":18,"ept":0.005,"lat":45.065772167,"lon":7.659064167,"altHAE":304.4000,"altMSL":257.2000,"alt":257.2000,"epx":0.100,"epy":0.100,"epv":0.100,"magvar":2.3,"speed":0.016,"climb":0.000,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:15.000Z","leapseconds":18,"ept":0.005,"lat":45.065772167,"lon":7.659064167,"altHAE":304.4000,"altMSL":257.2000,"epx":0.100,"epy":0.100,"epv":0.100,"magvar":2.3,"speed":0.016,"climb":0.000,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:15.000Z","rms":28.000,"major":0.180,"minor":0.120,"orient":89.000,"lat":0.051,"lon":0.073,"alt":0.097}
 {"class":"SKY","gdop":1.79,"hdop":0.88,"pdop":1.45,"tdop":0.85,"xdop":0.48,"ydop":0.59,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1125,"length":364,"station_id":41,"gnssid":3,"subtype":"MSM5","tow":515659000,"sync":"0","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":612509946264682496,"MaskSig":1090781698,"MaskCell":1016906383159163,"NSat":10,"NSig":5,"NCell":50}
@@ -722,7 +722,7 @@ $GPGGA,231415.00,4503.9463300,N,00739.5438500,E,5,39,0.88,257.20,M,47.200,M,0.0,
 $GPRMC,231415.00,A,4503.9463300,N,0739.5438500,E,0.0320,,110425,2.3,E*7E
 $GPGSA,A,3,5,6,7,9,11,,,,,,,,1.4,0.9,1.1*33
 $GPGBS,231415.00,5.250,12.150,0.100,,,,*75
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:15.000Z","leapseconds":18,"ept":0.005,"lat":45.065772167,"lon":7.659064167,"altHAE":304.4000,"altMSL":257.2000,"alt":257.2000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.016,"climb":0.000,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":818949,"clockdrift":368}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:15.000Z","leapseconds":18,"ept":0.005,"lat":45.065772167,"lon":7.659064167,"altHAE":304.4000,"altMSL":257.2000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.016,"climb":0.000,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":818949,"clockdrift":368}
 {"class":"SKY","time":"2025-04-11T23:14:15.000Z","gdop":1.65,"hdop":0.88,"pdop":1.45,"tdop":0.79,"xdop":0.35,"ydop":0.81,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1075,"length":303,"station_id":41,"gnssid":0,"subtype":"MSM5","tow":515674000,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":1057237621891137536,"MaskSig":1078067712,"MaskCell":64407719887,"NSat":9,"NSig":4,"NCell":36}
 {"class":"RTCM3","type":1085,"length":262,"station_id":41,"gnssid":6,"subtype":"MSM5","tow":813362368,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":2019613744224534528,"MaskSig":1098907648,"MaskCell":133431295,"NSat":9,"NSig":3,"NCell":27}
@@ -770,7 +770,7 @@ $GNGST,231416.00,28,0.19,0.12,89,0.050,0.077,0.098*4E
 {"class":"GST","time":"2025-04-11T23:14:16.000Z","rms":28.000,"major":0.190,"minor":0.120,"orient":89.000,"lat":0.050,"lon":0.077,"alt":0.098}
 $GNZDA,231416.00,11,04,2025,00,00*7A
 $GNGBS,231416.00,0.1,0.1,0.1,04,,61.0,41.7,1,1*5C
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:16.000Z","leapseconds":18,"ept":0.005,"lat":45.065772167,"lon":7.659064500,"altHAE":304.4000,"altMSL":257.2000,"alt":257.2000,"epx":0.100,"epy":0.100,"epv":0.100,"magvar":2.3,"speed":0.026,"climb":0.000,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":17.100,"sep":27.930,"dgpsAge":0.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:16.000Z","leapseconds":18,"ept":0.005,"lat":45.065772167,"lon":7.659064500,"altHAE":304.4000,"altMSL":257.2000,"epx":0.100,"epy":0.100,"epv":0.100,"magvar":2.3,"speed":0.026,"climb":0.000,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":17.100,"sep":27.930,"dgpsAge":0.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:16.000Z","rms":28.000,"major":0.190,"minor":0.120,"orient":89.000,"lat":0.050,"lon":0.077,"alt":0.098}
 {"class":"SKY","gdop":1.79,"hdop":0.90,"pdop":1.47,"tdop":0.85,"xdop":0.48,"ydop":0.59,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1125,"length":364,"station_id":41,"gnssid":3,"subtype":"MSM5","tow":515660000,"sync":"0","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":612509946264682496,"MaskSig":1090781698,"MaskCell":1016906383159163,"NSat":10,"NSig":5,"NCell":50}
@@ -813,7 +813,7 @@ $GPGGA,231416.00,4503.9463300,N,00739.5438700,E,5,37,0.90,257.20,M,47.200,M,0.0,
 $GPRMC,231416.00,A,4503.9463300,N,0739.5438700,E,0.0510,,110425,2.3,E*7A
 $GPGSA,A,3,5,6,7,9,11,,,,,,,,1.5,0.9,1.1*32
 $GPGBS,231416.00,5.250,12.450,0.100,,,,*73
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:16.000Z","leapseconds":18,"ept":0.005,"lat":45.065772167,"lon":7.659064500,"altHAE":304.4000,"altMSL":257.2000,"alt":257.2000,"epx":5.250,"epy":12.450,"epv":0.100,"magvar":2.3,"speed":0.026,"climb":0.000,"eps":24.60,"epc":0.20,"geoidSep":47.200,"eph":17.100,"sep":27.930,"dgpsAge":0.0,"dgpsSta":41,"clockbias":819317,"clockdrift":368}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:16.000Z","leapseconds":18,"ept":0.005,"lat":45.065772167,"lon":7.659064500,"altHAE":304.4000,"altMSL":257.2000,"epx":5.250,"epy":12.450,"epv":0.100,"magvar":2.3,"speed":0.026,"climb":0.000,"eps":24.60,"epc":0.20,"geoidSep":47.200,"eph":17.100,"sep":27.930,"dgpsAge":0.0,"dgpsSta":41,"clockbias":819317,"clockdrift":368}
 {"class":"SKY","time":"2025-04-11T23:14:16.000Z","gdop":1.66,"hdop":0.90,"pdop":1.47,"tdop":0.79,"xdop":0.35,"ydop":0.83,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1006,"length":21,"station_id":41,"system":["GPS","GLONASS"],"refstation":false,"sro":false,"x":4472544.6659,"y":601634.1000,"z":4492545.0279,"h":0.0790}
 {"class":"RTCM3","type":1019,"length":61,"data":["0x3f","0xb0","0x53","0x90","0x7d","0x73","0xae","0x7c","0xce","0x00","0x00","0x91","0x1c","0x86","0xd1","0xae","0xf6","0xcd","0x30","0x2d","0xad","0x40","0x07","0xf8","0xf7","0xca","0x00","0x3d","0xe1","0x72","0x17","0xe4","0xa1","0x0d","0xde","0x66","0x7c","0xce","0x00","0x0d","0x6f","0xc9","0x35","0x3c","0xff","0xe4","0x27","0x1b","0x04","0xa2","0x13","0xe2","0x02","0xd5","0xb0","0x36","0xff","0xa8","0xb8","0xec","0x00"]}
@@ -943,7 +943,7 @@ $GNGST,231417.00,29,0.19,0.12,89,0.050,0.078,0.098*41
 {"class":"GST","time":"2025-04-11T23:14:17.000Z","rms":29.000,"major":0.190,"minor":0.120,"orient":89.000,"lat":0.050,"lon":0.078,"alt":0.098}
 $GNZDA,231417.00,11,04,2025,00,00*7B
 $GNGBS,231417.00,0.0,0.1,0.1,,,,,,*5D
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:17.000Z","leapseconds":18,"ept":0.005,"lat":45.065772167,"lon":7.659065000,"altHAE":304.3000,"altMSL":257.1000,"alt":257.1000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.020,"climb":-0.100,"eps":12.55,"epc":0.20,"geoidSep":47.200,"eph":17.100,"sep":27.930,"dgpsAge":0.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:17.000Z","leapseconds":18,"ept":0.005,"lat":45.065772167,"lon":7.659065000,"altHAE":304.3000,"altMSL":257.1000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.020,"climb":-0.100,"eps":12.55,"epc":0.20,"geoidSep":47.200,"eph":17.100,"sep":27.930,"dgpsAge":0.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:17.000Z","rms":29.000,"major":0.190,"minor":0.120,"orient":89.000,"lat":0.050,"lon":0.078,"alt":0.098}
 {"class":"SKY","gdop":1.79,"hdop":0.90,"pdop":1.47,"tdop":0.85,"xdop":0.48,"ydop":0.59,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1125,"length":364,"station_id":41,"gnssid":3,"subtype":"MSM5","tow":515661000,"sync":"0","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":612509946264682496,"MaskSig":1090781698,"MaskCell":1016906383159163,"NSat":10,"NSig":5,"NCell":50}
@@ -986,7 +986,7 @@ $GPGGA,231417.00,4503.9463300,N,00739.5439000,E,5,37,0.90,257.10,M,47.200,M,0.0,
 $GPRMC,231417.00,A,4503.9463300,N,0739.5439000,E,0.0380,,110425,2.3,E*72
 $GPGSA,A,3,5,6,7,9,11,,,,,,,,1.5,0.9,1.1*32
 $GPGBS,231417.00,5.250,12.450,0.100,,,,*72
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:17.000Z","leapseconds":18,"ept":0.005,"lat":45.065772167,"lon":7.659065000,"altHAE":304.3000,"altMSL":257.1000,"alt":257.1000,"epx":5.250,"epy":12.450,"epv":0.100,"magvar":2.3,"speed":0.020,"climb":-0.100,"eps":24.90,"epc":0.20,"geoidSep":47.200,"eph":17.100,"sep":27.930,"dgpsAge":0.0,"dgpsSta":41,"clockbias":819684,"clockdrift":368}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:17.000Z","leapseconds":18,"ept":0.005,"lat":45.065772167,"lon":7.659065000,"altHAE":304.3000,"altMSL":257.1000,"epx":5.250,"epy":12.450,"epv":0.100,"magvar":2.3,"speed":0.020,"climb":-0.100,"eps":24.90,"epc":0.20,"geoidSep":47.200,"eph":17.100,"sep":27.930,"dgpsAge":0.0,"dgpsSta":41,"clockbias":819684,"clockdrift":368}
 {"class":"SKY","time":"2025-04-11T23:14:17.000Z","gdop":1.66,"hdop":0.90,"pdop":1.47,"tdop":0.79,"xdop":0.35,"ydop":0.83,"vdop":1.15,"uSat":12}
 $GNRMC,231418.00,A,4503.94634,N,00739.54393,E,0.032,,110425,,,F,V*17
 $GNVTG,,T,,M,0.032,N,0.059,K,D*35
@@ -1029,7 +1029,7 @@ $GNGST,231418.00,30,0.18,0.12,87,0.049,0.075,0.098*4C
 {"class":"GST","time":"2025-04-11T23:14:18.000Z","rms":30.000,"major":0.180,"minor":0.120,"orient":87.000,"lat":0.049,"lon":0.075,"alt":0.098}
 $GNZDA,231418.00,11,04,2025,00,00*74
 $GNGBS,231418.00,0.0,0.1,0.1,,,,,,*52
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:18.000Z","leapseconds":18,"ept":0.005,"lat":45.065772333,"lon":7.659065500,"altHAE":304.3000,"altMSL":257.1000,"alt":257.1000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.016,"climb":0.000,"eps":12.55,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":1.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:18.000Z","leapseconds":18,"ept":0.005,"lat":45.065772333,"lon":7.659065500,"altHAE":304.3000,"altMSL":257.1000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.016,"climb":0.000,"eps":12.55,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":1.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:18.000Z","rms":30.000,"major":0.180,"minor":0.120,"orient":87.000,"lat":0.049,"lon":0.075,"alt":0.098}
 {"class":"SKY","gdop":1.79,"hdop":0.88,"pdop":1.45,"tdop":0.85,"xdop":0.48,"ydop":0.59,"vdop":1.15,"uSat":12}
 $GPGSV,12,1,48,04,02,085,00,05,31,311,42,06,16,202,22,07,65,066,25*4C
@@ -1071,7 +1071,7 @@ $GPGGA,231418.00,4503.9463400,N,00739.5439300,E,5,36,0.88,257.10,M,47.200,M,1.0,
 $GPRMC,231418.00,A,4503.9463400,N,0739.5439300,E,0.0320,,110425,2.3,E*73
 $GPGSA,A,3,5,6,7,9,11,13,,,,,,,1.4,0.9,1.1*31
 $GPGBS,231418.00,5.250,12.150,0.100,,,,*78
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:18.000Z","leapseconds":18,"ept":0.005,"lat":45.065772333,"lon":7.659065500,"altHAE":304.3000,"altMSL":257.1000,"alt":257.1000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.016,"climb":0.000,"eps":24.60,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":1.0,"dgpsSta":41,"clockbias":820052,"clockdrift":368}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:18.000Z","leapseconds":18,"ept":0.005,"lat":45.065772333,"lon":7.659065500,"altHAE":304.3000,"altMSL":257.1000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.016,"climb":0.000,"eps":24.60,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":1.0,"dgpsSta":41,"clockbias":820052,"clockdrift":368}
 {"class":"SKY","time":"2025-04-11T23:14:18.000Z","gdop":1.65,"hdop":0.88,"pdop":1.45,"tdop":0.79,"xdop":0.35,"ydop":0.81,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1075,"length":303,"station_id":41,"gnssid":0,"subtype":"MSM5","tow":515676000,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":1057237621891137536,"MaskSig":1078067712,"MaskCell":64407719887,"NSat":9,"NSig":4,"NCell":36}
 {"class":"RTCM3","type":1085,"length":262,"station_id":41,"gnssid":6,"subtype":"MSM5","tow":813364368,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":2019613744224534528,"MaskSig":1098907648,"MaskCell":133431295,"NSat":9,"NSig":3,"NCell":27}
@@ -1127,7 +1127,7 @@ $GNGST,231419.00,32,0.18,0.12,87,0.049,0.074,0.097*41
 {"class":"GST","time":"2025-04-11T23:14:19.000Z","rms":32.000,"major":0.180,"minor":0.120,"orient":87.000,"lat":0.049,"lon":0.074,"alt":0.097}
 $GNZDA,231419.00,11,04,2025,00,00*75
 $GNGBS,231419.00,0.0,0.1,0.1,23,,74.9,50.2,1,1*5F
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:19.000Z","leapseconds":18,"ept":0.005,"lat":45.065772333,"lon":7.659065833,"altHAE":304.3000,"altMSL":257.1000,"alt":257.1000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.024,"climb":0.000,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:19.000Z","leapseconds":18,"ept":0.005,"lat":45.065772333,"lon":7.659065833,"altHAE":304.3000,"altMSL":257.1000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.024,"climb":0.000,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:19.000Z","rms":32.000,"major":0.180,"minor":0.120,"orient":87.000,"lat":0.049,"lon":0.074,"alt":0.097}
 {"class":"SKY","gdop":1.79,"hdop":0.88,"pdop":1.45,"tdop":0.85,"xdop":0.48,"ydop":0.59,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1125,"length":372,"station_id":41,"gnssid":3,"subtype":"MSM5","tow":515663000,"sync":"0","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":612509946264682496,"MaskSig":1090781698,"MaskCell":1016906383224699,"NSat":10,"NSig":5,"NCell":50}
@@ -1170,7 +1170,7 @@ $GPGGA,231419.00,4503.9463400,N,00739.5439500,E,5,36,0.88,257.10,M,47.200,M,0.0,
 $GPRMC,231419.00,A,4503.9463400,N,0739.5439500,E,0.0460,,110425,2.3,E*77
 $GPGSA,A,3,5,6,7,9,11,,,,,,,,1.4,0.9,1.1*33
 $GPGBS,231419.00,5.250,12.150,0.100,,,,*79
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:19.000Z","leapseconds":18,"ept":0.005,"lat":45.065772333,"lon":7.659065833,"altHAE":304.3000,"altMSL":257.1000,"alt":257.1000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.024,"climb":0.000,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":820420,"clockdrift":368}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:19.000Z","leapseconds":18,"ept":0.005,"lat":45.065772333,"lon":7.659065833,"altHAE":304.3000,"altMSL":257.1000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.024,"climb":0.000,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":820420,"clockdrift":368}
 {"class":"SKY","time":"2025-04-11T23:14:19.000Z","gdop":1.65,"hdop":0.88,"pdop":1.45,"tdop":0.79,"xdop":0.35,"ydop":0.81,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1075,"length":303,"station_id":41,"gnssid":0,"subtype":"MSM5","tow":515678000,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":1057237621891137536,"MaskSig":1078067712,"MaskCell":64407719887,"NSat":9,"NSig":4,"NCell":36}
 {"class":"RTCM3","type":1085,"length":262,"station_id":41,"gnssid":6,"subtype":"MSM5","tow":813366368,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":2019613744224534528,"MaskSig":1098907648,"MaskCell":133431295,"NSat":9,"NSig":3,"NCell":27}
@@ -1219,7 +1219,7 @@ $GNGST,231420.00,31,0.18,0.12,87,0.048,0.074,0.096*48
 {"class":"GST","time":"2025-04-11T23:14:20.000Z","rms":31.000,"major":0.180,"minor":0.120,"orient":87.000,"lat":0.048,"lon":0.074,"alt":0.096}
 $GNZDA,231420.00,11,04,2025,00,00*7F
 $GNGBS,231420.00,0.0,0.1,0.1,,,,,,*59
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:20.000Z","leapseconds":18,"ept":0.005,"lat":45.065772333,"lon":7.659066167,"altHAE":304.2000,"altMSL":257.0000,"alt":257.0000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.010,"climb":-0.100,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:20.000Z","leapseconds":18,"ept":0.005,"lat":45.065772333,"lon":7.659066167,"altHAE":304.2000,"altMSL":257.0000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.010,"climb":-0.100,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:20.000Z","rms":31.000,"major":0.180,"minor":0.120,"orient":87.000,"lat":0.048,"lon":0.074,"alt":0.096}
 {"class":"SKY","gdop":1.79,"hdop":0.88,"pdop":1.45,"tdop":0.85,"xdop":0.48,"ydop":0.59,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1125,"length":364,"station_id":41,"gnssid":3,"subtype":"MSM5","tow":515664000,"sync":"0","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":612509946264682496,"MaskSig":1090781698,"MaskCell":1016837663747963,"NSat":10,"NSig":5,"NCell":50}
@@ -1263,7 +1263,7 @@ $GPGGA,231420.00,4503.9463400,N,00739.5439700,E,5,38,0.88,257.00,M,47.200,M,0.0,
 $GPRMC,231420.00,A,4503.9463400,N,0739.5439700,E,0.0200,,110425,2.3,E*7F
 $GPGSA,A,3,5,6,7,9,11,,,,,,,,1.4,0.9,1.1*33
 $GPGBS,231420.00,5.250,12.150,0.100,,,,*73
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:20.000Z","leapseconds":18,"ept":0.005,"lat":45.065772333,"lon":7.659066167,"altHAE":304.2000,"altMSL":257.0000,"alt":257.0000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.010,"climb":-0.100,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":820788,"clockdrift":368}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:20.000Z","leapseconds":18,"ept":0.005,"lat":45.065772333,"lon":7.659066167,"altHAE":304.2000,"altMSL":257.0000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.010,"climb":-0.100,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":820788,"clockdrift":368}
 {"class":"SKY","time":"2025-04-11T23:14:20.000Z","gdop":1.65,"hdop":0.88,"pdop":1.45,"tdop":0.79,"xdop":0.35,"ydop":0.81,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1075,"length":303,"station_id":41,"gnssid":0,"subtype":"MSM5","tow":515679000,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":1057237621891137536,"MaskSig":1078067712,"MaskCell":64407719887,"NSat":9,"NSig":4,"NCell":36}
 {"class":"RTCM3","type":1085,"length":262,"station_id":41,"gnssid":6,"subtype":"MSM5","tow":813367368,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":2019613744224534528,"MaskSig":1098907648,"MaskCell":133431295,"NSat":9,"NSig":3,"NCell":27}
@@ -1312,7 +1312,7 @@ $GNGST,231421.00,31,0.18,0.12,87,0.048,0.073,0.096*4E
 {"class":"GST","time":"2025-04-11T23:14:21.000Z","rms":31.000,"major":0.180,"minor":0.120,"orient":87.000,"lat":0.048,"lon":0.073,"alt":0.096}
 $GNZDA,231421.00,11,04,2025,00,00*7E
 $GNGBS,231421.00,0.0,0.1,0.1,,,,,,*58
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:21.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659066667,"altHAE":304.2000,"altMSL":257.0000,"alt":257.0000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.011,"climb":0.000,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:21.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659066667,"altHAE":304.2000,"altMSL":257.0000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.011,"climb":0.000,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:21.000Z","rms":31.000,"major":0.180,"minor":0.120,"orient":87.000,"lat":0.048,"lon":0.073,"alt":0.096}
 {"class":"SKY","gdop":1.79,"hdop":0.88,"pdop":1.45,"tdop":0.85,"xdop":0.48,"ydop":0.59,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1125,"length":372,"station_id":41,"gnssid":3,"subtype":"MSM5","tow":515665000,"sync":"0","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":612509946264682496,"MaskSig":1090781698,"MaskCell":1016906383224699,"NSat":10,"NSig":5,"NCell":50}
@@ -1355,7 +1355,7 @@ $GPGGA,231421.00,4503.9463500,N,00739.5440000,E,5,38,0.88,257.00,M,47.200,M,0.0,
 $GPRMC,231421.00,A,4503.9463500,N,0739.5440000,E,0.0210,,110425,2.3,E*77
 $GPGSA,A,3,5,6,7,9,11,,,,,,,,1.4,0.9,1.1*33
 $GPGBS,231421.00,5.250,12.150,0.100,,,,*72
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:21.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659066667,"altHAE":304.2000,"altMSL":257.0000,"alt":257.0000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.011,"climb":0.000,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":821157,"clockdrift":368}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:21.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659066667,"altHAE":304.2000,"altMSL":257.0000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.011,"climb":0.000,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":821157,"clockdrift":368}
 {"class":"SKY","time":"2025-04-11T23:14:21.000Z","gdop":1.65,"hdop":0.88,"pdop":1.45,"tdop":0.79,"xdop":0.35,"ydop":0.81,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1006,"length":21,"station_id":41,"system":["GPS","GLONASS"],"refstation":false,"sro":false,"x":4472544.6659,"y":601634.1000,"z":4492545.0279,"h":0.0790}
 {"class":"RTCM3","type":1075,"length":303,"station_id":41,"gnssid":0,"subtype":"MSM5","tow":515680000,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":1057237621891137536,"MaskSig":1078067712,"MaskCell":64407719887,"NSat":9,"NSig":4,"NCell":36}
@@ -1405,7 +1405,7 @@ $GNGST,231422.00,28,0.17,0.12,89,0.048,0.070,0.091*40
 {"class":"GST","time":"2025-04-11T23:14:22.000Z","rms":28.000,"major":0.170,"minor":0.120,"orient":89.000,"lat":0.048,"lon":0.070,"alt":0.091}
 $GNZDA,231422.00,11,04,2025,00,00*7D
 $GNGBS,231422.00,0.0,0.1,0.1,04,,67.7,42.5,1,1*5A
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:22.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659067167,"altHAE":304.1000,"altMSL":256.9000,"alt":256.9000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.020,"climb":-0.100,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:22.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659067167,"altHAE":304.1000,"altMSL":256.9000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.020,"climb":-0.100,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:22.000Z","rms":28.000,"major":0.170,"minor":0.120,"orient":89.000,"lat":0.048,"lon":0.070,"alt":0.091}
 {"class":"SKY","gdop":1.79,"hdop":0.88,"pdop":1.45,"tdop":0.85,"xdop":0.48,"ydop":0.59,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1125,"length":364,"station_id":41,"gnssid":3,"subtype":"MSM5","tow":515666000,"sync":"0","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":612509946264682496,"MaskSig":1090781698,"MaskCell":1016906383159163,"NSat":10,"NSig":5,"NCell":50}
@@ -1448,7 +1448,7 @@ $GPGGA,231422.00,4503.9463500,N,00739.5440300,E,5,37,0.88,256.90,M,47.200,M,0.0,
 $GPRMC,231422.00,A,4503.9463500,N,0739.5440300,E,0.0380,,110425,2.3,E*7F
 $GPGSA,A,3,5,6,7,9,11,,,,,,,,1.4,0.9,1.1*33
 $GPGBS,231422.00,5.250,12.150,0.100,,,,*71
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:22.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659067167,"altHAE":304.1000,"altMSL":256.9000,"alt":256.9000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.020,"climb":-0.100,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":821525,"clockdrift":368}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:22.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659067167,"altHAE":304.1000,"altMSL":256.9000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.020,"climb":-0.100,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":821525,"clockdrift":368}
 {"class":"SKY","time":"2025-04-11T23:14:22.000Z","gdop":1.65,"hdop":0.88,"pdop":1.45,"tdop":0.79,"xdop":0.35,"ydop":0.81,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1075,"length":303,"station_id":41,"gnssid":0,"subtype":"MSM5","tow":515681000,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":1057237621891137536,"MaskSig":1078067712,"MaskCell":64407719887,"NSat":9,"NSig":4,"NCell":36}
 {"class":"RTCM3","type":1085,"length":262,"station_id":41,"gnssid":6,"subtype":"MSM5","tow":813369368,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":2019613744224534528,"MaskSig":1098907648,"MaskCell":133431295,"NSat":9,"NSig":3,"NCell":27}
@@ -1499,7 +1499,7 @@ $GNGST,231423.00,28,0.17,0.12,89,0.048,0.070,0.090*40
 {"class":"GST","time":"2025-04-11T23:14:23.000Z","rms":28.000,"major":0.170,"minor":0.120,"orient":89.000,"lat":0.048,"lon":0.070,"alt":0.090}
 $GNZDA,231423.00,11,04,2025,00,00*7C
 $GNGBS,231423.00,0.0,0.1,0.1,23,,77.2,53.1,1,1*5E
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:23.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659067500,"altHAE":304.1000,"altMSL":256.9000,"alt":256.9000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.014,"climb":0.000,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:23.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659067500,"altHAE":304.1000,"altMSL":256.9000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.014,"climb":0.000,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:23.000Z","rms":28.000,"major":0.170,"minor":0.120,"orient":89.000,"lat":0.048,"lon":0.070,"alt":0.090}
 {"class":"SKY","gdop":1.79,"hdop":0.88,"pdop":1.45,"tdop":0.85,"xdop":0.48,"ydop":0.59,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1125,"length":364,"station_id":41,"gnssid":3,"subtype":"MSM5","tow":515667000,"sync":"0","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":612509946264682496,"MaskSig":1090781698,"MaskCell":1016906383159163,"NSat":10,"NSig":5,"NCell":50}
@@ -1542,7 +1542,7 @@ $GPGGA,231423.00,4503.9463500,N,00739.5440500,E,5,37,0.88,256.90,M,47.200,M,0.0,
 $GPRMC,231423.00,A,4503.9463500,N,0739.5440500,E,0.0280,,110425,2.3,E*79
 $GPGSA,A,3,5,6,7,9,11,,,,,,,,1.4,0.9,1.1*33
 $GPGBS,231423.00,5.250,12.150,0.100,,,,*70
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:23.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659067500,"altHAE":304.1000,"altMSL":256.9000,"alt":256.9000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.014,"climb":0.000,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":821893,"clockdrift":368}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:23.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659067500,"altHAE":304.1000,"altMSL":256.9000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.014,"climb":0.000,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":821893,"clockdrift":368}
 {"class":"SKY","time":"2025-04-11T23:14:23.000Z","gdop":1.65,"hdop":0.88,"pdop":1.45,"tdop":0.79,"xdop":0.35,"ydop":0.81,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1008,"length":20,"station_id":41,"desc":"GPPNULLANTENNA","setup_id":0,"serial":""}
 {"class":"RTCM3","type":1033,"length":44,"station_id":41,"desc":"GPPNULLANTENNA","setup_id":0,"serial":"","receiver":"LEICA GR30","firmware":"4.80"}
@@ -1596,7 +1596,7 @@ $GNGST,231424.00,24,0.17,0.12,89,0.047,0.069,0.089*44
 {"class":"GST","time":"2025-04-11T23:14:24.000Z","rms":24.000,"major":0.170,"minor":0.120,"orient":89.000,"lat":0.047,"lon":0.069,"alt":0.089}
 $GNZDA,231424.00,11,04,2025,00,00*7B
 $GNGBS,231424.00,0.0,0.1,0.1,,,,,,*5D
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:24.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659067833,"altHAE":304.1000,"altMSL":256.9000,"alt":256.9000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.018,"climb":0.000,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:24.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659067833,"altHAE":304.1000,"altMSL":256.9000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.018,"climb":0.000,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:24.000Z","rms":24.000,"major":0.170,"minor":0.120,"orient":89.000,"lat":0.047,"lon":0.069,"alt":0.089}
 {"class":"SKY","gdop":1.79,"hdop":0.88,"pdop":1.45,"tdop":0.85,"xdop":0.48,"ydop":0.59,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1125,"length":364,"station_id":41,"gnssid":3,"subtype":"MSM5","tow":515668000,"sync":"0","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":612509946264682496,"MaskSig":1090781698,"MaskCell":1016906383159163,"NSat":10,"NSig":5,"NCell":50}
@@ -1640,7 +1640,7 @@ $GPGGA,231424.00,4503.9463600,N,00739.5440700,E,5,37,0.88,256.90,M,47.200,M,0.0,
 $GPRMC,231424.00,A,4503.9463600,N,0739.5440700,E,0.0350,,110425,2.3,E*73
 $GPGSA,A,3,5,6,7,9,11,,,,,,,,1.4,0.9,1.1*33
 $GPGBS,231424.00,5.250,12.150,0.100,,,,*77
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:24.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659067833,"altHAE":304.1000,"altMSL":256.9000,"alt":256.9000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.018,"climb":0.000,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":822261,"clockdrift":368}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:24.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659067833,"altHAE":304.1000,"altMSL":256.9000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.018,"climb":0.000,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":822261,"clockdrift":368}
 {"class":"SKY","time":"2025-04-11T23:14:24.000Z","gdop":1.65,"hdop":0.88,"pdop":1.45,"tdop":0.79,"xdop":0.35,"ydop":0.81,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1075,"length":303,"station_id":41,"gnssid":0,"subtype":"MSM5","tow":515683000,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":1057237621891137536,"MaskSig":1078067712,"MaskCell":64407719887,"NSat":9,"NSig":4,"NCell":36}
 {"class":"RTCM3","type":1085,"length":262,"station_id":41,"gnssid":6,"subtype":"MSM5","tow":813371368,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":2019613744224534528,"MaskSig":1098907648,"MaskCell":133431295,"NSat":9,"NSig":3,"NCell":27}
@@ -1691,7 +1691,7 @@ $GNGST,231425.00,28,0.18,0.12,90,0.047,0.074,0.090*4A
 {"class":"GST","time":"2025-04-11T23:14:25.000Z","rms":28.000,"major":0.180,"minor":0.120,"orient":90.000,"lat":0.047,"lon":0.074,"alt":0.090}
 $GNZDA,231425.00,11,04,2025,00,00*7A
 $GNGBS,231425.00,0.0,0.1,0.1,04,,70.7,42.5,1,1*5B
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:25.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659068167,"altHAE":304.0000,"altMSL":256.8000,"alt":256.8000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.022,"climb":-0.100,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:25.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659068167,"altHAE":304.0000,"altMSL":256.8000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.022,"climb":-0.100,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:25.000Z","rms":28.000,"major":0.180,"minor":0.120,"orient":90.000,"lat":0.047,"lon":0.074,"alt":0.090}
 {"class":"SKY","gdop":1.79,"hdop":0.88,"pdop":1.45,"tdop":0.85,"xdop":0.48,"ydop":0.59,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1125,"length":364,"station_id":41,"gnssid":3,"subtype":"MSM5","tow":515669000,"sync":"0","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":612509946264682496,"MaskSig":1090781698,"MaskCell":1016906383159163,"NSat":10,"NSig":5,"NCell":50}
@@ -1734,7 +1734,7 @@ $GPGGA,231425.00,4503.9463600,N,00739.5440900,E,5,38,0.88,256.80,M,47.200,M,0.0,
 $GPRMC,231425.00,A,4503.9463600,N,0739.5440900,E,0.0430,,110425,2.3,E*7D
 $GPGSA,A,3,5,6,7,9,11,,,,,,,,1.4,0.9,1.1*33
 $GPGBS,231425.00,5.250,12.150,0.100,,,,*76
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:25.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659068167,"altHAE":304.0000,"altMSL":256.8000,"alt":256.8000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.022,"climb":-0.100,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":822630,"clockdrift":368}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:25.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659068167,"altHAE":304.0000,"altMSL":256.8000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.022,"climb":-0.100,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":822630,"clockdrift":368}
 {"class":"SKY","time":"2025-04-11T23:14:25.000Z","gdop":1.65,"hdop":0.88,"pdop":1.45,"tdop":0.79,"xdop":0.35,"ydop":0.81,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1075,"length":303,"station_id":41,"gnssid":0,"subtype":"MSM5","tow":515684000,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":1057237621891137536,"MaskSig":1078067712,"MaskCell":64407719887,"NSat":9,"NSig":4,"NCell":36}
 {"class":"RTCM3","type":1085,"length":262,"station_id":41,"gnssid":6,"subtype":"MSM5","tow":813372368,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":2019613744224534528,"MaskSig":1098907648,"MaskCell":133431295,"NSat":9,"NSig":3,"NCell":27}
@@ -1785,7 +1785,7 @@ $GNGST,231426.00,28,0.18,0.11,90,0.047,0.074,0.090*4A
 {"class":"GST","time":"2025-04-11T23:14:26.000Z","rms":28.000,"major":0.180,"minor":0.110,"orient":90.000,"lat":0.047,"lon":0.074,"alt":0.090}
 $GNZDA,231426.00,11,04,2025,00,00*79
 $GNGBS,231426.00,0.0,0.1,0.1,,,,,,*5F
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:26.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659068333,"altHAE":304.0000,"altMSL":256.8000,"alt":256.8000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.023,"climb":0.000,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:26.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659068333,"altHAE":304.0000,"altMSL":256.8000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.023,"climb":0.000,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:26.000Z","rms":28.000,"major":0.180,"minor":0.110,"orient":90.000,"lat":0.047,"lon":0.074,"alt":0.090}
 {"class":"SKY","gdop":1.79,"hdop":0.88,"pdop":1.45,"tdop":0.85,"xdop":0.48,"ydop":0.59,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1125,"length":364,"station_id":41,"gnssid":3,"subtype":"MSM5","tow":515670000,"sync":"0","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":612509946264682496,"MaskSig":1090781698,"MaskCell":1016906383159163,"NSat":10,"NSig":5,"NCell":50}
@@ -1825,7 +1825,7 @@ $GPGGA,231426.00,4503.9463600,N,00739.5441000,E,5,38,0.88,256.80,M,47.200,M,0.0,
 $GPRMC,231426.00,A,4503.9463600,N,0739.5441000,E,0.0440,,110425,2.3,E*71
 $GPGSA,A,3,5,6,7,9,11,13,20,,,,,,1.4,0.9,1.1*33
 $GPGBS,231426.00,5.250,12.150,0.100,,,,*75
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:26.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659068333,"altHAE":304.0000,"altMSL":256.8000,"alt":256.8000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.023,"climb":0.000,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":822998,"clockdrift":369}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:26.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659068333,"altHAE":304.0000,"altMSL":256.8000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.023,"climb":0.000,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":822998,"clockdrift":369}
 {"class":"SKY","time":"2025-04-11T23:14:26.000Z","gdop":1.65,"hdop":0.88,"pdop":1.45,"tdop":0.79,"xdop":0.35,"ydop":0.81,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1006,"length":21,"station_id":41,"system":["GPS","GLONASS"],"refstation":false,"sro":false,"x":4472544.6659,"y":601634.1000,"z":4492545.0279,"h":0.0790}
 {"class":"RTCM3","type":1075,"length":303,"station_id":41,"gnssid":0,"subtype":"MSM5","tow":515685000,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":1057237621891137536,"MaskSig":1078067712,"MaskCell":64407719887,"NSat":9,"NSig":4,"NCell":36}
@@ -1877,7 +1877,7 @@ $GNGST,231427.00,28,0.18,0.11,90,0.046,0.073,0.089*45
 {"class":"GST","time":"2025-04-11T23:14:27.000Z","rms":28.000,"major":0.180,"minor":0.110,"orient":90.000,"lat":0.046,"lon":0.073,"alt":0.089}
 $GNZDA,231427.00,11,04,2025,00,00*78
 $GNGBS,231427.00,0.0,0.1,0.1,04,,72.6,50.0,1,1*5C
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:27.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659068500,"altHAE":304.0000,"altMSL":256.8000,"alt":256.8000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.014,"climb":0.000,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:27.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659068500,"altHAE":304.0000,"altMSL":256.8000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.014,"climb":0.000,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:27.000Z","rms":28.000,"major":0.180,"minor":0.110,"orient":90.000,"lat":0.046,"lon":0.073,"alt":0.089}
 {"class":"SKY","gdop":1.85,"hdop":0.88,"pdop":1.45,"tdop":0.88,"xdop":0.48,"ydop":0.66,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1125,"length":364,"station_id":41,"gnssid":3,"subtype":"MSM5","tow":515671000,"sync":"0","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":612509946264682496,"MaskSig":1090781698,"MaskCell":1016906383159163,"NSat":10,"NSig":5,"NCell":50}
@@ -1920,7 +1920,7 @@ $GPGGA,231427.00,4503.9463600,N,00739.5441100,E,5,39,0.88,256.80,M,47.200,M,0.0,
 $GPRMC,231427.00,A,4503.9463600,N,0739.5441100,E,0.0270,,110425,2.3,E*74
 $GPGSA,A,3,5,6,7,9,11,,,,,,,,1.4,0.9,1.1*33
 $GPGBS,231427.00,5.250,12.150,0.100,,,,*74
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:27.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659068500,"altHAE":304.0000,"altMSL":256.8000,"alt":256.8000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.014,"climb":0.000,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":823367,"clockdrift":369}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:27.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659068500,"altHAE":304.0000,"altMSL":256.8000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.014,"climb":0.000,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":823367,"clockdrift":369}
 {"class":"SKY","time":"2025-04-11T23:14:27.000Z","gdop":1.65,"hdop":0.88,"pdop":1.45,"tdop":0.79,"xdop":0.35,"ydop":0.81,"vdop":1.15,"uSat":12}
 $GNRMC,231428.00,A,4503.94636,N,00739.54413,E,0.021,,110425,,,F,V*1B
 $GNVTG,,T,,M,0.021,N,0.038,K,D*30
@@ -1967,7 +1967,7 @@ $GNGST,231428.00,28,0.18,0.11,90,0.046,0.073,0.088*4B
 {"class":"GST","time":"2025-04-11T23:14:28.000Z","rms":28.000,"major":0.180,"minor":0.110,"orient":90.000,"lat":0.046,"lon":0.073,"alt":0.088}
 $GNZDA,231428.00,11,04,2025,00,00*77
 $GNGBS,231428.00,0.0,0.1,0.1,,,,,,*51
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:28.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659068833,"altHAE":304.0000,"altMSL":256.8000,"alt":256.8000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.011,"climb":0.000,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":1.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:28.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659068833,"altHAE":304.0000,"altMSL":256.8000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.011,"climb":0.000,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":1.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:28.000Z","rms":28.000,"major":0.180,"minor":0.110,"orient":90.000,"lat":0.046,"lon":0.073,"alt":0.088}
 {"class":"SKY","gdop":1.85,"hdop":0.88,"pdop":1.45,"tdop":0.88,"xdop":0.48,"ydop":0.66,"vdop":1.15,"uSat":12}
 $GPGSV,12,1,48,04,02,085,17,05,31,311,42,06,16,202,19,07,65,066,23*44
@@ -2009,7 +2009,7 @@ $GPGGA,231428.00,4503.9463600,N,00739.5441300,E,5,38,0.88,256.80,M,47.200,M,1.0,
 $GPRMC,231428.00,A,4503.9463600,N,0739.5441300,E,0.0210,,110425,2.3,E*7F
 $GPGSA,A,3,5,7,9,11,,,,,,,,,1.4,0.9,1.1*05
 $GPGBS,231428.00,5.250,12.150,0.100,,,,*7B
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:28.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659068833,"altHAE":304.0000,"altMSL":256.8000,"alt":256.8000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.011,"climb":0.000,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":1.0,"dgpsSta":41,"clockbias":823736,"clockdrift":369}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:28.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659068833,"altHAE":304.0000,"altMSL":256.8000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.011,"climb":0.000,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":1.0,"dgpsSta":41,"clockbias":823736,"clockdrift":369}
 {"class":"SKY","time":"2025-04-11T23:14:28.000Z","gdop":1.65,"hdop":0.88,"pdop":1.45,"tdop":0.79,"xdop":0.35,"ydop":0.81,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1075,"length":303,"station_id":41,"gnssid":0,"subtype":"MSM5","tow":515686000,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":1057237621891137536,"MaskSig":1078067712,"MaskCell":64407719887,"NSat":9,"NSig":4,"NCell":36}
 {"class":"RTCM3","type":1085,"length":262,"station_id":41,"gnssid":6,"subtype":"MSM5","tow":813374368,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":2019613744224534528,"MaskSig":1098907648,"MaskCell":133431295,"NSat":9,"NSig":3,"NCell":27}
@@ -2067,7 +2067,7 @@ $GNGST,231429.00,28,0.17,0.11,87,0.045,0.070,0.088*43
 {"class":"GST","time":"2025-04-11T23:14:29.000Z","rms":28.000,"major":0.170,"minor":0.110,"orient":87.000,"lat":0.045,"lon":0.070,"alt":0.088}
 $GNZDA,231429.00,11,04,2025,00,00*76
 $GNGBS,231429.00,0.0,0.1,0.1,04,,74.1,50.0,1,1*53
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:29.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659069000,"altHAE":303.9000,"altMSL":256.7000,"alt":256.7000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.020,"climb":-0.100,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:29.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659069000,"altHAE":303.9000,"altMSL":256.7000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.020,"climb":-0.100,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:29.000Z","rms":28.000,"major":0.170,"minor":0.110,"orient":87.000,"lat":0.045,"lon":0.070,"alt":0.088}
 {"class":"SKY","gdop":1.85,"hdop":0.88,"pdop":1.45,"tdop":0.88,"xdop":0.48,"ydop":0.66,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1125,"length":364,"station_id":41,"gnssid":3,"subtype":"MSM5","tow":515673000,"sync":"0","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":612509946264682496,"MaskSig":1090781698,"MaskCell":1016906383159163,"NSat":10,"NSig":5,"NCell":50}
@@ -2110,7 +2110,7 @@ $GPGGA,231429.00,4503.9463600,N,00739.5441400,E,5,37,0.88,256.70,M,47.200,M,0.0,
 $GPRMC,231429.00,A,4503.9463600,N,0739.5441400,E,0.0390,,110425,2.3,E*70
 $GPGSA,A,3,5,7,9,11,,,,,,,,,1.4,0.9,1.1*05
 $GPGBS,231429.00,5.250,12.150,0.100,,,,*7A
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:29.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659069000,"altHAE":303.9000,"altMSL":256.7000,"alt":256.7000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.020,"climb":-0.100,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":824105,"clockdrift":369}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:29.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659069000,"altHAE":303.9000,"altMSL":256.7000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.020,"climb":-0.100,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":824105,"clockdrift":369}
 {"class":"SKY","time":"2025-04-11T23:14:29.000Z","gdop":1.65,"hdop":0.88,"pdop":1.45,"tdop":0.79,"xdop":0.35,"ydop":0.81,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1075,"length":303,"station_id":41,"gnssid":0,"subtype":"MSM5","tow":515688000,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":1057237621891137536,"MaskSig":1078067712,"MaskCell":64407719887,"NSat":9,"NSig":4,"NCell":36}
 {"class":"RTCM3","type":1085,"length":262,"station_id":41,"gnssid":6,"subtype":"MSM5","tow":813376368,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":2019613744224534528,"MaskSig":1098907648,"MaskCell":133431295,"NSat":9,"NSig":3,"NCell":27}
@@ -2161,7 +2161,7 @@ $GNGST,231430.00,28,0.17,0.11,86,0.045,0.070,0.087*45
 {"class":"GST","time":"2025-04-11T23:14:30.000Z","rms":28.000,"major":0.170,"minor":0.110,"orient":86.000,"lat":0.045,"lon":0.070,"alt":0.087}
 $GNZDA,231430.00,11,04,2025,00,00*7E
 $GNGBS,231430.00,0.0,0.1,0.1,,,,,,*58
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:30.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659069333,"altHAE":303.9000,"altMSL":256.7000,"alt":256.7000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.026,"climb":0.000,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:30.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659069333,"altHAE":303.9000,"altMSL":256.7000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.026,"climb":0.000,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:30.000Z","rms":28.000,"major":0.170,"minor":0.110,"orient":86.000,"lat":0.045,"lon":0.070,"alt":0.087}
 {"class":"SKY","gdop":1.85,"hdop":0.88,"pdop":1.45,"tdop":0.88,"xdop":0.48,"ydop":0.66,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1125,"length":364,"station_id":41,"gnssid":3,"subtype":"MSM5","tow":515674000,"sync":"0","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":612509946264682496,"MaskSig":1090781698,"MaskCell":1016906383159163,"NSat":10,"NSig":5,"NCell":50}
@@ -2204,7 +2204,7 @@ $GPGGA,231430.00,4503.9463600,N,00739.5441600,E,5,37,0.88,256.70,M,47.200,M,0.0,
 $GPRMC,231430.00,A,4503.9463600,N,0739.5441600,E,0.0510,,110425,2.3,E*74
 $GPGSA,A,3,5,7,9,11,,,,,,,,,1.4,0.9,1.1*05
 $GPGBS,231430.00,5.250,12.150,0.100,,,,*72
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:30.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659069333,"altHAE":303.9000,"altMSL":256.7000,"alt":256.7000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.026,"climb":0.000,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":824474,"clockdrift":369}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:30.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659069333,"altHAE":303.9000,"altMSL":256.7000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.026,"climb":0.000,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":824474,"clockdrift":369}
 {"class":"SKY","time":"2025-04-11T23:14:30.000Z","gdop":1.65,"hdop":0.88,"pdop":1.45,"tdop":0.79,"xdop":0.35,"ydop":0.81,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1075,"length":303,"station_id":41,"gnssid":0,"subtype":"MSM5","tow":515689000,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":1057237621891137536,"MaskSig":1078067712,"MaskCell":64407719887,"NSat":9,"NSig":4,"NCell":36}
 {"class":"RTCM3","type":1085,"length":262,"station_id":41,"gnssid":6,"subtype":"MSM5","tow":813377368,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":2019613744224534528,"MaskSig":1098907648,"MaskCell":133431295,"NSat":9,"NSig":3,"NCell":27}
@@ -2255,7 +2255,7 @@ $GNGST,231431.00,30,0.18,0.11,90,0.045,0.072,0.087*47
 {"class":"GST","time":"2025-04-11T23:14:31.000Z","rms":30.000,"major":0.180,"minor":0.110,"orient":90.000,"lat":0.045,"lon":0.072,"alt":0.087}
 $GNZDA,231431.00,11,04,2025,00,00*7F
 $GNGBS,231431.00,0.0,0.1,0.1,,,,,,*59
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:31.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659069500,"altHAE":303.9000,"altMSL":256.7000,"alt":256.7000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.027,"climb":0.000,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:31.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659069500,"altHAE":303.9000,"altMSL":256.7000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.027,"climb":0.000,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:31.000Z","rms":30.000,"major":0.180,"minor":0.110,"orient":90.000,"lat":0.045,"lon":0.072,"alt":0.087}
 {"class":"SKY","gdop":1.85,"hdop":0.88,"pdop":1.45,"tdop":0.88,"xdop":0.48,"ydop":0.66,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1125,"length":356,"station_id":41,"gnssid":3,"subtype":"MSM5","tow":515675000,"sync":"0","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":612509946264682496,"MaskSig":1090781698,"MaskCell":1016906382110587,"NSat":10,"NSig":5,"NCell":50}
@@ -2295,7 +2295,7 @@ $GPGGA,231431.00,4503.9463600,N,00739.5441700,E,5,36,0.88,256.70,M,47.200,M,0.0,
 $GPRMC,231431.00,A,4503.9463600,N,0739.5441700,E,0.0520,,110425,2.3,E*77
 $GPGSA,A,3,5,7,9,11,13,20,,,,,,,1.4,0.9,1.1*05
 $GPGBS,231431.00,5.250,12.150,0.100,,,,*73
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:31.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659069500,"altHAE":303.9000,"altMSL":256.7000,"alt":256.7000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.027,"climb":0.000,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":824843,"clockdrift":369}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:31.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659069500,"altHAE":303.9000,"altMSL":256.7000,"epx":5.250,"epy":12.150,"epv":0.100,"magvar":2.3,"speed":0.027,"climb":0.000,"eps":24.30,"epc":0.20,"geoidSep":47.200,"eph":16.720,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":824843,"clockdrift":369}
 {"class":"SKY","time":"2025-04-11T23:14:31.000Z","gdop":1.65,"hdop":0.88,"pdop":1.45,"tdop":0.79,"xdop":0.35,"ydop":0.81,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1006,"length":21,"station_id":41,"system":["GPS","GLONASS"],"refstation":false,"sro":false,"x":4472544.6659,"y":601634.1000,"z":4492545.0279,"h":0.0790}
 {"class":"RTCM3","type":1075,"length":303,"station_id":41,"gnssid":0,"subtype":"MSM5","tow":515690000,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":1057237621891137536,"MaskSig":1078067712,"MaskCell":64407719887,"NSat":9,"NSig":4,"NCell":36}
@@ -2347,7 +2347,7 @@ $GNGST,231432.00,29,0.18,0.11,90,0.045,0.072,0.086*4D
 {"class":"GST","time":"2025-04-11T23:14:32.000Z","rms":29.000,"major":0.180,"minor":0.110,"orient":90.000,"lat":0.045,"lon":0.072,"alt":0.086}
 $GNZDA,231432.00,11,04,2025,00,00*7C
 $GNGBS,231432.00,0.0,0.1,0.1,04,,72.1,44.7,1,1*5D
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:32.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659070000,"altHAE":303.8000,"altMSL":256.6000,"alt":256.6000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.021,"climb":-0.100,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":17.480,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:32.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659070000,"altHAE":303.8000,"altMSL":256.6000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.021,"climb":-0.100,"eps":12.25,"epc":0.20,"geoidSep":47.200,"eph":17.480,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:32.000Z","rms":29.000,"major":0.180,"minor":0.110,"orient":90.000,"lat":0.045,"lon":0.072,"alt":0.086}
 {"class":"SKY","gdop":1.85,"hdop":0.92,"pdop":1.52,"tdop":0.88,"xdop":0.48,"ydop":0.66,"vdop":1.21,"uSat":12}
 {"class":"RTCM3","type":1125,"length":364,"station_id":41,"gnssid":3,"subtype":"MSM5","tow":515676000,"sync":"0","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":612509946264682496,"MaskSig":1090781698,"MaskCell":1016906383159163,"NSat":10,"NSig":5,"NCell":50}
@@ -2390,7 +2390,7 @@ $GPGGA,231432.00,4503.9463600,N,00739.5442000,E,5,36,0.92,256.60,M,47.200,M,0.0,
 $GPRMC,231432.00,A,4503.9463600,N,0739.5442000,E,0.0410,,110425,2.3,E*72
 $GPGSA,A,3,5,7,9,11,,,,,,,,,1.5,0.9,1.2*07
 $GPGBS,231432.00,5.400,12.600,0.100,,,,*71
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:32.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659070000,"altHAE":303.8000,"altMSL":256.6000,"alt":256.6000,"epx":5.400,"epy":12.600,"epv":0.100,"magvar":2.3,"speed":0.021,"climb":-0.100,"eps":24.75,"epc":0.20,"geoidSep":47.200,"eph":17.480,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41,"clockbias":825212,"clockdrift":369}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:32.000Z","leapseconds":18,"ept":0.005,"lat":45.065772667,"lon":7.659070000,"altHAE":303.8000,"altMSL":256.6000,"epx":5.400,"epy":12.600,"epv":0.100,"magvar":2.3,"speed":0.021,"climb":-0.100,"eps":24.75,"epc":0.20,"geoidSep":47.200,"eph":17.480,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41,"clockbias":825212,"clockdrift":369}
 {"class":"SKY","time":"2025-04-11T23:14:32.000Z","gdop":1.72,"hdop":0.92,"pdop":1.52,"tdop":0.82,"xdop":0.36,"ydop":0.84,"vdop":1.21,"uSat":12}
 {"class":"RTCM3","type":1075,"length":303,"station_id":41,"gnssid":0,"subtype":"MSM5","tow":515691000,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":1057237621891137536,"MaskSig":1078067712,"MaskCell":64407719887,"NSat":9,"NSig":4,"NCell":36}
 {"class":"RTCM3","type":1085,"length":262,"station_id":41,"gnssid":6,"subtype":"MSM5","tow":813379368,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":2019613744224534528,"MaskSig":1098907648,"MaskCell":133431295,"NSat":9,"NSig":3,"NCell":27}
@@ -2441,7 +2441,7 @@ $GNGST,231433.00,30,0.17,0.11,87,0.044,0.069,0.086*46
 {"class":"GST","time":"2025-04-11T23:14:33.000Z","rms":30.000,"major":0.170,"minor":0.110,"orient":87.000,"lat":0.044,"lon":0.069,"alt":0.086}
 $GNZDA,231433.00,11,04,2025,00,00*7D
 $GNGBS,231433.00,0.0,0.1,0.1,,,,,,*5B
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:33.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659070333,"altHAE":303.8000,"altMSL":256.6000,"alt":256.6000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.005,"climb":0.000,"eps":12.70,"epc":0.20,"geoidSep":47.200,"eph":17.480,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:33.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659070333,"altHAE":303.8000,"altMSL":256.6000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.005,"climb":0.000,"eps":12.70,"epc":0.20,"geoidSep":47.200,"eph":17.480,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:33.000Z","rms":30.000,"major":0.170,"minor":0.110,"orient":87.000,"lat":0.044,"lon":0.069,"alt":0.086}
 {"class":"SKY","gdop":1.85,"hdop":0.92,"pdop":1.52,"tdop":0.88,"xdop":0.48,"ydop":0.66,"vdop":1.21,"uSat":12}
 {"class":"RTCM3","type":1125,"length":364,"station_id":41,"gnssid":3,"subtype":"MSM5","tow":515677000,"sync":"0","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":612509946264682496,"MaskSig":1090781698,"MaskCell":1016906383159163,"NSat":10,"NSig":5,"NCell":50}
@@ -2484,7 +2484,7 @@ $GPGGA,231433.00,4503.9463500,N,00739.5442200,E,5,36,0.92,256.60,M,47.200,M,0.0,
 $GPRMC,231433.00,A,4503.9463500,N,0739.5442200,E,0.0090,,110425,2.3,E*7E
 $GPGSA,A,3,5,7,9,11,13,,,,,,,,1.5,0.9,1.2*05
 $GPGBS,231433.00,5.400,12.600,0.100,,,,*70
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:33.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659070333,"altHAE":303.8000,"altMSL":256.6000,"alt":256.6000,"epx":5.400,"epy":12.600,"epv":0.100,"magvar":2.3,"speed":0.005,"climb":0.000,"eps":25.20,"epc":0.20,"geoidSep":47.200,"eph":17.480,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41,"clockbias":825581,"clockdrift":369}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:33.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659070333,"altHAE":303.8000,"altMSL":256.6000,"epx":5.400,"epy":12.600,"epv":0.100,"magvar":2.3,"speed":0.005,"climb":0.000,"eps":25.20,"epc":0.20,"geoidSep":47.200,"eph":17.480,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41,"clockbias":825581,"clockdrift":369}
 {"class":"SKY","time":"2025-04-11T23:14:33.000Z","gdop":1.72,"hdop":0.92,"pdop":1.52,"tdop":0.82,"xdop":0.36,"ydop":0.84,"vdop":1.21,"uSat":12}
 {"class":"RTCM3","type":1008,"length":20,"station_id":41,"desc":"GPPNULLANTENNA","setup_id":0,"serial":""}
 {"class":"RTCM3","type":1033,"length":44,"station_id":41,"desc":"GPPNULLANTENNA","setup_id":0,"serial":"","receiver":"LEICA GR30","firmware":"4.80"}
@@ -2536,7 +2536,7 @@ $GNGST,231434.00,30,0.17,0.11,86,0.043,0.068,0.085*45
 {"class":"GST","time":"2025-04-11T23:14:34.000Z","rms":30.000,"major":0.170,"minor":0.110,"orient":86.000,"lat":0.043,"lon":0.068,"alt":0.085}
 $GNZDA,231434.00,11,04,2025,00,00*7A
 $GNGBS,231434.00,0.0,0.1,0.1,,,,,,*5C
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:34.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659070667,"altHAE":303.8000,"altMSL":256.6000,"alt":256.6000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.014,"climb":0.000,"eps":12.70,"epc":0.20,"geoidSep":47.200,"eph":17.480,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:34.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659070667,"altHAE":303.8000,"altMSL":256.6000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.014,"climb":0.000,"eps":12.70,"epc":0.20,"geoidSep":47.200,"eph":17.480,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:34.000Z","rms":30.000,"major":0.170,"minor":0.110,"orient":86.000,"lat":0.043,"lon":0.068,"alt":0.085}
 {"class":"SKY","gdop":1.85,"hdop":0.92,"pdop":1.52,"tdop":0.88,"xdop":0.48,"ydop":0.66,"vdop":1.21,"uSat":12}
 {"class":"RTCM3","type":1125,"length":364,"station_id":41,"gnssid":3,"subtype":"MSM5","tow":515678000,"sync":"0","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":612509946264682496,"MaskSig":1090781698,"MaskCell":1016906383159163,"NSat":10,"NSig":5,"NCell":50}
@@ -2580,7 +2580,7 @@ $GPGGA,231434.00,4503.9463500,N,00739.5442400,E,5,35,0.92,256.60,M,47.200,M,0.0,
 $GPRMC,231434.00,A,4503.9463500,N,0739.5442400,E,0.0280,,110425,2.3,E*7C
 $GPGSA,A,3,5,7,9,11,,,,,,,,,1.5,0.9,1.2*07
 $GPGBS,231434.00,5.400,12.600,0.100,,,,*77
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:34.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659070667,"altHAE":303.8000,"altMSL":256.6000,"alt":256.6000,"epx":5.400,"epy":12.600,"epv":0.100,"magvar":2.3,"speed":0.014,"climb":0.000,"eps":25.20,"epc":0.20,"geoidSep":47.200,"eph":17.480,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41,"clockbias":825950,"clockdrift":369}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:34.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659070667,"altHAE":303.8000,"altMSL":256.6000,"epx":5.400,"epy":12.600,"epv":0.100,"magvar":2.3,"speed":0.014,"climb":0.000,"eps":25.20,"epc":0.20,"geoidSep":47.200,"eph":17.480,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41,"clockbias":825950,"clockdrift":369}
 {"class":"SKY","time":"2025-04-11T23:14:34.000Z","gdop":1.72,"hdop":0.92,"pdop":1.52,"tdop":0.82,"xdop":0.36,"ydop":0.84,"vdop":1.21,"uSat":12}
 {"class":"RTCM3","type":1075,"length":303,"station_id":41,"gnssid":0,"subtype":"MSM5","tow":515693000,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":1057237621891137536,"MaskSig":1078067712,"MaskCell":64407719887,"NSat":9,"NSig":4,"NCell":36}
 {"class":"RTCM3","type":1085,"length":262,"station_id":41,"gnssid":6,"subtype":"MSM5","tow":813381368,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":2019613744224534528,"MaskSig":1098907648,"MaskCell":133431295,"NSat":9,"NSig":3,"NCell":27}
@@ -2629,7 +2629,7 @@ $GNGST,231435.00,32,0.17,0.11,86,0.043,0.068,0.085*46
 {"class":"GST","time":"2025-04-11T23:14:35.000Z","rms":32.000,"major":0.170,"minor":0.110,"orient":86.000,"lat":0.043,"lon":0.068,"alt":0.085}
 $GNZDA,231435.00,11,04,2025,00,00*7B
 $GNGBS,231435.00,0.0,0.1,0.1,04,,70.0,44.7,1,1*59
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:35.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659071167,"altHAE":303.7000,"altMSL":256.5000,"alt":256.5000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.008,"climb":-0.100,"eps":12.70,"epc":0.20,"geoidSep":47.200,"eph":17.480,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:35.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659071167,"altHAE":303.7000,"altMSL":256.5000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.008,"climb":-0.100,"eps":12.70,"epc":0.20,"geoidSep":47.200,"eph":17.480,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:35.000Z","rms":32.000,"major":0.170,"minor":0.110,"orient":86.000,"lat":0.043,"lon":0.068,"alt":0.085}
 {"class":"SKY","gdop":1.85,"hdop":0.92,"pdop":1.52,"tdop":0.88,"xdop":0.48,"ydop":0.66,"vdop":1.21,"uSat":12}
 {"class":"RTCM3","type":1125,"length":356,"station_id":41,"gnssid":3,"subtype":"MSM5","tow":515679000,"sync":"0","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":612509946264682496,"MaskSig":1090781698,"MaskCell":1016906382110587,"NSat":10,"NSig":5,"NCell":50}
@@ -2672,7 +2672,7 @@ $GPGGA,231435.00,4503.9463500,N,00739.5442700,E,5,36,0.92,256.50,M,47.200,M,0.0,
 $GPRMC,231435.00,A,4503.9463500,N,0739.5442700,E,0.0150,,110425,2.3,E*70
 $GPGSA,A,3,5,7,9,11,,,,,,,,,1.5,0.9,1.2*07
 $GPGBS,231435.00,5.400,12.600,0.100,,,,*76
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:35.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659071167,"altHAE":303.7000,"altMSL":256.5000,"alt":256.5000,"epx":5.400,"epy":12.600,"epv":0.100,"magvar":2.3,"speed":0.008,"climb":-0.100,"eps":25.20,"epc":0.20,"geoidSep":47.200,"eph":17.480,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41,"clockbias":826319,"clockdrift":369}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:35.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659071167,"altHAE":303.7000,"altMSL":256.5000,"epx":5.400,"epy":12.600,"epv":0.100,"magvar":2.3,"speed":0.008,"climb":-0.100,"eps":25.20,"epc":0.20,"geoidSep":47.200,"eph":17.480,"sep":28.880,"dgpsAge":0.0,"dgpsSta":41,"clockbias":826319,"clockdrift":369}
 {"class":"SKY","time":"2025-04-11T23:14:35.000Z","gdop":1.72,"hdop":0.92,"pdop":1.52,"tdop":0.82,"xdop":0.36,"ydop":0.84,"vdop":1.21,"uSat":12}
 {"class":"RTCM3","type":1075,"length":303,"station_id":41,"gnssid":0,"subtype":"MSM5","tow":515694000,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":1057237621891137536,"MaskSig":1078067712,"MaskCell":64407719887,"NSat":9,"NSig":4,"NCell":36}
 {"class":"RTCM3","type":1085,"length":262,"station_id":41,"gnssid":6,"subtype":"MSM5","tow":813382368,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":2019613744224534528,"MaskSig":1098907648,"MaskCell":133431295,"NSat":9,"NSig":3,"NCell":27}
@@ -2721,7 +2721,7 @@ $GNGST,231436.00,32,0.17,0.10,86,0.043,0.068,0.084*45
 {"class":"GST","time":"2025-04-11T23:14:36.000Z","rms":32.000,"major":0.170,"minor":0.100,"orient":86.000,"lat":0.043,"lon":0.068,"alt":0.084}
 $GNZDA,231436.00,11,04,2025,00,00*78
 $GNGBS,231436.00,0.0,0.1,0.1,,,,,,*5E
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:36.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659071833,"altHAE":303.7000,"altMSL":256.5000,"alt":256.5000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.022,"climb":0.000,"eps":12.70,"epc":0.20,"geoidSep":47.200,"eph":15.770,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:36.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659071833,"altHAE":303.7000,"altMSL":256.5000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.022,"climb":0.000,"eps":12.70,"epc":0.20,"geoidSep":47.200,"eph":15.770,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:36.000Z","rms":32.000,"major":0.170,"minor":0.100,"orient":86.000,"lat":0.043,"lon":0.068,"alt":0.084}
 {"class":"SKY","gdop":1.85,"hdop":0.83,"pdop":1.45,"tdop":0.88,"xdop":0.48,"ydop":0.66,"vdop":1.19,"uSat":12}
 {"class":"RTCM3","type":1125,"length":348,"station_id":41,"gnssid":3,"subtype":"MSM5","tow":515680000,"sync":"0","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":612509946264682496,"MaskSig":1090781698,"MaskCell":1016906380013435,"NSat":10,"NSig":5,"NCell":50}
@@ -2764,7 +2764,7 @@ $GPGGA,231436.00,4503.9463500,N,00739.5443100,E,5,36,0.83,256.50,M,47.200,M,0.0,
 $GPRMC,231436.00,A,4503.9463500,N,0739.5443100,E,0.0430,,110425,2.3,E*77
 $GPGSA,A,3,5,7,9,11,,,,,,,,,1.4,0.8,1.2*07
 $GPGBS,231436.00,5.250,11.400,0.100,,,,*77
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:36.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659071833,"altHAE":303.7000,"altMSL":256.5000,"alt":256.5000,"epx":5.250,"epy":11.400,"epv":0.100,"magvar":2.3,"speed":0.022,"climb":0.000,"eps":24.00,"epc":0.20,"geoidSep":47.200,"eph":15.770,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":826689,"clockdrift":369}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:36.000Z","leapseconds":18,"ept":0.005,"lat":45.065772500,"lon":7.659071833,"altHAE":303.7000,"altMSL":256.5000,"epx":5.250,"epy":11.400,"epv":0.100,"magvar":2.3,"speed":0.022,"climb":0.000,"eps":24.00,"epc":0.20,"geoidSep":47.200,"eph":15.770,"sep":27.550,"dgpsAge":0.0,"dgpsSta":41,"clockbias":826689,"clockdrift":369}
 {"class":"SKY","time":"2025-04-11T23:14:36.000Z","gdop":1.67,"hdop":0.83,"pdop":1.45,"tdop":0.82,"xdop":0.35,"ydop":0.76,"vdop":1.19,"uSat":12}
 {"class":"RTCM3","type":1006,"length":21,"station_id":41,"system":["GPS","GLONASS"],"refstation":false,"sro":false,"x":4472544.6659,"y":601634.1000,"z":4492545.0279,"h":0.0790}
 {"class":"RTCM3","type":1075,"length":303,"station_id":41,"gnssid":0,"subtype":"MSM5","tow":515695000,"sync":"1","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":1057237621891137536,"MaskSig":1078067712,"MaskCell":64407719887,"NSat":9,"NSig":4,"NCell":36}
@@ -2814,7 +2814,7 @@ $GNGST,231437.00,37,0.17,0.10,87,0.043,0.068,0.084*40
 {"class":"GST","time":"2025-04-11T23:14:37.000Z","rms":37.000,"major":0.170,"minor":0.100,"orient":87.000,"lat":0.043,"lon":0.068,"alt":0.084}
 $GNZDA,231437.00,11,04,2025,00,00*79
 $GNGBS,231437.00,0.0,0.1,0.1,17,,46.1,31.7,1,1*5F
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:37.000Z","leapseconds":18,"ept":0.005,"lat":45.065772333,"lon":7.659072333,"altHAE":303.6000,"altMSL":256.4000,"alt":256.4000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.017,"climb":-0.100,"eps":11.50,"epc":0.20,"geoidSep":47.200,"eph":16.530,"sep":27.360,"dgpsAge":0.0,"dgpsSta":41}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:37.000Z","leapseconds":18,"ept":0.005,"lat":45.065772333,"lon":7.659072333,"altHAE":303.6000,"altMSL":256.4000,"epx":0.100,"epy":0.000,"epv":0.100,"magvar":2.3,"speed":0.017,"climb":-0.100,"eps":11.50,"epc":0.20,"geoidSep":47.200,"eph":16.530,"sep":27.360,"dgpsAge":0.0,"dgpsSta":41}
 {"class":"GST","time":"2025-04-11T23:14:37.000Z","rms":37.000,"major":0.170,"minor":0.100,"orient":87.000,"lat":0.043,"lon":0.068,"alt":0.084}
 {"class":"SKY","gdop":1.68,"hdop":0.87,"pdop":1.44,"tdop":0.82,"xdop":0.47,"ydop":0.63,"vdop":1.15,"uSat":12}
 {"class":"RTCM3","type":1125,"length":364,"station_id":41,"gnssid":3,"subtype":"MSM5","tow":515681000,"sync":"0","IODS":0,"steering":1,"extclk":0,"smoothing":0,"interval":1,"MaskSat":612509946264682496,"MaskSig":1090781698,"MaskCell":1016906383159163,"NSat":10,"NSig":5,"NCell":50}
@@ -2857,5 +2857,5 @@ $GPGGA,231437.00,4503.9463400,N,00739.5443400,E,5,37,0.87,256.40,M,47.200,M,0.0,
 $GPRMC,231437.00,A,4503.9463400,N,0739.5443400,E,0.0330,,110425,2.3,E*75
 $GPGSA,A,3,5,7,9,11,,,,,,,,,1.4,0.9,1.1*05
 $GPGBS,231437.00,5.400,11.850,0.100,,,,*7C
-{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:37.000Z","leapseconds":18,"ept":0.005,"lat":45.065772333,"lon":7.659072333,"altHAE":303.6000,"altMSL":256.4000,"alt":256.4000,"epx":5.400,"epy":11.850,"epv":0.100,"magvar":2.3,"speed":0.017,"climb":-0.100,"eps":23.25,"epc":0.20,"geoidSep":47.200,"eph":16.530,"sep":27.360,"dgpsAge":0.0,"dgpsSta":41,"clockbias":827058,"clockdrift":369}
+{"class":"TPV","status":4,"mode":3,"time":"2025-04-11T23:14:37.000Z","leapseconds":18,"ept":0.005,"lat":45.065772333,"lon":7.659072333,"altHAE":303.6000,"altMSL":256.4000,"epx":5.400,"epy":11.850,"epv":0.100,"magvar":2.3,"speed":0.017,"climb":-0.100,"eps":23.25,"epc":0.20,"geoidSep":47.200,"eph":16.530,"sep":27.360,"dgpsAge":0.0,"dgpsSta":41,"clockbias":827058,"clockdrift":369}
 {"class":"SKY","time":"2025-04-11T23:14:37.000Z","gdop":1.66,"hdop":0.87,"pdop":1.44,"tdop":0.81,"xdop":0.36,"ydop":0.79,"vdop":1.15,"uSat":12}

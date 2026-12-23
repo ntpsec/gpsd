@@ -9,7 +9,7 @@ $PERC,GPppr,000485,02048,00050,00,3,0*4C
 {"class":"OSC","running":false,"reference":false,"disciplined":false,"delta":0}
 $PERC,GPsts,0,0,0,111111*7B
 $GPGGA,182300.00,5225.38450,N,01327.16970,E,1,16,0.65,37.6,M,44.7,M,,*61
-{"class":"TPV","mode":3,"lat":52.423075000,"lon":13.452828333,"altHAE":82.3000,"altMSL":37.6000,"alt":37.6000,"magvar":4.1,"geoidSep":44.700,"eph":12.350}
+{"class":"TPV","mode":3,"lat":52.423075000,"lon":13.452828333,"altHAE":82.3000,"altMSL":37.6000,"magvar":4.1,"geoidSep":44.700,"eph":12.350}
 {"class":"SKY","hdop":0.65,"uSat":16}
 {"class":"OSC","running":false,"reference":false,"disciplined":false,"delta":0}
 $PERC,GPppr,325399,02225,00050,16,0,0*4F
@@ -17,14 +17,14 @@ $PERC,GPppr,325399,02225,00050,16,0,0*4F
 {"class":"OSC","running":false,"reference":true,"disciplined":false,"delta":0}
 $PERC,GPsts,1,0,0,111111*7A
 $GNGSA,A,3,30,13,05,14,07,20,15,08,18,,,,0.95,0.65,0.70*15
-{"class":"TPV","status":7,"mode":3,"lat":52.423075000,"lon":13.452828333,"altHAE":82.3000,"altMSL":37.6000,"alt":37.6000,"epv":16.100,"magvar":4.1,"geoidSep":44.700,"eph":12.350,"sep":18.050}
+{"class":"TPV","status":7,"mode":3,"lat":52.423075000,"lon":13.452828333,"altHAE":82.3000,"altMSL":37.6000,"epv":16.100,"magvar":4.1,"geoidSep":44.700,"eph":12.350,"sep":18.050}
 {"class":"SKY","hdop":0.65,"pdop":0.95,"vdop":0.70,"uSat":16}
 {"class":"OSC","running":false,"reference":true,"disciplined":false,"delta":0}
 $GPGSA,A,3,30,13,05,14,07,20,15,08,18,,,,0.95,0.65,0.70*0B
 $GNGSA,A,3,75,76,82,72,65,66,74,,,,,,0.95,0.65,0.70*18
-{"class":"TPV","status":7,"mode":3,"lat":52.423075000,"lon":13.452828333,"altHAE":82.3000,"altMSL":37.6000,"alt":37.6000,"epv":16.100,"magvar":4.1,"geoidSep":44.700,"eph":12.350,"sep":18.050}
+{"class":"TPV","status":7,"mode":3,"lat":52.423075000,"lon":13.452828333,"altHAE":82.3000,"altMSL":37.6000,"epv":16.100,"magvar":4.1,"geoidSep":44.700,"eph":12.350,"sep":18.050}
 $GLGSA,A,3,75,76,82,72,65,66,74,,,,,,0.95,0.65,0.70*1A
-{"class":"TPV","status":7,"mode":3,"lat":52.423075000,"lon":13.452828333,"altHAE":82.3000,"altMSL":37.6000,"alt":37.6000,"epv":16.100,"magvar":4.1,"geoidSep":44.700,"eph":12.350,"sep":18.050}
+{"class":"TPV","status":7,"mode":3,"lat":52.423075000,"lon":13.452828333,"altHAE":82.3000,"altMSL":37.6000,"epv":16.100,"magvar":4.1,"geoidSep":44.700,"eph":12.350,"sep":18.050}
 {"class":"SKY","hdop":0.65,"pdop":0.95,"vdop":0.70,"uSat":16}
 $GPGSV,3,1,10,30,62,073,48,13,64,292,50,05,50,241,48,14,53,138,48*77
 $GPGSV,3,2,10,07,29,070,45,20,27,200,45,15,31,297,39,08,15,044,38*70

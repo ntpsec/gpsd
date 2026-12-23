@@ -40,8 +40,6 @@ static int json_tpv_read(const char *buf, struct gps_data_t *gpsdata,
     const struct json_attr_t json_attrs_1[] = {
         // *INDENT-OFF*
         {"class",  t_check,   .dflt.check = "TPV"},
-        {"alt",    t_real,    .addr.real = &gpsdata->fix.altitude,
-                                 .dflt.real = NAN}, // DEPRECATED, undefined
         {"altHAE", t_real,    .addr.real = &gpsdata->fix.altHAE,
                                  .dflt.real = NAN},
         {"altMSL", t_real,    .addr.real = &gpsdata->fix.altMSL,
@@ -860,8 +858,7 @@ int libgps_json_unpack(const char *buf,
         if (0 != isfinite(gpsdata->fix.longitude)) {
             gpsdata->set |= LATLON_SET;
         }
-        if (0 != isfinite(gpsdata->fix.altitude) ||
-            0 != isfinite(gpsdata->fix.altHAE) ||
+        if (0 != isfinite(gpsdata->fix.altHAE) ||
             0 != isfinite(gpsdata->fix.depth) ||
             0 != isfinite(gpsdata->fix.altMSL)) {
             gpsdata->set |= ALTITUDE_SET;

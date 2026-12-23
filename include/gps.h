@@ -127,6 +127,7 @@ extern "C" {
  * 17.1  3.28.1~dev
  *       Move hex2bin() here, and rename to hex2byte()
  *       add ned_t, gps_clear_ned().
+ *       remove depreicated gps_fix_t.altitude
  */
 
 // API version should match in SConscript
@@ -282,7 +283,6 @@ struct gps_fix_t {
     double epy;         // Latitude position uncertainty, meters
     double longitude;   // Longitude in degrees (valid if mode >= 2)
     double epx;         // Longitude position uncertainty, meters
-    double altitude;    // DEPRECATED, undefined.
     double altHAE;      /* Altitude, height above ellipsoid.
                          * in meters and probably WGS84
                          * (valid if mode == 3)

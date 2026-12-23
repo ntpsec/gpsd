@@ -1,6 +1,6 @@
 = gpsd_json(5)
 :author: Eric S. Raymond
-:date: 19 September 2026
+:date: 22 December 2026
 :email: <esr@thyrsus.com.>
 :keywords: gps, gpsd, JSON, libgps
 :manmanual: GPSD Documentation
@@ -130,8 +130,6 @@ expanded notes on the items and values in the TPV message.
 1=no fix, +
 2=2D, +
 3=3D.
-
-|alt |No |numeric |Deprecated. Undefined. Use altHAE or altMSL.
 
 |altHAE |No |numeric |Altitude, height above ellipsoid, in meters.
 Probably WGS84.

@@ -288,8 +288,6 @@ void json_tpv_dump(const gps_mask_t changed, struct gps_device_t *session,
      * chips, which are quite common.
      */
     if (MODE_2D <= gpsdata->fix.mode) {
-        double altitude = NAN;
-
         if (0 != isfinite(gpsdata->fix.latitude)) {
             str_appendf(reply, replylen,
                         ",\"lat\":%.9f", gpsdata->fix.latitude);
@@ -299,21 +297,13 @@ void json_tpv_dump(const gps_mask_t changed, struct gps_device_t *session,
                         ",\"lon\":%.9f", gpsdata->fix.longitude);
         }
         if (0 != isfinite(gpsdata->fix.altHAE)) {
-            altitude = gpsdata->fix.altHAE;
             str_appendf(reply, replylen,
                         ",\"altHAE\":%.4f", gpsdata->fix.altHAE);
         }
         if (0 != isfinite(gpsdata->fix.altMSL)) {
-            altitude = gpsdata->fix.altMSL;
             str_appendf(reply, replylen,
                         ",\"altMSL\":%.4f", gpsdata->fix.altMSL);
         }
-        if (0 != isfinite(altitude)) {
-            // DEPRECATED, undefined
-            str_appendf(reply, replylen,
-                        ",\"alt\":%.4f", altitude);
-        }
-
         if (0 != isfinite(gpsdata->fix.epx)) {
             str_appendf(reply, replylen, ",\"epx\":%.3f", gpsdata->fix.epx);
         }
