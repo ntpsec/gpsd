@@ -150,11 +150,8 @@ static void json_log_dump(const struct gps_device_t *session,
         str_appendf(reply, replylen, ",\"mode\":%d", logp->fixType);
     }
 
-    if (0 != isfinite(logp->lat) &&
-        0 != isfinite(logp->lon)) {
-        str_appendf(reply, replylen, ",\"lat\":%.9f,\"lon\":%.9f",
-                    logp->lat, logp->lon);
-    }
+    f_appendf(reply, replylen, ",\"lat\":%.9f", logp->lat);
+    f_appendf(reply, replylen, ",\"lon\":%.9f", logp->lon);
     f_appendf(reply, replylen, ",\"altHAE\":%.4f", logp->altHAE);
     f_appendf(reply, replylen, ",\"altMSL\":%.4f", logp->altMSL);
     f_appendf(reply, replylen, ",\"gSpeed\":%.0f", logp->gSpeed);
@@ -164,19 +161,9 @@ static void json_log_dump(const struct gps_device_t *session,
     f_appendf(reply, replylen, ",\"vAcc\":%.0f", logp->vAcc);
     f_appendf(reply, replylen, ",\"sAcc\":%.0f", logp->sAcc);
     f_appendf(reply, replylen, ",\"headAcc\":%.0f", logp->headAcc);
-    if (0 != isfinite(logp->velN) &&
-        0 != isfinite(logp->velE)) {
-        // 2D fix needs velN and velE
-        str_appendf(reply, replylen,
-                    ",\"velN\":%.3f,\"velE\":%.3f",
-                    logp->velN,
-                    logp->velE);
-        if (0 != isfinite(logp->velD)) {
-            // 3D fix add velD
-            str_appendf(reply, replylen, ",\"velD\":%.3f",
-                        logp->velD);
-        }
-    }
+    f_appendf(reply, replylen, ",\"velN\":%.3f", logp->velN);
+    f_appendf(reply, replylen, ",\"velE\":%.3f", logp->velE);
+    f_appendf(reply, replylen, ",\"velD\":%.3f", logp->velD);
     f_appendf(reply, replylen, ",\"pDOP\":%.1f", logp->pDOP);
     f_appendf(reply, replylen, ",\"distance\":%.0f", logp->distance);
     f_appendf(reply, replylen, ",\"tDistance\":%.0f", logp->totalDistance);
@@ -198,21 +185,11 @@ static void json_base_dump(const struct baseline_t *base,
         return;
     }
     str_appendf(reply, replylen, ",\"baseS\":%d", base->status);
-    if (0 != isfinite(base->east)) {
-        str_appendf(reply, replylen, ",\"baseE\":%.3f", base->east);
-    }
-    if (0 != isfinite(base->north)) {
-        str_appendf(reply, replylen, ",\"baseN\":%.3f", base->north);
-    }
-    if (0 != isfinite(base->up)) {
-        str_appendf(reply, replylen, ",\"baseU\":%.3f", base->up);
-    }
-    if (0 != isfinite(base->length)) {
-        str_appendf(reply, replylen, ",\"baseL\":%.3f", base->length);
-    }
-    if (0 != isfinite(base->course)) {
-        str_appendf(reply, replylen, ",\"baseC\":%.3f", base->course);
-    }
+    f_appendf(reply, replylen, ",\"baseE\":%.3f", base->east);
+    f_appendf(reply, replylen, ",\"baseN\":%.3f", base->north);
+    f_appendf(reply, replylen, ",\"baseU\":%.3f", base->up);
+    f_appendf(reply, replylen, ",\"baseL\":%.3f", base->length);
+    f_appendf(reply, replylen, ",\"baseC\":%.3f", base->course);
 }
 
 void json_tpv_dump(const gps_mask_t changed, struct gps_device_t *session,
@@ -273,11 +250,11 @@ void json_tpv_dump(const gps_mask_t changed, struct gps_device_t *session,
         f_appendf(reply, replylen, ",\"magvar\":%.1f",
                   gpsdata->fix.magnetic_var);
         f_appendf(reply, replylen, ",\"speed\":%.3f", gpsdata->fix.speed);
-        if (MODE_3D <= gpsdata->fix.mode &&
-            0 != isfinite(gpsdata->fix.climb)) {
-            str_appendf(reply, replylen, ",\"climb\":%.3f",
-                        fix_zero(gpsdata->fix.climb, 0.0005));
+        if (MODE_3D <= gpsdata->fix.mode) {
+           f_appendf(reply, replylen, ",\"climb\":%.3f",
+                     fix_zero(gpsdata->fix.climb, 0.0005));
         }
+
         f_appendf(reply, replylen, ",\"epd\":%.4f", gpsdata->fix.epd);
         f_appendf(reply, replylen, ",\"eps\":%.2f", gpsdata->fix.eps);
         if (MODE_3D <= gpsdata->fix.mode) {
@@ -305,16 +282,13 @@ void json_tpv_dump(const gps_mask_t changed, struct gps_device_t *session,
                       gpsdata->fix.ecef.pAcc);
             f_appendf(reply, replylen, ",\"ecefvAcc\":%.4f",
                       gpsdata->fix.ecef.vAcc);
-            if (0 != isfinite(gpsdata->fix.errEllipseOrient) &&
-                0 != isfinite(gpsdata->fix.errEllipseMajor) &&
-                0 != isfinite(gpsdata->fix.errEllipseMinor)) {
-                str_appendf(reply, replylen,
-                            ",\"errEllOr\":%.2f,\"errEllMaj\":%.3f,"
-                            "\"errEllMin\":%.3f",
-                            gpsdata->fix.errEllipseOrient,
-                            gpsdata->fix.errEllipseMajor,
-                            gpsdata->fix.errEllipseMinor);
-            }
+            // elliptical error
+            f_appendf(reply, replylen, ",\"errEllOr\":%.2f",
+                      gpsdata->fix.errEllipseOrient);
+            f_appendf(reply, replylen, ",\"errEllMaj\":%.3f,",
+                      gpsdata->fix.errEllipseMajor);
+            f_appendf(reply, replylen, "\"errEllMin\":%.3f",
+                      gpsdata->fix.errEllipseMinor);
             // NED is in meters, so %.3f is millimeter resolution
             if (STATUS_UNK != gpsdata->fix.NED.relStatus) {
                 str_appendf(reply, replylen, ",\"relStatus\":%u",
@@ -510,11 +484,8 @@ void json_noise_dump(const struct gps_data_t *gpsdata,
     }
     header_len = strnlen(reply, replylen);
 
-#define ADD_GST_FIELD(tag, field) do {                     \
-            if (0 != isfinite(gpsdata->gst.field))              \
-            str_appendf(reply, replylen, ",\"" tag "\":%.3f",   \
-                        gpsdata->gst.field); \
-} while (0)
+#define ADD_GST_FIELD(tag, field) \
+       f_appendf(reply, replylen, ",\"" tag "\":%.3f", gpsdata->gst.field);
 
     ADD_GST_FIELD("rms",    rms_deviation);
     ADD_GST_FIELD("major",  smajor_deviation);
@@ -559,27 +530,13 @@ void json_sky_dump(const struct gps_device_t *session,
     }
     header_len = strnlen(reply, replylen);
 
-    if (0 != isfinite(datap->dop.gdop)) {
-        str_appendf(reply, replylen, ",\"gdop\":%.2f", datap->dop.gdop);
-    }
-    if (0 != isfinite(datap->dop.hdop)) {
-        str_appendf(reply, replylen, ",\"hdop\":%.2f", datap->dop.hdop);
-    }
-    if (0 != isfinite(datap->dop.pdop)) {
-        str_appendf(reply, replylen, ",\"pdop\":%.2f", datap->dop.pdop);
-    }
-    if (0 != isfinite(datap->dop.tdop)) {
-        str_appendf(reply, replylen, ",\"tdop\":%.2f", datap->dop.tdop);
-    }
-    if (0 != isfinite(datap->dop.xdop)) {
-        str_appendf(reply, replylen, ",\"xdop\":%.2f", datap->dop.xdop);
-    }
-    if (0 != isfinite(datap->dop.ydop)) {
-        str_appendf(reply, replylen, ",\"ydop\":%.2f", datap->dop.ydop);
-    }
-    if (0 != isfinite(datap->dop.vdop)) {
-        str_appendf(reply, replylen, ",\"vdop\":%.2f", datap->dop.vdop);
-    }
+    f_appendf(reply, replylen, ",\"gdop\":%.2f", datap->dop.gdop);
+    f_appendf(reply, replylen, ",\"hdop\":%.2f", datap->dop.hdop);
+    f_appendf(reply, replylen, ",\"pdop\":%.2f", datap->dop.pdop);
+    f_appendf(reply, replylen, ",\"tdop\":%.2f", datap->dop.tdop);
+    f_appendf(reply, replylen, ",\"xdop\":%.2f", datap->dop.xdop);
+    f_appendf(reply, replylen, ",\"ydop\":%.2f", datap->dop.ydop);
+    f_appendf(reply, replylen, ",\"vdop\":%.2f", datap->dop.vdop);
     if (0 != (datap->set & SATELLITE_SET)) {
         // insurance against flaky drivers
         int max = session->gpsdata.satellites_visible;
@@ -634,28 +591,19 @@ void json_sky_dump(const struct gps_device_t *session,
                     str_appendf(reply, replylen, ",\"el\":%.1f",
                                 datap->skyview[i].elevation);
                 }
-                if (0 != isfinite(datap->skyview[i].pr)) {
-                    str_appendf(reply, replylen, ",\"pr\":%.3f",
-                                datap->skyview[i].pr);
-                }
-                if (0 != isfinite(datap->skyview[i].prRate)) {
-                    str_appendf(reply, replylen, ",\"prRate\":%.1f",
-                                datap->skyview[i].prRate);
-                }
-                if (0 != isfinite(datap->skyview[i].prRes)) {
-                    str_appendf(reply, replylen, ",\"prRes\":%.1f",
-                                datap->skyview[i].prRes);
-                }
+                f_appendf(reply, replylen, ",\"pr\":%.3f",
+                          datap->skyview[i].pr);
+                f_appendf(reply, replylen, ",\"prRate\":%.1f",
+                          datap->skyview[i].prRate);
+                f_appendf(reply, replylen, ",\"prRes\":%.1f",
+                          datap->skyview[i].prRes);
                 if (0 <= datap->skyview[i].qualityInd) {
                     str_appendf(reply, replylen, ",\"qual\":%d",
                                 datap->skyview[i].qualityInd);
                 }
-                if (0 != isfinite(datap->skyview[i].ss)) {
-                    str_appendf(reply, replylen, ",\"ss\":%.1f",
-                                datap->skyview[i].ss);
-                }
-                str_appendf(reply, replylen,
-                            ",\"used\":%s",
+                f_appendf(reply, replylen, ",\"ss\":%.1f",
+                          datap->skyview[i].ss);
+                str_appendf(reply, replylen, ",\"used\":%s",
                             datap->skyview[i].used ? "true" : "false");
                 if (SAT_HEALTH_UNK != datap->skyview[i].health) {
                     str_appendf(reply, replylen,
@@ -806,75 +754,33 @@ static void json_subframe_dump_orb(const orbit_t *orbit,
     if (0 <= orbit->AODE) {
         str_appendf(buf, buflen, ",\"AODE\":%d", orbit->AODE);
     }
-    if (0 != isfinite(orbit->af0)) {
-        str_appendf(buf, buflen, ",\"af0\":%.12e", orbit->af0);
-    }
-    if (0 != isfinite(orbit->af1)) {
-        str_appendf(buf, buflen, ",\"af1\":%.12e", orbit->af1);
-    }
-    if (0 != isfinite(orbit->af2)) {
-        str_appendf(buf, buflen, ",\"af2\":%.12e", orbit->af2);
-    }
-    if (0 != isfinite(orbit->alpha0)) {
-        str_appendf(buf, buflen, ",\"alpha0\":%.12e", orbit->alpha0);
-    }
-    if (0 != isfinite(orbit->alpha1)) {
-        str_appendf(buf, buflen, ",\"alpha1\":%.12e", orbit->alpha1);
-    }
-    if (0 != isfinite(orbit->alpha2)) {
-        str_appendf(buf, buflen, ",\"alpha2\":%.12e", orbit->alpha2);
-    }
-    if (0 != isfinite(orbit->alpha3)) {
-        str_appendf(buf, buflen, ",\"alpha3\":%.12e", orbit->alpha3);
-    }
-    if (0 != isfinite(orbit->beta0)) {
-        str_appendf(buf, buflen, ",\"beta0\":%.12e", orbit->beta0);
-    }
-    if (0 != isfinite(orbit->beta1)) {
-        str_appendf(buf, buflen, ",\"beta1\":%.12e", orbit->beta1);
-    }
-    if (0 != isfinite(orbit->beta2)) {
-        str_appendf(buf, buflen, ",\"beta2\":%.12e", orbit->beta2);
-    }
-    if (0 != isfinite(orbit->beta3)) {
-        str_appendf(buf, buflen, ",\"beta3\":%.12e", orbit->beta3);
-    }
-    if (0 != isfinite(orbit->Cic)) {
-        str_appendf(buf, buflen, ",\"Cic\":%.12e", orbit->Cic);
-    }
-    if (0 != isfinite(orbit->Cis)) {
-        str_appendf(buf, buflen, ",\"Cis\":%.12e", orbit->Cis);
-    }
-    if (0 != isfinite(orbit->Crc)) {
-        str_appendf(buf, buflen, ",\"Crc\":%.12e", orbit->Crc);
-    }
-    if (0 != isfinite(orbit->Crs)) {
-        str_appendf(buf, buflen, ",\"Crs\":%.12e", orbit->Crs);
-    }
-    if (0 != isfinite(orbit->Cuc)) {
-        str_appendf(buf, buflen, ",\"Cuc\":%.12e", orbit->Cuc);
-    }
-    if (0 != isfinite(orbit->Cus)) {
-        str_appendf(buf, buflen, ",\"Cus\":%.12e", orbit->Cus);
-    }
-    if (0 != isfinite(orbit->deltai)) {
-        str_appendf(buf, buflen, ",\"deltai\":%.12e", orbit->deltai);
-    }
-    if (0 != isfinite(orbit->deltan)) {
-        str_appendf(buf, buflen, ",\"deltan\":%.12e", orbit->deltan);
-    }
+    f_appendf(buf, buflen, ",\"af0\":%.12e", orbit->af0);
+    f_appendf(buf, buflen, ",\"af1\":%.12e", orbit->af1);
+    f_appendf(buf, buflen, ",\"af2\":%.12e", orbit->af2);
+    f_appendf(buf, buflen, ",\"alpha0\":%.12e", orbit->alpha0);
+    f_appendf(buf, buflen, ",\"alpha1\":%.12e", orbit->alpha1);
+    f_appendf(buf, buflen, ",\"alpha2\":%.12e", orbit->alpha2);
+    f_appendf(buf, buflen, ",\"alpha3\":%.12e", orbit->alpha3);
+    f_appendf(buf, buflen, ",\"beta0\":%.12e", orbit->beta0);
+    f_appendf(buf, buflen, ",\"beta1\":%.12e", orbit->beta1);
+    f_appendf(buf, buflen, ",\"beta2\":%.12e", orbit->beta2);
+    f_appendf(buf, buflen, ",\"beta3\":%.12e", orbit->beta3);
+    f_appendf(buf, buflen, ",\"Cic\":%.12e", orbit->Cic);
+    f_appendf(buf, buflen, ",\"Cis\":%.12e", orbit->Cis);
+    f_appendf(buf, buflen, ",\"Crc\":%.12e", orbit->Crc);
+    f_appendf(buf, buflen, ",\"Crs\":%.12e", orbit->Crs);
+    f_appendf(buf, buflen, ",\"Cuc\":%.12e", orbit->Cuc);
+    f_appendf(buf, buflen, ",\"Cus\":%.12e", orbit->Cus);
+    f_appendf(buf, buflen, ",\"deltai\":%.12e", orbit->deltai);
+    f_appendf(buf, buflen, ",\"deltan\":%.12e", orbit->deltan);
     if (0 <= orbit->E1BHS) {
         str_appendf(buf, buflen, ",\"E1BHS\":%d", orbit->E1BHS);
     }
     if (0 <= orbit->E5bHS) {
         str_appendf(buf, buflen, ",\"E5bHS\":%d", orbit->E5bHS);
     }
-    if (0 != isfinite(orbit->eccentricity)) {
-        str_appendf(buf, buflen, ",\"e\":%.12e", orbit->eccentricity);
-    }
-    if (0 != isfinite(orbit->IDOT)) {
-        str_appendf(buf, buflen, ",\"IDOT\":%.16e", orbit->IDOT);
-    }
+    f_appendf(buf, buflen, ",\"e\":%.12e", orbit->eccentricity);
+    f_appendf(buf, buflen, ",\"IDOT\":%.16e", orbit->IDOT);
     if (0 <= orbit->IODA) {
         str_appendf(buf, buflen, ",\"IODA\":%d", orbit->IODA);
     }
@@ -884,21 +790,11 @@ static void json_subframe_dump_orb(const orbit_t *orbit,
     if (0 <= orbit->IODE) {
         str_appendf(buf, buflen, ",\"IODE\":%d", orbit->IODE);
     }
-    if (0 != isfinite(orbit->i0)) {
-        str_appendf(buf, buflen, ",\"i0\":%.16f", orbit->i0);
-    }
-    if (0 != isfinite(orbit->M0)) {
-        str_appendf(buf, buflen, ",\"M0\":%.16f", orbit->M0);
-    }
-    if (0 != isfinite(orbit->Omega0)) {
-        str_appendf(buf, buflen, ",\"Omega0\":%.16f", orbit->Omega0);
-    }
-    if (0 != isfinite(orbit->Omegad)) {
-        str_appendf(buf, buflen, ",\"Omegad\":%.12e", orbit->Omegad);
-    }
-    if (0 != isfinite(orbit->omega)) {
-        str_appendf(buf, buflen, ",\"omega\":%.16f", orbit->omega);
-    }
+    f_appendf(buf, buflen, ",\"i0\":%.16f", orbit->i0);
+    f_appendf(buf, buflen, ",\"M0\":%.16f", orbit->M0);
+    f_appendf(buf, buflen, ",\"Omega0\":%.16f", orbit->Omega0);
+    f_appendf(buf, buflen, ",\"Omegad\":%.12e", orbit->Omegad);
+    f_appendf(buf, buflen, ",\"omega\":%.16f", orbit->omega);
     if (0 != isfinite(orbit->sqrtA) &&
         2600 < orbit->sqrtA) {
         // Sanity check: A must be greater than Earth radius
@@ -913,12 +809,8 @@ static void json_subframe_dump_orb(const orbit_t *orbit,
     if (0 <= orbit->svh) {
         str_appendf(buf, buflen, ",\"svh\":%d", orbit->svh);
     }
-    if (0 != isfinite(orbit->TGD1)) {
-        str_appendf(buf, buflen, ",\"TGD1\":%.1f", orbit->TGD1);
-    }
-    if (0 != isfinite(orbit->TGD2)) {
-        str_appendf(buf, buflen, ",\"TGD2\":%.1f", orbit->TGD2);
-    }
+    f_appendf(buf, buflen, ",\"TGD1\":%.1f", orbit->TGD1);
+    f_appendf(buf, buflen, ",\"TGD2\":%.1f", orbit->TGD2);
     if (0 <= orbit->toa) {
         str_appendf(buf, buflen, ",\"toa\":%ld", orbit->toa);
     }
