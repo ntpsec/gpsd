@@ -79,12 +79,12 @@
  * and look at the tklib source: http://www.rtklib.com/
  */
 
-#define ugrab(width)    (bitcount += width, ubits(buf, \
-                                                  bitcount - width, \
-                                                  width, false))
-#define sgrab(width)    (bitcount += width, sbits(buf,  \
-                                                  bitcount - width, width, \
-                                                  false))
+#define ugrab(width)    (bitcount += (width), ubits(buf, \
+                                                    bitcount - (width), \
+                                                    (width), false))
+#define sgrab(width)    (bitcount += (width), sbits(buf,  \
+                                                    bitcount - (width), \
+                                                    (width), false))
 
 /* copy strings safely.
  * RTCM 3.3 says most strings are 31 chars, or less, of ISO 8859-1
@@ -115,6 +115,15 @@ static bool rtcm3_101567(const struct gps_context_t *context,
                          struct rtcm3_t *rtcm, const unsigned char *buf)
 {
     int bitcount = 36;    // 8 preamble, 6 zero, 10 length, 12 type
+
+    if (10 > rtcm->length) {
+        // need 80 bits, 10 bytes
+        GPSD_LOG(LOG_WARN, &context->errout,
+                 "RTCM3: rtcm3_101567() type %u runt length %u\n",
+                 rtcm->type, rtcm->length);
+        rtcm->length = 0;
+        return true;
+    }
 
     // 1015, 1016, and 1017 all use the 1015 struct
     rtcm->rtcmtypes.rtcm3_1015.header.network_id = ugrab(12);
@@ -152,6 +161,15 @@ static bool rtcm3_4076(const struct gps_context_t *context,
 {
     int bitcount = 36;    // 8 preamble, 6 zero, 10 length, 12 type
 
+    if (9 > rtcm->length) {
+        // need 72 bits, 9 bytes
+        GPSD_LOG(LOG_WARN, &context->errout,
+                 "RTCM3: rtcm3_4076() type %u runt length %u\n",
+                 rtcm->type, rtcm->length);
+        rtcm->length = 0;
+        return true;
+    }
+
     rtcm->rtcmtypes.rtcm3_4076.ssr_vers = ugrab(3);
     rtcm->rtcmtypes.rtcm3_4076.igs_num = ugrab(8);
     rtcm->rtcmtypes.rtcm3_4076.ssr_epoch = ugrab(20);
@@ -186,17 +204,18 @@ static bool rtcm3_decode_msm(const struct gps_context_t *context,
                              struct rtcm3_t *rtcm, const unsigned char *buf)
 {
     int bitcount = 36;    // 8 preamble, 6 zero, 10 length, 12 type
-    unsigned n_sig = 0, n_sat = 0, n_cell = 0;
-    uint64_t sat_mask;
+    unsigned n_sig = 0, n_sat = 0, n_cell = 0, n_active = 0;
+    unsigned sat_bits = 0, sig_bits = 0, need_bytes;
+    uint64_t sat_mask, cell_mask;
     uint32_t sig_mask;
     unsigned i;
 
     if (22 > rtcm->length) {
         // need 169 bits, 21.125 bytes
-        rtcm->length = 0;    // set to zero to prevent JSON decode
         GPSD_LOG(LOG_WARN, &context->errout,
-                 "RTCM3: rtcm3_decode_msm() type %d runt length %u ",
+                 "RTCM3: rtcm3_decode_msm() type %u runt length %u\n",
                  rtcm->type, rtcm->length);
+        rtcm->length = 0;    // set to zero to prevent JSON decode
         return true;
     }
 
@@ -229,11 +248,9 @@ static bool rtcm3_decode_msm(const struct gps_context_t *context,
     }
     // determine cells
     n_cell = n_sat * n_sig;
-    rtcm->rtcmtypes.rtcm3_msm.n_sat = n_sat;
-    rtcm->rtcmtypes.rtcm3_msm.n_sig = n_sig;
-    rtcm->rtcmtypes.rtcm3_msm.n_cell = n_cell;
 
     if (0 == n_sat ||
+        0 == n_sig ||
         RTCM3_MAX_SATELLITES < n_sat ||
         RTCM3_MAX_SATELLITES < n_cell) {
         GPSD_LOG(LOG_WARN, &context->errout,
@@ -244,7 +261,21 @@ static bool rtcm3_decode_msm(const struct gps_context_t *context,
                  (unsigned long long)rtcm->rtcmtypes.rtcm3_msm.sat_mask,
                  rtcm->rtcmtypes.rtcm3_msm.sig_mask,
                  n_cell);
-        return false;
+        rtcm->length = 0;    // set to zero to prevent JSON decode
+        return true;
+    }
+    rtcm->rtcmtypes.rtcm3_msm.n_sat = n_sat;
+    rtcm->rtcmtypes.rtcm3_msm.n_sig = n_sig;
+    rtcm->rtcmtypes.rtcm3_msm.n_cell = n_cell;
+
+    need_bytes = BITS_TO_BYTES(169 + n_cell);
+    if (need_bytes > rtcm->length) {
+        GPSD_LOG(LOG_WARN, &context->errout,
+                 "RTCM3: rtcm3_decode_msm(%u) runt cell_mask length %u "
+                 "need %u\n",
+                 rtcm->type, rtcm->length, need_bytes);
+        rtcm->length = 0;
+        return true;
     }
 
     // cell_mask is variable length!  ugrab() width max is 56
@@ -255,6 +286,58 @@ static bool rtcm3_decode_msm(const struct gps_context_t *context,
         rtcm->rtcmtypes.rtcm3_msm.cell_mask = ugrab(56);
         rtcm->rtcmtypes.rtcm3_msm.cell_mask <<= n_cell - 56;
         rtcm->rtcmtypes.rtcm3_msm.cell_mask |= ugrab(n_cell - 56);
+    }
+
+    // count active cells present in signal data section
+    cell_mask = rtcm->rtcmtypes.rtcm3_msm.cell_mask;
+    while (cell_mask) {
+        n_active += cell_mask & 1;
+        cell_mask >>= 1;
+    }
+
+    switch (rtcm->rtcmtypes.rtcm3_msm.msm) {
+    case 1:
+        sat_bits = 10;
+        sig_bits = 15;
+        break;
+    case 2:
+        sat_bits = 10;
+        sig_bits = 27;
+        break;
+    case 3:
+        sat_bits = 10;
+        sig_bits = 42;
+        break;
+    case 4:
+        sat_bits = 18;
+        sig_bits = 48;
+        break;
+    case 5:
+        sat_bits = 36;
+        sig_bits = 63;
+        break;
+    case 6:
+        sat_bits = 18;
+        sig_bits = 65;
+        break;
+    case 7:
+        sat_bits = 36;
+        sig_bits = 80;
+        break;
+    default:
+        rtcm->length = 0;
+        return true;
+    }
+
+    need_bytes = BITS_TO_BYTES(169 + n_cell + (n_sat * sat_bits) +
+                               (n_active * sig_bits));
+    if (need_bytes > rtcm->length) {
+        GPSD_LOG(LOG_WARN, &context->errout,
+                 "RTCM3: rtcm3_decode_msm(%u) runt payload length %u "
+                 "need %u (n_sat %u n_active %u)\n",
+                 rtcm->type, rtcm->length, need_bytes, n_sat, n_active);
+        rtcm->length = 0;
+        return true;
     }
 
     // Decode Satellite Data
@@ -298,12 +381,12 @@ static bool rtcm3_decode_msm(const struct gps_context_t *context,
         3 == rtcm->rtcmtypes.rtcm3_msm.msm ||
         4 == rtcm->rtcmtypes.rtcm3_msm.msm ||
         5 == rtcm->rtcmtypes.rtcm3_msm.msm) {
-        for (i = 0; i < rtcm->rtcmtypes.rtcm3_msm.n_cell; i++) {
+        for (i = 0; i < n_active; i++) {
             rtcm->rtcmtypes.rtcm3_msm.sig[i].pseudo_r = sgrab(15);
         }
     } else if (6 == rtcm->rtcmtypes.rtcm3_msm.msm ||
                7 == rtcm->rtcmtypes.rtcm3_msm.msm) {
-        for (i = 0; i < rtcm->rtcmtypes.rtcm3_msm.n_cell; i++) {
+        for (i = 0; i < n_active; i++) {
             rtcm->rtcmtypes.rtcm3_msm.sig[i].pseudo_r = sgrab(20);
         }
     }
@@ -313,12 +396,12 @@ static bool rtcm3_decode_msm(const struct gps_context_t *context,
         3 == rtcm->rtcmtypes.rtcm3_msm.msm ||
         4 == rtcm->rtcmtypes.rtcm3_msm.msm ||
         5 == rtcm->rtcmtypes.rtcm3_msm.msm) {
-        for (i = 0; i < rtcm->rtcmtypes.rtcm3_msm.n_cell; i++) {
+        for (i = 0; i < n_active; i++) {
             rtcm->rtcmtypes.rtcm3_msm.sig[i].phase_r = sgrab(22);
         }
     } else if (6 == rtcm->rtcmtypes.rtcm3_msm.msm ||
                7 == rtcm->rtcmtypes.rtcm3_msm.msm) {
-        for (i = 0; i < rtcm->rtcmtypes.rtcm3_msm.n_cell; i++) {
+        for (i = 0; i < n_active; i++) {
             rtcm->rtcmtypes.rtcm3_msm.sig[i].phase_r = sgrab(24);
         }
     }
@@ -328,12 +411,12 @@ static bool rtcm3_decode_msm(const struct gps_context_t *context,
         3 == rtcm->rtcmtypes.rtcm3_msm.msm ||
         4 == rtcm->rtcmtypes.rtcm3_msm.msm ||
         5 == rtcm->rtcmtypes.rtcm3_msm.msm) {
-        for (i = 0; i < rtcm->rtcmtypes.rtcm3_msm.n_cell; i++) {
+        for (i = 0; i < n_active; i++) {
             rtcm->rtcmtypes.rtcm3_msm.sig[i].lti = ugrab(4);
         }
     } else if (6 == rtcm->rtcmtypes.rtcm3_msm.msm ||
                7 == rtcm->rtcmtypes.rtcm3_msm.msm) {
-        for (i = 0; i < rtcm->rtcmtypes.rtcm3_msm.n_cell; i++) {
+        for (i = 0; i < n_active; i++) {
             rtcm->rtcmtypes.rtcm3_msm.sig[i].lti = ugrab(10);
         }
     }
@@ -345,7 +428,7 @@ static bool rtcm3_decode_msm(const struct gps_context_t *context,
         5 == rtcm->rtcmtypes.rtcm3_msm.msm ||
         6 == rtcm->rtcmtypes.rtcm3_msm.msm ||
         7 == rtcm->rtcmtypes.rtcm3_msm.msm) {
-        for (i = 0; i < rtcm->rtcmtypes.rtcm3_msm.n_cell; i++) {
+        for (i = 0; i < n_active; i++) {
             rtcm->rtcmtypes.rtcm3_msm.sig[i].half_amb = ugrab(1);
         }
     }
@@ -353,12 +436,12 @@ static bool rtcm3_decode_msm(const struct gps_context_t *context,
     // Decode DF403 (MSM 4+5) resp. DF408 (MSM 6+7)
     if (4 == rtcm->rtcmtypes.rtcm3_msm.msm ||
         5 == rtcm->rtcmtypes.rtcm3_msm.msm) {
-        for (i = 0; i < rtcm->rtcmtypes.rtcm3_msm.n_cell; i++) {
+        for (i = 0; i < n_active; i++) {
             rtcm->rtcmtypes.rtcm3_msm.sig[i].cnr = ugrab(6);
         }
     } else if (6 == rtcm->rtcmtypes.rtcm3_msm.msm ||
                7 == rtcm->rtcmtypes.rtcm3_msm.msm) {
-        for (i = 0; i < rtcm->rtcmtypes.rtcm3_msm.n_cell; i++) {
+        for (i = 0; i < n_active; i++) {
             rtcm->rtcmtypes.rtcm3_msm.sig[i].cnr = ugrab(10);
         }
     }
@@ -366,7 +449,7 @@ static bool rtcm3_decode_msm(const struct gps_context_t *context,
     // Decode DF404 (MSM 5+7)
     if (5 == rtcm->rtcmtypes.rtcm3_msm.msm ||
         7 == rtcm->rtcmtypes.rtcm3_msm.msm) {
-        for (i = 0; i < rtcm->rtcmtypes.rtcm3_msm.n_cell; i++) {
+        for (i = 0; i < n_active; i++) {
             rtcm->rtcmtypes.rtcm3_msm.sig[i].cnr = sgrab(15);
         }
     }
@@ -400,7 +483,7 @@ static bool rtcm3_decode_msm(const struct gps_context_t *context,
 void rtcm3_unpack(const struct gps_context_t *context,
                   struct rtcm3_t *rtcm, const unsigned char *buf)
 {
-    unsigned n, n2, n3, n4;
+    unsigned n = 0, n2, n3, n4;
     int bitcount = 0;
     unsigned i;
     long temp;
@@ -458,13 +541,17 @@ void rtcm3_unpack(const struct gps_context_t *context,
     switch (rtcm->type) {
     case 1001:
         msg_name = "GPS Basic RTK, L1 Only";
+        if (8 > rtcm->length) {
+            bad_len = 8;
+            break;
+        }
         rtcm->rtcmtypes.rtcm3_1001.header.station_id = ugrab(12);
         rtcm->rtcmtypes.rtcm3_1001.header.tow = ugrab(30);
         rtcm->rtcmtypes.rtcm3_1001.header.sync = (bool)ugrab(1);
         n = ugrab(5);
-        if ((8 + (7 * n)) > rtcm->length) {
-            // not exactly: 8 + (7.25 * n)
-            bad_len = 8 + (7 * n);
+        if (BITS_TO_BYTES(64 + (58 * n)) > rtcm->length) {
+            // exact: ceil(8 + 7.25 * n)
+            bad_len = BITS_TO_BYTES(64 + (58 * n));
             break;
         }
         rtcm->rtcmtypes.rtcm3_1001.header.satcount = n;
@@ -484,13 +571,17 @@ void rtcm3_unpack(const struct gps_context_t *context,
 
     case 1002:
         msg_name = "GPS Extended RTK, L1 Only";
+        if (8 > rtcm->length) {
+            bad_len = 8;
+            break;
+        }
         rtcm->rtcmtypes.rtcm3_1002.header.station_id = ugrab(12);
         rtcm->rtcmtypes.rtcm3_1002.header.tow = ugrab(30);
         rtcm->rtcmtypes.rtcm3_1002.header.sync = (bool)ugrab(1);
         n = ugrab(5);
-        if ((8 + (9 * n)) > rtcm->length) {
-            // not exactly: 8 + (9.25 * n)
-            bad_len = 8 + (9 * n);
+        if (BITS_TO_BYTES(64 + (74 * n)) > rtcm->length) {
+            // exact: ceil(8 + 9.25 * n)
+            bad_len = BITS_TO_BYTES(64 + (74 * n));
             break;
         }
         rtcm->rtcmtypes.rtcm3_1002.header.satcount = n;
@@ -512,13 +603,17 @@ void rtcm3_unpack(const struct gps_context_t *context,
 
     case 1003:
         msg_name = "GPS Basic RTK, L1 & L2";
+        if (8 > rtcm->length) {
+            bad_len = 8;
+            break;
+        }
         rtcm->rtcmtypes.rtcm3_1003.header.station_id = ugrab(12);
         rtcm->rtcmtypes.rtcm3_1003.header.tow = ugrab(30);
         rtcm->rtcmtypes.rtcm3_1003.header.sync = (bool)ugrab(1);
         n = ugrab(5);
-        if ((8 + (12 * n)) > rtcm->length) {
-            // not exactly: 8 + (12.625 * n)
-            bad_len = 8 + (12 * n);
+        if (BITS_TO_BYTES(64 + (101 * n)) > rtcm->length) {
+            // exact: ceil(8 + 12.625 * n)
+            bad_len = BITS_TO_BYTES(64 + (101 * n));
             break;
         }
         rtcm->rtcmtypes.rtcm3_1003.header.satcount = n;
@@ -548,6 +643,10 @@ void rtcm3_unpack(const struct gps_context_t *context,
 
     case 1004:
         msg_name = "GPS Extended RTK, L1 & L2";
+        if (8 > rtcm->length) {
+            bad_len = 8;
+            break;
+        }
         rtcm->rtcmtypes.rtcm3_1004.header.station_id = ugrab(12);
         rtcm->rtcmtypes.rtcm3_1004.header.tow = ugrab(30);
         rtcm->rtcmtypes.rtcm3_1004.header.sync = (bool)ugrab(1);
@@ -628,6 +727,10 @@ void rtcm3_unpack(const struct gps_context_t *context,
     case 1007:
         msg_name = "Antenna Description";
         // 5 to 36 bytes
+        if (5 > rtcm->length) {
+            bad_len = 5;
+            break;
+        }
         rtcm->rtcmtypes.rtcm3_1007.station_id = ugrab(12);
         n = ugrab(8);
         if ((5 + n) != rtcm->length) {
@@ -646,6 +749,10 @@ void rtcm3_unpack(const struct gps_context_t *context,
     case 1008:
         msg_name = "Antenna Description & Serial Number";
         // 6 to 68 bytes
+        if (6 > rtcm->length) {
+            bad_len = 6;
+            break;
+        }
         rtcm->rtcmtypes.rtcm3_1008.station_id = ugrab(12);
         n = ugrab(8);
         if ((6 + n) > rtcm->length) {
@@ -671,13 +778,17 @@ void rtcm3_unpack(const struct gps_context_t *context,
 
     case 1009:
         msg_name = "GLONASS Basic RTK, L1 Only";
+        if (8 > rtcm->length) {
+            bad_len = 8;
+            break;
+        }
         rtcm->rtcmtypes.rtcm3_1009.header.station_id = ugrab(12);
         rtcm->rtcmtypes.rtcm3_1009.header.tow = ugrab(27);
         rtcm->rtcmtypes.rtcm3_1009.header.sync = (bool)ugrab(1);
         n = ugrab(5);
-        if ((7 + (8 * n)) > rtcm->length) {
-            // not exactly: 7.625 + (8 * n)
-            bad_len = 7 + (8 * n);
+        if (BITS_TO_BYTES(61 + (64 * n)) > rtcm->length) {
+            // exact: ceil(7.625 + 8 * n)
+            bad_len = BITS_TO_BYTES(61 + (64 * n));
             break;
         }
         rtcm->rtcmtypes.rtcm3_1009.header.satcount = n;
@@ -698,6 +809,10 @@ void rtcm3_unpack(const struct gps_context_t *context,
 
     case 1010:
         msg_name = "GLONASS Extended RTK, L1 Only";
+        if (8 > rtcm->length) {
+            bad_len = 8;
+            break;
+        }
         rtcm->rtcmtypes.rtcm3_1010.header.station_id =
             (unsigned short)ugrab(12);
         rtcm->rtcmtypes.rtcm3_1010.header.tow = ugrab(27);
@@ -729,6 +844,10 @@ void rtcm3_unpack(const struct gps_context_t *context,
 
     case 1011:
         msg_name = "GLONASS Basic RTK, L1 & L2";
+        if (8 > rtcm->length) {
+            bad_len = 8;
+            break;
+        }
         rtcm->rtcmtypes.rtcm3_1011.header.station_id =
             (unsigned short)ugrab(12);
         rtcm->rtcmtypes.rtcm3_1011.header.tow = ugrab(27);
@@ -772,6 +891,10 @@ void rtcm3_unpack(const struct gps_context_t *context,
 
     case 1012:
         msg_name = "GLONASS Extended RTK, L1 & L2";
+        if (8 > rtcm->length) {
+            bad_len = 8;
+            break;
+        }
         rtcm->rtcmtypes.rtcm3_1012.header.station_id = ugrab(12);
         rtcm->rtcmtypes.rtcm3_1012.header.tow = ugrab(27);
         rtcm->rtcmtypes.rtcm3_1012.header.sync = (bool)ugrab(1);
@@ -815,6 +938,10 @@ void rtcm3_unpack(const struct gps_context_t *context,
 
     case 1013:
         msg_name = "System Parameters";
+        if (9 > rtcm->length) {
+            bad_len = 9;
+            break;
+        }
         rtcm->rtcmtypes.rtcm3_1013.station_id = ugrab(12);
         rtcm->rtcmtypes.rtcm3_1013.mjd = ugrab(16);
         rtcm->rtcmtypes.rtcm3_1013.sod = ugrab(17);
@@ -861,11 +988,11 @@ void rtcm3_unpack(const struct gps_context_t *context,
         /* RTCM 3.1
          * GPS Ionospheric Correction Differences for all satellites
          * between the master station and one auxiliary station
-         * 9 bytes minimum
+         * 10 bytes minimum (80 bits)
          */
-        if (9 > rtcm->length) {
-            // need 76 bits, 9.5 bytes
-            bad_len = 9;
+        if (10 > rtcm->length) {
+            // need 80 bits, 10 bytes
+            bad_len = 10;
             break;
         }
 
@@ -877,11 +1004,11 @@ void rtcm3_unpack(const struct gps_context_t *context,
         /* RTCM 3.1
          * GPS Geometric Correction Differences for all satellites between
          * the master station and one auxiliary station.
-         * 9 bytes minimum
+         * 10 bytes minimum (80 bits)
          */
-        if (9 > rtcm->length) {
-            // need 76 bits, 9.5 bytes
-            bad_len = 9;
+        if (10 > rtcm->length) {
+            // need 80 bits, 10 bytes
+            bad_len = 10;
             break;
         }
         unknown = rtcm3_101567(context, rtcm, buf);
@@ -893,14 +1020,13 @@ void rtcm3_unpack(const struct gps_context_t *context,
          * GPS Combined Geometric and Ionospheric Correction Differences
          * for all satellites between one Aux station and the master station
          * (same content as both types 1015 and 1016 together, but less size)
-         * 9 bytes minimum
+         * 10 bytes minimum (80 bits)
          */
-        if (9 > rtcm->length) {
-            // need 76 bits, 9.5 bytes
-            bad_len = 9;
+        if (10 > rtcm->length) {
+            // need 80 bits, 10 bytes
+            bad_len = 10;
             break;
         }
-        unknown = rtcm3_101567(context, rtcm, buf);
         unknown = rtcm3_101567(context, rtcm, buf);
         msg_name = "GPS Combined Geometric and Ionospheric "
                    "Correction Differences";
@@ -946,9 +1072,9 @@ void rtcm3_unpack(const struct gps_context_t *context,
          */
         msg_name = "Helmert / Abridged Molodenski Transformation "
                    "parameters";
-        if (51 > rtcm->length) {
-            // actually 51.5 + n + m
-            bad_len = 51;
+        if (52 > rtcm->length) {
+            // exact: ceil(51.5 + n + n2) = 52 + n + n2
+            bad_len = 52;
             break;
         }
         // Set Source-Name
@@ -956,6 +1082,10 @@ void rtcm3_unpack(const struct gps_context_t *context,
         if ((sizeof(rtcm->rtcmtypes.rtcm3_1021.src_name) - 1) <= n) {
             // paranoia
             n = sizeof(rtcm->rtcmtypes.rtcm3_1021.src_name) - 1;
+        }
+        if ((52 + n) > rtcm->length) {
+            bad_len = 52 + n;
+            break;
         }
         for (i = 0; i < n; i++) {
             // Grrr.  Not byte aligned
@@ -967,6 +1097,10 @@ void rtcm3_unpack(const struct gps_context_t *context,
         if ((sizeof(rtcm->rtcmtypes.rtcm3_1021.tar_name) - 1) <= n2) {
             // paranoia
             n2 = sizeof(rtcm->rtcmtypes.rtcm3_1021.tar_name) - 1;
+        }
+        if ((52 + n + n2) > rtcm->length) {
+            bad_len = 52 + n + n2;
+            break;
         }
         for (i = 0; i < n2; i++) {
             rtcm->rtcmtypes.rtcm3_1021.tar_name[i] = (char)ugrab(8);
@@ -1040,9 +1174,9 @@ void rtcm3_unpack(const struct gps_context_t *context,
          * Residuals Ellipsoidal Grid Representation
          */
         msg_name = "Residuals Ellipsoidal Grid Representation";
-        if (72 > rtcm->length) {
-            // actually 72,25
-            bad_len = 72;
+        if (73 > rtcm->length) {
+            // exact: 578 bits = 72.25 bytes -> 73 bytes
+            bad_len = 73;
             break;
         }
         rtcm->rtcmtypes.rtcm3_1023.sys_id_num = ugrab(8);
@@ -1098,9 +1232,9 @@ void rtcm3_unpack(const struct gps_context_t *context,
          */
         msg_name = "Projection Parameters, Projection Types other "
                    "than LCC2SP";
-        if (24 > rtcm->length) {
-            // actually 24.5
-            bad_len = 24;
+        if (25 > rtcm->length) {
+            // exact: 196 bits = 24.5 bytes -> 25 bytes
+            bad_len = 25;
             break;
         }
         rtcm->rtcmtypes.rtcm3_1025.sys_id_num = ugrab(8);
@@ -1155,6 +1289,10 @@ void rtcm3_unpack(const struct gps_context_t *context,
         /* 9 bytes minimum
          * (max. 127 multibyte characters and max. 255 bytes)
          */
+        if (9 > rtcm->length) {
+            bad_len = 9;
+            break;
+        }
         rtcm->rtcmtypes.rtcm3_1029.station_id = ugrab(12);
         rtcm->rtcmtypes.rtcm3_1029.mjd = ugrab(16);
         rtcm->rtcmtypes.rtcm3_1029.sod = ugrab(17);
@@ -1215,6 +1353,10 @@ void rtcm3_unpack(const struct gps_context_t *context,
          * as well as receiver descriptor and serial number.
          */
         // TODO: rtklib has C code for this one.
+        if (8 > rtcm->length) {
+            bad_len = 8;
+            break;
+        }
         rtcm->rtcmtypes.rtcm3_1033.station_id = ugrab(12);
         n = ugrab(8);
         if ((28 + n) > rtcm->length) {
@@ -2088,8 +2230,7 @@ void rtcm3_unpack(const struct gps_context_t *context,
         msg_name = "GLO L1 and L2 Code-Phase Biases";
         unknown = false;
         if (4 > rtcm->length) {
-            // not exactly: 32 + (16 * n), n <= 4
-            // but we see 12 and even 4??
+            // 29 header bits + 16 bits per set bit in signals_mask
             bad_len = 4;
             break;
         }
@@ -2097,6 +2238,13 @@ void rtcm3_unpack(const struct gps_context_t *context,
         rtcm->rtcmtypes.rtcm3_1230.bias_indicator = ugrab(1);
         (void)ugrab(1);    // reserved
         rtcm->rtcmtypes.rtcm3_1230.signals_mask = ugrab(3);
+        n = ((rtcm->rtcmtypes.rtcm3_1230.signals_mask & 1) ? 1 : 0) +
+            ((rtcm->rtcmtypes.rtcm3_1230.signals_mask & 2) ? 1 : 0) +
+            ((rtcm->rtcmtypes.rtcm3_1230.signals_mask & 4) ? 1 : 0);
+        if (BITS_TO_BYTES(29 + (16 * n)) > rtcm->length) {
+            bad_len = BITS_TO_BYTES(29 + (16 * n));
+            break;
+        }
         // actual mask order is undocumented...
         if (1 & rtcm->rtcmtypes.rtcm3_1230.signals_mask) {
             rtcm->rtcmtypes.rtcm3_1230.l1_ca_bias = ugrab(16);
