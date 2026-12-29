@@ -57,12 +57,12 @@
  * SPDX-License-Identifier: BSD-2-clause
  */
 
-#include "../include/gpsd_config.h"  // must be before all includes
+#include "../include/gpsd_config.h" // must be before all includes
 
 #include <math.h>
 #include <stdbool.h>
 #include <stdio.h>
-#include <stdlib.h>                // for abs()
+#include <stdlib.h>                 // for abs()
 #include <string.h>
 
 #include "../include/gpsd.h"
@@ -88,9 +88,9 @@ static struct vlist_t vclass[] = {
  * Return: True -- read-only, or sent OK
  *         False -- send failed
  */
-bool casic_write(struct gps_device_t * session,
-                unsigned int msg_class, unsigned int msg_id,
-                const unsigned char *msg, size_t payload_len)
+bool casic_write(struct gps_device_t *session,
+                 unsigned int msg_class, unsigned int msg_id,
+                 const unsigned char *msg, size_t payload_len)
 {
     ssize_t count;
     bool ok;
@@ -111,7 +111,8 @@ bool casic_write(struct gps_device_t * session,
     }
     if (0 != (payload_len % 4)) {
         GPSD_LOG(LOG_WARN, &session->context->errout,
-                 "=> GPS: CASIC class: %02x, id: %02x, len: %zd UN ALIGNED!\n",
+                 "=> GPS: CASIC class: %02x, id: %02x, len: %zd "
+                 "UN ALIGNED!\n",
                  msg_class, msg_id, payload_len);
         return false;
     }
@@ -176,7 +177,7 @@ static bool casic_our_proto_mask(const struct gps_device_t *session,
             0 == (session->driver.casic.port[i].proto_mask &
                   CASIC_PROTO_IN_BIN) ||
             (unsigned)gpsd_get_speed(session) !=
-                session->driver.casic.port[i].baud) {
+            session->driver.casic.port[i].baud) {
             continue;
         }
         if (have &&
@@ -203,8 +204,8 @@ static bool casic_our_proto_mask(const struct gps_device_t *session,
 static unsigned short casic_mode_bits(char parity, int stopbits)
 {
     unsigned mode = (2 == stopbits) ?
-                        (CASIC_MODE_DATA_7 | CASIC_MODE_STOP_2) :
-                        (CASIC_MODE_DATA_8 | CASIC_MODE_STOP_1);
+                    (CASIC_MODE_DATA_7 | CASIC_MODE_STOP_2) :
+                    (CASIC_MODE_DATA_8 | CASIC_MODE_STOP_1);
 
     switch (parity) {
     case 'O':
@@ -293,7 +294,7 @@ static bool casic_cfg_prt(struct gps_device_t *session,
     }
     mode = casic_mode_bits(parity, stopbits);
 
-    putbyte(payload, 0, 0xff);           // portID: current port
+    putbyte(payload, 0, 0xff);  // portID: current port
     putbyte(payload, 1, proto_mask);
     putle16(payload, 2, mode);
     putle32(payload, 4, baud_rate);
@@ -328,13 +329,20 @@ static bool casic_readonly(const struct gps_device_t *session,
 static casic_pcas01_t casic_pcas01_cmd(speed_t speed)
 {
     switch (speed) {
-    case 4800:   return CASIC_PCAS01_4800;
-    case 9600:   return CASIC_PCAS01_9600;
-    case 19200:  return CASIC_PCAS01_19200;
-    case 38400:  return CASIC_PCAS01_38400;
-    case 57600:  return CASIC_PCAS01_57600;
-    case 115200: return CASIC_PCAS01_115200;
-    default:     return CASIC_PCAS01_NONE;
+    case 4800:
+        return CASIC_PCAS01_4800;
+    case 9600:
+        return CASIC_PCAS01_9600;
+    case 19200:
+        return CASIC_PCAS01_19200;
+    case 38400:
+        return CASIC_PCAS01_38400;
+    case 57600:
+        return CASIC_PCAS01_57600;
+    case 115200:
+        return CASIC_PCAS01_115200;
+    default:
+        return CASIC_PCAS01_NONE;
     }
 }
 
@@ -455,7 +463,7 @@ static bool casic_rate(struct gps_device_t *session, double cycletime)
     }
 
     putle16(payload, 0, interval);
-    putle16(payload, 2, 0);              // Res
+    putle16(payload, 2, 0);  // Res
     ok_bin = casic_send(session, CASIC_CFG_RATE, payload, sizeof(payload));
     ok_txt = (0 < nmea_send(session, "$PCAS02,%u", interval));
 
@@ -511,7 +519,7 @@ static gps_mask_t msg_ack_ack(struct gps_device_t *session,
 {
     GPSD_LOG(LOG_PROG, &session->context->errout,
              "CASIC: ACK-ACK: class: %02x(%s), id: %02x\n",
-              buf[0], val2str(buf[0], vclass), buf[1]);
+             buf[0], val2str(buf[0], vclass), buf[1]);
     return 0;
 }
 
@@ -521,7 +529,7 @@ static gps_mask_t msg_ack_nak(struct gps_device_t *session,
 {
     GPSD_LOG(LOG_PROG, &session->context->errout,
              "CASIC: ACK-NAK: class: %02x(%s), id: %02x\n",
-              buf[0], val2str(buf[0], vclass), buf[1]);
+             buf[0], val2str(buf[0], vclass), buf[1]);
 
     if (CASIC_CFG_PRT == CASIC_MSGID(buf[0], buf[1])) {
         /* The Set did not take, so drop the ProtoMask casic_cfg_prt()
@@ -613,16 +621,16 @@ static gps_mask_t msg_nav_dop(struct gps_device_t *session,
 {
     if (CASIC_LEN_DOP > payload_len) {
         GPSD_LOG(LOG_WARN, &session->context->errout,
-        "CASIC: NAV-DOP: runt payload len %zd", payload_len);
+                 "CASIC: NAV-DOP: runt payload len %zd", payload_len);
         return 0;
     }
 
-    session->gpsdata.dop.pdop = getlef32((char *)buf, 4);    // Location DOP
-    session->gpsdata.dop.hdop = getlef32((char *)buf, 8);    // Horizontal DOP
-    session->gpsdata.dop.vdop = getlef32((char *)buf, 12);   // Vertical DOP
-    session->gpsdata.dop.ydop = getlef32((char *)buf, 16);   // Northbound DOP
-    session->gpsdata.dop.xdop = getlef32((char *)buf, 20);   // Eastbound DOP
-    session->gpsdata.dop.tdop = getlef32((char *)buf, 24);   // Time DOP
+    session->gpsdata.dop.pdop = getlef32((char *)buf, 4);  // Location DOP
+    session->gpsdata.dop.hdop = getlef32((char *)buf, 8);  // Horizontal DOP
+    session->gpsdata.dop.vdop = getlef32((char *)buf, 12); // Vertical DOP
+    session->gpsdata.dop.ydop = getlef32((char *)buf, 16); // Northbound DOP
+    session->gpsdata.dop.xdop = getlef32((char *)buf, 20); // Eastbound DOP
+    session->gpsdata.dop.tdop = getlef32((char *)buf, 24); // Time DOP
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
              "CASIC: NAV-DOP: pdop=%.2f hdop=%.2f vdop=%.2f tdop=%.2f "
@@ -1134,12 +1142,12 @@ static gps_mask_t msg_decode(struct gps_device_t *session,
         p_decode = msg_ack_nak;
         break;
     case CASIC_CFG_PRT:
-        msg_name ="CFG-PRT";
+        msg_name = "CFG-PRT";
         needed_len = CASIC_LEN_PRT;
         p_decode = msg_cfg_prt;
         break;
     case CASIC_MON_VER:
-        msg_name ="MON-VER";
+        msg_name = "MON-VER";
         needed_len = CASIC_LEN_VER;
         p_decode = msg_mon_ver;
         break;
@@ -1149,7 +1157,7 @@ static gps_mask_t msg_decode(struct gps_device_t *session,
         p_decode = msg_nav_bdsinfo;
         break;
     case CASIC_NAV_DOP:
-        msg_name ="NAV-DOP";
+        msg_name = "NAV-DOP";
         needed_len = CASIC_LEN_DOP;
         p_decode = msg_nav_dop;
         break;
@@ -1174,7 +1182,7 @@ static gps_mask_t msg_decode(struct gps_device_t *session,
         p_decode = msg_nav_timeutc;
         break;
     default:
-        msg_name ="UNK-UNK";
+        msg_name = "UNK-UNK";
         needed_len = 0;
         p_decode = NULL;
         break;
@@ -1203,7 +1211,7 @@ static gps_mask_t msg_decode(struct gps_device_t *session,
  */
 #define CASIC_TOW_SLOP_MS       10
 
-static gps_mask_t casic_parse(struct gps_device_t * session,
+static gps_mask_t casic_parse(struct gps_device_t *session,
                               unsigned char *buf, size_t len)
 {
     size_t payload_len;
@@ -1213,9 +1221,9 @@ static gps_mask_t casic_parse(struct gps_device_t * session,
     bool new_epoch = false;
 
     /* Minimum packet size is the overhead alone: header (2), length
-    *  (2), Message ID (2), payload (0), and checksum (4).  The
-    *  packetizer should already guarantee this to protect against
-    *  malicious fuzzing. */
+     *  (2), Message ID (2), payload (0), and checksum (4).  The
+     *  packetizer should already guarantee this to protect against
+     *  malicious fuzzing. */
     if (CASIC_OVERHEAD > len) {
         GPSD_LOG(LOG_WARN, &session->context->errout,
                  "CASIC: runt message len %zu\n", len);
@@ -1276,7 +1284,7 @@ static gps_mask_t casic_parse(struct gps_device_t * session,
         // New epoch.  Whatever arrived last in the old one ends it.
         if (0 != session->driver.casic.last_msgid &&
             session->driver.casic.end_msgid !=
-                session->driver.casic.last_msgid) {
+            session->driver.casic.last_msgid) {
             GPSD_LOG(LOG_PROG, &session->context->errout,
                      "CASIC: cycle ender is now %04x, was %04x\n",
                      session->driver.casic.last_msgid,
@@ -1336,7 +1344,7 @@ static gps_mask_t casic_parse(struct gps_device_t * session,
                  */
                 session->gpsdata.skyview_time =
                     (0 != (mask & TIME_SET)) ? session->newdata.time :
-                                               session->gpsdata.fix.time;
+                    session->gpsdata.fix.time;
                 mask |= SATELLITE_SET | USED_IS;
             }
         }
@@ -1361,8 +1369,8 @@ static ssize_t control_send(struct gps_device_t *session, char *msg,
                             size_t data_len)
 {
     return casic_write(session, (unsigned int)msg[0], (unsigned int)msg[1],
-                      (unsigned char *)msg + 2,
-                      (size_t)(data_len - 2)) ? ((ssize_t)(data_len + 7)) : -1;
+                       (unsigned char *)msg + 2,
+                       (size_t)(data_len - 2)) ? ((ssize_t)(data_len + 7)) : -1;
 }
 
 
