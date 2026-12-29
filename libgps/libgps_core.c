@@ -216,7 +216,7 @@ int gps_read(struct gps_data_t *gpsdata, char *message, int message_len)
         0 == strcmp(gpsdata->source.server, GPSD_LOCAL_FILE)) {
         // local file read
         char *eol, *eptr;
-        ssize_t read_ret, message_len;
+        ssize_t read_ret, line_len;
 
         errno = 0;
 
@@ -279,18 +279,19 @@ int gps_read(struct gps_data_t *gpsdata, char *message, int message_len)
          *  eol-buffer = 6-0 = 6, size of the line data is 7 bytes with \n
          *  eol-buffer+1 = 6-0+1 = 7
          */
-        message_len = 1 + eol - PRIVATE(gpsdata)->buffer;
+        line_len = 1 + eol - PRIVATE(gpsdata)->buffer;
 
-        if (NULL != message) {
-            // user wants a copy, including NUL
-            memcpy(message, PRIVATE(gpsdata)->buffer, message_len);
+        if (NULL != message &&
+            0 < message_len) {
+            // user wants a copy, including NUL, truncate if too long.
+            (void)strlcpy(message, PRIVATE(gpsdata)->buffer, message_len);
         }
         (void)clock_gettime(CLOCK_REALTIME, &gpsdata->online);
         // unpack the JSON message
         status = gps_unpack(PRIVATE(gpsdata)->buffer, gpsdata);
 
         // calculate length of good data still in buffer
-        PRIVATE(gpsdata)->waiting -= message_len;
+        PRIVATE(gpsdata)->waiting -= line_len;
 
         if (0 >= PRIVATE(gpsdata)->waiting) {
             // no waiting data, or overflow, clear the buffer, just in case
@@ -299,7 +300,7 @@ int gps_read(struct gps_data_t *gpsdata, char *message, int message_len)
         } else {
             // shift the remaining data to the front.
             memmove(PRIVATE(gpsdata)->buffer,
-                    PRIVATE(gpsdata)->buffer + message_len,
+                    PRIVATE(gpsdata)->buffer + line_len,
                     PRIVATE(gpsdata)->waiting);
         }
         gpsdata->set |= PACKET_SET;
