@@ -4652,17 +4652,15 @@ static gps_mask_t processPGRMV(unsigned count UNUSED, char *field[],
         return mask;
     }
 
-    session->newdata.NED.velE = safe_atof(field[1]);
-    session->newdata.NED.velN = safe_atof(field[2]);
-    session->newdata.NED.velD = -safe_atof(field[3]);
-
-    mask |= VNED_SET;
+    session->newdata.velE = safe_atof(field[1]);
+    session->newdata.velN = safe_atof(field[2]);
+    session->newdata.velD = -safe_atof(field[3]);
 
     GPSD_LOG(LOG_DATA, &session->context->errout,
              "NMEA0183: PGRMV: velE %.2f velN %.2f velD %.2f\n",
-             session->newdata.NED.velE,
-             session->newdata.NED.velN,
-             session->newdata.NED.velD);
+             session->newdata.velE,
+             session->newdata.velN,
+             session->newdata.velD);
     return mask;
 }
 
@@ -5362,16 +5360,16 @@ static gps_mask_t processPSTI030(unsigned count UNUSED, char *field[],
         age = safe_atof(field[14]);
         ratio = safe_atof(field[15]);
 
-        session->newdata.NED.velN = north;
-        session->newdata.NED.velE = east;
-        session->newdata.NED.velD = -climb;
+        session->newdata.velN = north;
+        session->newdata.velE = east;
+        session->newdata.velD = -climb;
         if (0.05 < (age + ratio)) {
             // don't report age == ratio == 0.0
             session->newdata.dgps_age = age;
             session->newdata.base.ratio = ratio;
         }
 
-        mask |= VNED_SET | STATUS_SET;
+        mask |= STATUS_SET;
 
         session->newdata.status = faa_mode(field[13][0]);
         if (STATUS_RTK_FIX == session->newdata.status ||

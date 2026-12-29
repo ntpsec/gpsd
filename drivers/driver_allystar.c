@@ -1232,9 +1232,9 @@ static gps_mask_t msg_nav_pvt(struct gps_device_t *session,
         session->gpsdata.dop.pdop = pDOP / 100.0;
         mask |= DOP_SET;
     }
-    session->newdata.NED.velN = Vel_N / 1000.0;
-    session->newdata.NED.velE = Vel_E / 1000.0;
-    session->newdata.NED.velD = Vel_D / 1000.0;
+    session->newdata.velN = Vel_N / 1000.0;
+    session->newdata.velE = Vel_E / 1000.0;
+    session->newdata.velD = Vel_D / 1000.0;
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
              "ALLY: NAV-PVT: time %lld%.09ld %u/%u/%u %u:%02u:%02u valid x%x "
@@ -1577,12 +1577,12 @@ static gps_mask_t msg_nav_velecef(struct gps_device_t *session,
 static gps_mask_t msg_nav_velned(struct gps_device_t *session,
                                  unsigned char *buf, size_t payload_len UNUSED)
 {
-    gps_mask_t mask = VNED_SET;
+    gps_mask_t mask = ONLINE_SET;
 
     session->driver.ubx.iTOW = getleu32(buf, 0);      // iTow, ms
-    session->newdata.NED.velN = getles32(buf, 4) / 100.0;
-    session->newdata.NED.velE = getles32(buf, 8) / 100.0;
-    session->newdata.NED.velD = getles32(buf, 12) / 100.0;
+    session->newdata.velN = getles32(buf, 4) / 100.0;
+    session->newdata.velE = getles32(buf, 8) / 100.0;
+    session->newdata.velD = getles32(buf, 12) / 100.0;
 
     // sAcc (vAcc) in ns, unknown type (1 sigma, 50%, etc.)
     session->newdata.ecef.vAcc = getleu32(buf, 28) / 100.0;   // cm/s
@@ -1590,9 +1590,9 @@ static gps_mask_t msg_nav_velned(struct gps_device_t *session,
     GPSD_LOG(LOG_PROG, &session->context->errout,
              "ALLY: NAV-VELNED: iTOW %lld vNED %.2f %.2f %.2f sAcc %.2f\n",
              (long long)session->driver.ubx.iTOW,
-             session->newdata.NED.velN,
-             session->newdata.NED.velE,
-             session->newdata.NED.velD,
+             session->newdata.velN,
+             session->newdata.velE,
+             session->newdata.velD,
              session->newdata.ecef.vAcc);
     return mask;
 }

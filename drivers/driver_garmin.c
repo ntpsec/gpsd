@@ -444,9 +444,10 @@ gps_mask_t PrintSERPacket(struct gps_device_t *session, unsigned char pkt_id,
                                    (GPSD_CONFIDENCE / CEP50_SIGMA);
 
         // meters/sec
-        session->newdata.NED.velN = GPSD_LEF32(pvt->lat_vel);
-        session->newdata.NED.velE = GPSD_LEF32(pvt->lon_vel);
-        session->newdata.NED.velD = -GPSD_LEF32(pvt->alt_vel);
+        // Huh?? Does not seem right...
+        session->newdata.velN = GPSD_LEF32(pvt->lat_vel);
+        session->newdata.velE = GPSD_LEF32(pvt->lon_vel);
+        session->newdata.velD = -GPSD_LEF32(pvt->alt_vel);
 
         switch (GPSD_LE16TOH(pvt->fix)) {
         case 0:
@@ -508,9 +509,9 @@ gps_mask_t PrintSERPacket(struct gps_device_t *session, unsigned char pkt_id,
                      gps_tow,
                      session->newdata.latitude,
                      session->newdata.longitude,
-                     session->newdata.NED.velN,
-                     session->newdata.NED.velE,
-                     session->newdata.NED.velD,
+                     session->newdata.velN,
+                     session->newdata.velE,
+                     session->newdata.velD,
                      session->newdata.geoid_sep,
                      session->context->leap_seconds,
                      GPSD_LE32TOH(pvt->grmn_days));
@@ -520,7 +521,7 @@ gps_mask_t PrintSERPacket(struct gps_device_t *session, unsigned char pkt_id,
             // data only valid with a fix
             mask |=
                 TIME_SET | LATLON_SET | ALTITUDE_SET | STATUS_SET | MODE_SET |
-                HERR_SET | PERR_IS | CLEAR_IS | REPORT_IS | VNED_SET;
+                HERR_SET | PERR_IS | CLEAR_IS | REPORT_IS;
             /*
              * Garmin documentation says we should wait until four good fixes
              * have been seen before trying to use the device for precision

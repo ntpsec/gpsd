@@ -469,10 +469,9 @@ gps_mask_t garmintxt_parse(struct gps_device_t * session)
             break;
         }
 
-        session->newdata.NED.velN = ewvel;
-        session->newdata.NED.velE = nsvel;
-        session->newdata.NED.velD = -climb;
-        mask |= VNED_SET;
+        session->newdata.velN = ewvel;
+        session->newdata.velE = nsvel;
+        session->newdata.velD = -climb;
     } while (0);
 
     GPSD_LOG(LOG_DATA, &session->context->errout,

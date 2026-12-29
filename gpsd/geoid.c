@@ -982,10 +982,9 @@ gps_mask_t ecef_to_wgs84fix(struct gps_fix_t *fix,
     vup = vx * cos_phi * cos_lambda + vy * cos_phi * sin_lambda + vz * sin_phi;
 
     // save velNED
-    fix->NED.velN = vnorth;
-    fix->NED.velE = veast;
-    fix->NED.velD = -vup;
-    mask |= VNED_SET;
+    fix->velN = vnorth;
+    fix->velE = veast;
+    fix->velD = -vup;
 
     /* velNED is saved, let gpsd_error_model() do the
      * sanity checks and calculate climb/speed/track */

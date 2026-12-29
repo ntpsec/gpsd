@@ -172,6 +172,46 @@ static void json_log_dump(const struct gps_device_t *session,
     (void)strlcat(reply, "}\r\n", replylen);
 }
 
+static void json_ned_dump(char *reply, size_t replylen, const ned_t *ned)
+{
+    // FIXME:  split into a function, and also use in FIX.
+    // NED is in meters, so %.3f is millimeter resolution
+    if (STATUS_UNK != ned->relStatus) {
+        str_appendf(reply, replylen, ",\"relStatus\":%u",
+                    ned->relStatus);
+    }
+    if (0 != isfinite(ned->relPosN) &&
+        0 != isfinite(ned->relPosE)) {
+        // 2D fix needs relN and relE
+        str_appendf(reply, replylen, ",\"relN\":%.3f,\"relE\":%.3f",
+                    ned->relPosN, ned->relPosE);
+        // 3D fix add relD
+        f_appendf(reply, replylen, ",\"relD\":%.3f", ned->relPosD);
+        if (0 != isfinite(ned->relPosH) &&
+            0 != isfinite(ned->relPosL)) {
+            // 2D fix needs relN and relE
+            str_appendf(reply, replylen,
+                        ",\"relH\":%.3f,\"relL\":%.3f",
+                        ned->relPosH, ned->relPosL);
+        }
+        f_appendf(reply, replylen, ",\"accN\":%.3f", ned->accN);
+        f_appendf(reply, replylen, ",\"accE\":%.3f", ned->accE);
+        f_appendf(reply, replylen, ",\"accD\":%.3f", ned->accD);
+        f_appendf(reply, replylen, ",\"accL\":%.3f", ned->accL);
+        f_appendf(reply, replylen, ",\"accH\":%.3f", ned->accH);
+    }
+    if (0 != isfinite(ned->velN) &&
+        0 != isfinite(ned->velE)) {
+        // 2D fix needs velN and velE
+        str_appendf(reply, replylen,
+                    ",\"velN\":%.3f,\"velE\":%.3f",
+                    fix_zero(ned->velN, 0.0005), fix_zero(ned->velE, 0.0005));
+        // 3D fix add velD
+        f_appendf(reply, replylen, ",\"velD\":%.3f",
+                  fix_zero(ned->velD, 0.0005));
+    }
+}
+
 /* dump baseline_t data.
  * used by json_tpv_dump() and json_att_dump()
  *
@@ -289,49 +329,22 @@ void json_tpv_dump(const gps_mask_t changed, struct gps_device_t *session,
                       gpsdata->fix.errEllipseMajor);
             f_appendf(reply, replylen, "\"errEllMin\":%.3f",
                       gpsdata->fix.errEllipseMinor);
-            // NED is in meters, so %.3f is millimeter resolution
-            if (STATUS_UNK != gpsdata->fix.NED.relStatus) {
-                str_appendf(reply, replylen, ",\"relStatus\":%u",
-                            gpsdata->fix.NED.relStatus);
-            }
-            if (0 != isfinite(gpsdata->fix.NED.relPosN) &&
-                0 != isfinite(gpsdata->fix.NED.relPosE)) {
-                // 2D fix needs relN and relE
-                str_appendf(reply, replylen, ",\"relN\":%.3f,\"relE\":%.3f",
-                            gpsdata->fix.NED.relPosN,
-                            gpsdata->fix.NED.relPosE);
-                // 3D fix add relD
-                f_appendf(reply, replylen, ",\"relD\":%.3f",
-                          gpsdata->fix.NED.relPosD);
-                if (0 != isfinite(gpsdata->fix.NED.relPosH) &&
-                    0 != isfinite(gpsdata->fix.NED.relPosL)) {
-                    // 2D fix needs relN and relE
-                    str_appendf(reply, replylen,
-                                ",\"relH\":%.3f,\"relL\":%.3f",
-                                gpsdata->fix.NED.relPosH,
-                                gpsdata->fix.NED.relPosL);
-                }
-                f_appendf(reply, replylen, ",\"accN\":%.3f",
-                          gpsdata->fix.NED.accN);
-                f_appendf(reply, replylen, ",\"accE\":%.3f",
-                          gpsdata->fix.NED.accE);
-                f_appendf(reply, replylen, ",\"accD\":%.3f",
-                          gpsdata->fix.NED.accD);
-                f_appendf(reply, replylen, ",\"accL\":%.3f",
-                          gpsdata->fix.NED.accL);
-                f_appendf(reply, replylen, ",\"accH\":%.3f",
-                          gpsdata->fix.NED.accH);
-            }
-            if (0 != isfinite(gpsdata->fix.NED.velN) &&
-                0 != isfinite(gpsdata->fix.NED.velE)) {
+
+            if (0 != isfinite(gpsdata->fix.velN) &&
+                0 != isfinite(gpsdata->fix.velE)) {
                 // 2D fix needs velN and velE
                 str_appendf(reply, replylen,
                             ",\"velN\":%.3f,\"velE\":%.3f",
-                            fix_zero(gpsdata->fix.NED.velN, 0.0005),
-                            fix_zero(gpsdata->fix.NED.velE, 0.0005));
+                            fix_zero(gpsdata->fix.velN, 0.0005),
+                            fix_zero(gpsdata->fix.velE, 0.0005));
                 // 3D fix add velD
                 f_appendf(reply, replylen, ",\"velD\":%.3f",
-                          fix_zero(gpsdata->fix.NED.velD, 0.0005));
+                          fix_zero(gpsdata->fix.velD, 0.0005));
+            }
+            if (STATUS_UNK != gpsdata->fix.NED.relStatus) {
+                // (void)strlcat(reply, ",\"rel\":[", replylen);
+                json_ned_dump(reply, replylen, &gpsdata->fix.NED);
+                // (void)strlcat(reply, "],", replylen);
             }
             // NED1
             if (STATUS_UNK != gpsdata->fix.NED1.relStatus) {

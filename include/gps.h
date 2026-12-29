@@ -128,6 +128,7 @@ extern "C" {
  *       Move hex2bin() here, and rename to hex2byte()
  *       add ned_t, gps_clear_ned().
  *       remove depreicated gps_fix_t.altitude
+ *       add velN, velE, velD to gps_fix_t
  */
 
 // API version should match in SConscript
@@ -342,6 +343,7 @@ struct gps_fix_t {
         double vx, vy, vz;      // ECEF x, y, z velocity
         double vAcc;            // Velocity Accuracy Estimate, probably SEP
     } ecef;
+    double velN, velE, velD;    // NED velocities
     ned_t NED;                  // NED from base to rover
     ned_t NED1;                 // NED from rover1 to rover2
     char datum[40];             // map datum

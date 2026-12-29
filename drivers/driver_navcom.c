@@ -458,9 +458,9 @@
         vel_east = (double)getles3224(buf, 34);
         vel_up = (double)getles3224(buf, 37);
 
-        session->newdata.NED.velN = vel_north * 0.1;
-        session->newdata.NED.velE = vel_east * 0.1;
-        session->newdata.NED.velD = -vel_up * 0.1;
+        session->newdata.velN = vel_north * 0.1;
+        session->newdata.velE = vel_east * 0.1;
+        session->newdata.velD = -vel_up * 0.1;
 
         // Quality indicators
         // UNUSED fom = getub(buf, 40);     * FOM is DRMS
@@ -503,9 +503,9 @@
                  ((nav_mode & 0x03) != '\0' ? "DGPS" : "GPS"));
         GPSD_LOG(LOG_DATA, &session->context->errout,
                  "Navcom: velocities: north = %f east = %f up = %f\n",
-                 session->newdata.NED.velN,
-                 session->newdata.NED.velE,
-                 -session->newdata.NED.velD);
+                 session->newdata.velN,
+                 session->newdata.velE,
+                 -session->newdata.velD);
 #undef D_RES
 #undef LL_RES
 #undef LL_FRAC_RES
@@ -514,7 +514,7 @@
 #undef DOP_UNDEFINED
 
         mask |= LATLON_SET | ALTITUDE_SET | STATUS_SET | MODE_SET | USED_IS |
-                HERR_SET | TIMERR_SET | VNED_SET | TIME_SET | NTPTIME_IS;
+                HERR_SET | TIMERR_SET | TIME_SET | NTPTIME_IS;
         GPSD_LOG(LOG_DATA, &session->context->errout,
                  "PVT 0xb1: time=%s, lat=%.2f lon=%.2f altHAE=%.2f "
                  "altMSL %.2f mode=%d status=%d gdop=%.2f pdop=%.2f hdop=%.2f "

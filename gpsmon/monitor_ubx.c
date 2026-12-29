@@ -273,7 +273,7 @@ static void display_nav_sol(unsigned char *buf, size_t data_len)
     (void)mvwaddch(navsolwin, 4, 23, ACS_DEGREE);
     (void)mvwaddch(navsolwin, 4, 38, ACS_DEGREE);
     // coverity says g.fix.track never set.
-    if (0 != (outmask & VNED_SET)) {
+    if (0 != isfinite(g.fix.speed)) {
         (void)mvwprintw(navsolwin,  5, 11, "%6.2fm/s %5.1fo %6.2fm/s",
                   g.fix.speed, NAN, g.fix.climb);
     }

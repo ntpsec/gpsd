@@ -2031,13 +2031,13 @@ static gps_mask_t decode_x56(struct gps_device_t *session, const char *buf)
     session->newdata.time = gpsd_gpstime_resolv(session,
                                                 session->context->gps_week,
                                                 ts_tow);
-    session->newdata.NED.velN = f2;
-    session->newdata.NED.velE = f1;
-    session->newdata.NED.velD = -f3;
+    session->newdata.velN = f2;
+    session->newdata.velE = f1;
+    session->newdata.velD = -f3;
     // short circuit to gpsdata. Convert m to ns
     session->gpsdata.fix.clockdrift = 1e9 * cbias / CLIGHT;
 
-    mask |= VNED_SET | TIME_SET | NTPTIME_IS;
+    mask |= TIME_SET | NTPTIME_IS;
     if (!TS_EQ(&ts_tow, &session->driver.tsip.last_tow)) {
         mask |= CLEAR_IS;
         session->driver.tsip.last_tow = ts_tow;
@@ -2736,15 +2736,15 @@ static gps_mask_t decode_x8f_20(struct gps_device_t *session, const char *buf,
     // 0x8000 is over-range
     if ((int)0x8000 != s2) {
         d2 = (double)s2 * d4;   // north velocity m/s
-        session->newdata.NED.velN = d2;
+        session->newdata.velN = d2;
     }
     if ((int16_t)0x8000 != s1) {
         d1 = (double)s1 * d4;   // east velocity m/s
-        session->newdata.NED.velE = d1;
+        session->newdata.velE = d1;
     }
     if ((int16_t)0x8000 != s3) {
         d3 = (double)s3 * d4;       // up velocity m/s
-        session->newdata.NED.velD = -d3;
+        session->newdata.velD = -d3;
     }
 
     session->newdata.latitude = (double)lat * SEMI_2_DEG;
@@ -2794,7 +2794,7 @@ static gps_mask_t decode_x8f_20(struct gps_device_t *session, const char *buf,
     session->newdata.time = gpsd_gpstime_resolv(session, week,
                                                 ts_tow);
     mask |= TIME_SET | NTPTIME_IS | LATLON_SET |
-            STATUS_SET | MODE_SET | VNED_SET;
+            STATUS_SET | MODE_SET;
     if (!TS_EQ(&ts_tow, &session->driver.tsip.last_tow)) {
         mask |= CLEAR_IS;
         session->driver.tsip.last_tow = ts_tow;
@@ -2861,7 +2861,7 @@ static gps_mask_t decode_x8f_23(struct gps_device_t *session, const char *buf)
     unsigned long lon = getbeu32(buf, 13);   // longitude
     // Copernicus (ii) doc says this is always altHAE in mm
     long alt = getbes32(buf, 17);            // altitude
-    // set xNED here
+    // set NED here
     int s2 = getbes16(buf, 21);              // east velocity
     int s3 = getbes16(buf, 23);              // north velocity
     int s4 = getbes16(buf, 25);              // up velocity
@@ -2906,12 +2906,12 @@ static gps_mask_t decode_x8f_23(struct gps_device_t *session, const char *buf)
     d1 = (double)s2 * d5;       // east velocity m/s
     d2 = (double)s3 * d5;       // north velocity m/s
     d3 = (double)s4 * d5;       // up velocity m/s
-    session->newdata.NED.velN = d2;
-    session->newdata.NED.velE = d1;
-    session->newdata.NED.velD = -d3;
+    session->newdata.velN = d2;
+    session->newdata.velE = d1;
+    session->newdata.velD = -d3;
 
     mask |= TIME_SET | NTPTIME_IS | LATLON_SET |
-            STATUS_SET | MODE_SET | VNED_SET;
+            STATUS_SET | MODE_SET;
     if (!TS_EQ(&ts_tow, &session->driver.tsip.last_tow)) {
         mask |= CLEAR_IS;
         session->driver.tsip.last_tow = ts_tow;
@@ -4490,10 +4490,9 @@ static gps_mask_t decode_xa1_11(struct gps_device_t *session, const char *buf)
         // valid velocity
         if (0 == (pmask & 8)) {
             // Velocity ENU
-            session->newdata.NED.velN = d5;
-            session->newdata.NED.velE = d4;
-            session->newdata.NED.velD = -d6;
-            mask |= VNED_SET;
+            session->newdata.velN = d5;
+            session->newdata.velE = d4;
+            session->newdata.velD = -d6;
         } else {
             // Velocity ECEF
             session->newdata.ecef.vx = d4;

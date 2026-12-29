@@ -808,8 +808,8 @@ static gps_mask_t msg_nav_pv(struct gps_device_t *session,
     if (0 != vel_dims) {
         double cAcc;
 
-        session->newdata.NED.velN = getlef32((char *)buf, 48);
-        session->newdata.NED.velE = getlef32((char *)buf, 52);
+        session->newdata.velN = getlef32((char *)buf, 48);
+        session->newdata.velE = getlef32((char *)buf, 52);
         session->newdata.speed = getlef32((char *)buf, 64);
         session->newdata.track = getlef32((char *)buf, 68);
         session->newdata.eps = casic_sigma(getlef32((char *)buf, 72));
@@ -817,11 +817,8 @@ static gps_mask_t msg_nav_pv(struct gps_device_t *session,
 
         if (3 == vel_dims) {
             // offset 56 is velU, up.  NED.velD is positive down.
-            session->newdata.NED.velD = -getlef32((char *)buf, 56);
+            session->newdata.velD = -getlef32((char *)buf, 56);
         }
-        // gps_merge_fix() copies the whole NED block under VNED_SET,
-        // so withholding it on 2D would drop velN and velE too.
-        mask |= VNED_SET;
 
         // the cAcc sentinel is not a measurement, and nothing
         // downstream would filter it out

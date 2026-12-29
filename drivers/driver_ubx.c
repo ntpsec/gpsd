@@ -3332,10 +3332,9 @@ static gps_mask_t ubx_msg_nav_pvat(struct gps_device_t *session,
     // Seems to be always valid.
     session->newdata.eph = hAcc;
     session->newdata.epv = vAcc;
-    session->newdata.NED.velN = velN;
-    session->newdata.NED.velE = velE;
-    session->newdata.NED.velD = velD;
-    mask |= VNED_SET;
+    session->newdata.velN = velN;
+    session->newdata.velE = velE;
+    session->newdata.velD = velD;
 
     // gSpeed, seems to be always valid.
     session->newdata.speed = 1e-3 * getles32(buf, 64);
@@ -3696,7 +3695,7 @@ static gps_mask_t ubx_msg_nav_relposned(struct gps_device_t *session,
         } else {
             NED->relStatus = STATUS_UNK;
         }
-        if (4 & flags) {
+        if (4 == (4 & flags)) {
             // rePosValid
             NED->relPosN = getles32x100s8d(buf, 8, 20, 1e-4);
             NED->relPosE = getles32x100s8d(buf, 12, 21, 1e-4);
@@ -3754,8 +3753,8 @@ static gps_mask_t ubx_msg_nav_relposned(struct gps_device_t *session,
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
              "UBX: NAV-RELPOSNED: version %d iTOW=%lld refStationId %u "
-             "flags x%x(%s) status %u\n"
-             "UBX: NAV-RELPOSNED: relPos N=%.4f E=%.4f D=%.4f L=%.4f H=%a.5f\n"
+             "flags x%02x(%s) status %u\n"
+             "UBX: NAV-RELPOSNED: relPos N=%.4f E=%.4f D=%.4f L=%.4f H=%.5f\n"
              "UBX: NAV-RELPOSNED: acc N=%.4f E=%.4f D=%.4f L=%.4f H=%.4f\n",
              version,
              (long long)session->driver.ubx.iTOW,
@@ -4834,7 +4833,7 @@ static gps_mask_t ubx_msg_nav_velecef(struct gps_device_t *session,
 static gps_mask_t ubx_msg_nav_velned(struct gps_device_t *session,
                                      unsigned char *buf, size_t data_len)
 {
-    gps_mask_t mask = VNED_SET;
+    gps_mask_t mask = ONLINE_SET;
 
     if (36 > data_len) {
         GPSD_LOG(LOG_WARN, &session->context->errout,
@@ -4843,16 +4842,16 @@ static gps_mask_t ubx_msg_nav_velned(struct gps_device_t *session,
     }
 
     session->driver.ubx.iTOW = getleu32(buf, 0);
-    session->newdata.NED.velN = getles32(buf, 4) / 100.0;
-    session->newdata.NED.velE = getles32(buf, 8) / 100.0;
-    session->newdata.NED.velD = getles32(buf, 12) / 100.0;
+    session->newdata.velN = getles32(buf, 4) / 100.0;
+    session->newdata.velE = getles32(buf, 8) / 100.0;
+    session->newdata.velD = getles32(buf, 12) / 100.0;
     // ignore speed for now
     GPSD_LOG(LOG_PROG, &session->context->errout,
              "UBX: NAV-VELNED: iTOW=%lld NED velN=%.2f velE=%.2f velD=%.2f\n",
              (long long)session->driver.ubx.iTOW,
-             session->newdata.NED.velN,
-             session->newdata.NED.velE,
-             session->newdata.NED.velD);
+             session->newdata.velN,
+             session->newdata.velE,
+             session->newdata.velD);
     return mask;
 }
 

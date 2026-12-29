@@ -4,6 +4,7 @@
    gpsd now reads the GPSD_OPTIONS environment variable directly.
    systemd no longer needs to pass $GPSD_OPTIONS to gpsd on start.
    remove depricated TPV{alt}
+   add velN,velE, velD to gpsd_fix_t.  Distinct from the NED flavors.
 
 3.28: 23-Nov-2026
    Add support, and regression, for Oncore M12

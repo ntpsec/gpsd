@@ -681,6 +681,9 @@ void gps_clear_fix(struct gps_fix_t *fixp)
     fixp->errEllipseOrient = NAN;
     fixp->errEllipseMajor = NAN;
     fixp->errEllipseMinor = NAN;
+    fixp->velN = NAN;
+    fixp->velE = NAN;
+    fixp->velD = NAN;
     gps_clear_ned(&fixp->NED);
     gps_clear_ned(&fixp->NED1);
     fixp->geoid_sep = NAN;
@@ -813,6 +816,10 @@ void gps_merge_fix(struct gps_fix_t *to,
     }
     if (0 != (transfer & TRACK_SET)) {
         to->track = from->track;
+        if (0 != isfinite(to->magnetic_dev) &&
+            0 == isfinite(from->magnetic_track)) {
+                 to->magnetic_track = to->track + to->magnetic_var;
+        }
     }
     if (0 != (transfer & MAGNETIC_TRACK_SET)) {
         if (0 != isfinite(from->magnetic_dev)) {
@@ -880,6 +887,13 @@ void gps_merge_fix(struct gps_fix_t *to,
         to->errEllipseOrient = from->errEllipseOrient;
         to->errEllipseMajor = from->errEllipseMajor;
         to->errEllipseMinor = from->errEllipseMinor;
+    }
+    if (0 != isfinite(from->velN) &&
+        0 != isfinite(from->velN) &&
+        0 != isfinite(from->velN)) {
+        to->velN = from->velN;
+        to->velE = from->velE;
+        to->velD = from->velD;
     }
     if (0 != (transfer & NED_SET)) {
         if (0 != isfinite(from->NED.relPosN)) {

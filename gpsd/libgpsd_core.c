@@ -6,7 +6,7 @@
  * rest is setup and teardown. (For backward compatibility the older gpsd_poll()
  * entry point has been retained.)
  *
- * This file is Copyright 2010 by the GPSD project
+ * This file is Copyright by the GPSD project
  * SPDX-License-Identifier: BSD-2-clause
  */
 
@@ -1192,30 +1192,32 @@ static void gpsd_error_model(struct gps_device_t *session)
     if (9999.9 < fabs(fix->speed))
         fix->speed = NAN;
 
-    if (9999.9 < fabs(fix->NED.velN))
-        fix->NED.velN = NAN;
-    if (9999.9 < fabs(fix->NED.velE))
-        fix->NED.velE = NAN;
-    if (9999.9 < fabs(fix->NED.velD))
-        fix->NED.velD = NAN;
+    if (9999.9 < fabs(fix->velN))
+        fix->velN = NAN;
+    if (9999.9 < fabs(fix->velE))
+        fix->velE = NAN;
+    if (9999.9 < fabs(fix->velD))
+        fix->velD = NAN;
 
     // sanity check the climb, 10,000 m/s should be a nice max
     if (9999.9 < fabs(fix->climb))
         fix->climb = NAN;
-    if (0 != isfinite(fix->NED.velD) &&
+    if (0 != isfinite(fix->velD) &&
         0 == isfinite(fix->climb)) {
         // have good velD, use it for climb
-        fix->climb = -fix->NED.velD;
+        fix->climb = -fix->velD;
     }
 
     // compute speed and track from velN and velE if needed and possible
-    if (0 != isfinite(fix->NED.velN) &&
-        0 != isfinite(fix->NED.velE)) {
+    if (0 != isfinite(fix->velN) &&
+        0 != isfinite(fix->velE) &&
+        0.1 < (fix->velN + fix->velE)) {
+        // only compute when moving
         if (0 == isfinite(fix->speed)) {
-            fix->speed = hypot(fix->NED.velN, fix->NED.velE);
+            fix->speed = hypot(fix->velN, fix->velE);
         }
         if (0 == isfinite(fix->track)) {
-            fix->track = atan2(fix->NED.velE, fix->NED.velN) * RAD_2_DEG;
+            fix->track = atan2(fix->velE, fix->velN) * RAD_2_DEG;
             // normalized later
         }
     }
