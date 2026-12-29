@@ -15,12 +15,12 @@
  * SPDX-License-Identifier: BSD-2-clause
  */
 
-#include "../include/gpsd_config.h"  // must be before all includes
+#include "../include/gpsd_config.h" // must be before all includes
 
 #include <math.h>
 #include <stdbool.h>
 #include <stdio.h>
-#include <stdlib.h>                // for abs()
+#include <stdlib.h>                 // for abs()
 #include <string.h>
 
 #include "../include/gpsd.h"
@@ -28,92 +28,92 @@
 
 // one byte class
 typedef enum {
-    ALLY_NAV = 0x01,     // Navigation
-    ALLY_RXM = 0x02,     // Receiver Manager Messages
-    ALLY_ACK = 0x05,     // (Not) Acknowledges for cfg messages
-    ALLY_CFG = 0x06,     // Configuration requests
-    ALLY_MON = 0x0a,     // System monitoring
-    ALLY_AID = 0x0b,     // AGPS (Deprecated)
-    ALLY_NMEA = 0xf0,    // NMEA, for CFG-MSG
-    ALLY_RTCM = 0xf8,    // RTCM, for CFG-MSG
+    ALLY_NAV = 0x01,  // Navigation
+    ALLY_RXM = 0x02,  // Receiver Manager Messages
+    ALLY_ACK = 0x05,  // (Not) Acknowledges for cfg messages
+    ALLY_CFG = 0x06,  // Configuration requests
+    ALLY_MON = 0x0a,  // System monitoring
+    ALLY_AID = 0x0b,  // AGPS (Deprecated)
+    ALLY_NMEA = 0xf0, // NMEA, for CFG-MSG
+    ALLY_RTCM = 0xf8, // RTCM, for CFG-MSG
 } ally_classes_t;
 
-#define MSGID(cls_, id_) (((cls_)<<8)|(id_))
+#define MSGID(cls_, id_) (((cls_) << 8) | (id_))
 
 typedef enum {
-    ACK_ACK         = MSGID(ALLY_ACK, 0x01),
-    ACK_NAK         = MSGID(ALLY_ACK, 0x00),
-    CFG_PRT         = MSGID(ALLY_CFG, 0x00),
-    CFG_MSG         = MSGID(ALLY_CFG, 0x01),
-    CFG_PPS         = MSGID(ALLY_CFG, 0x07),
-    CFG_CFG         = MSGID(ALLY_CFG, 0x09),
-    CFG_DOP         = MSGID(ALLY_CFG, 0x0a),
-    CFG_ELEV        = MSGID(ALLY_CFG, 0x0b),
-    CFG_NAVSAT      = MSGID(ALLY_CFG, 0x0c),
-    CFG_HEIGHT      = MSGID(ALLY_CFG, 0x0d),
-    CFG_SBAS        = MSGID(ALLY_CFG, 0x0e),
-    CFG_SPDHOLD     = MSGID(ALLY_CFG, 0x0f),
-    CFG_EPHSAVE     = MSGID(ALLY_CFG, 0x10),
-    CFG_NUMSV       = MSGID(ALLY_CFG, 0x11),
-    CFG_SURVEY      = MSGID(ALLY_CFG, 0x12),  // HD9200/HD9400 only
-    CFG_FIXEDLLA    = MSGID(ALLY_CFG, 0x13),  // HD9200/HD9400 only
-    CFG_FIXEDECEF   = MSGID(ALLY_CFG, 0x14),  // HD9200/HD9400 only
-    CFG_ANTIJAM     = MSGID(ALLY_CFG, 0x15),
-    CFG_BDGEO       = MSGID(ALLY_CFG, 0x16),
-    CFG_CARRSMOOTH  = MSGID(ALLY_CFG, 0x17),
-    CFG_GEOFENCE    = MSGID(ALLY_CFG, 0x18),
-    CFG_SIMPLERST   = MSGID(ALLY_CFG, 0x40),
-    CFG_SLEEP       = MSGID(ALLY_CFG, 0x41),
-    CFG_PWRCTL      = MSGID(ALLY_CFG, 0x42),
-    CFG_NMEAVER     = MSGID(ALLY_CFG, 0x43),
-    CFG_PWRCTL2     = MSGID(ALLY_CFG, 0x44),
-    MON_VER         = MSGID(ALLY_MON, 0x04),
-    MON_INFO        = MSGID(ALLY_MON, 0x05),
-    MON_TRKCHAN     = MSGID(ALLY_MON, 0x08),
-    MON_RCVCLK      = MSGID(ALLY_MON, 0x09),
-    MON_CWI         = MSGID(ALLY_MON, 0x0a),
-    NAV_POSECEF     = MSGID(ALLY_NAV, 0x01),
-    NAV_POSLLH      = MSGID(ALLY_NAV, 0x02),
-    NAV_DOP         = MSGID(ALLY_NAV, 0x04),
-    NAV_TIME        = MSGID(ALLY_NAV, 0x05),
-    NAV_VELECEF     = MSGID(ALLY_NAV, 0x11),
-    NAV_VELNED      = MSGID(ALLY_NAV, 0x12),
-    NAV_TIMEUTC     = MSGID(ALLY_NAV, 0x21),
-    NAV_CLOCK       = MSGID(ALLY_NAV, 0x22),
-    NAV_CLOCK2      = MSGID(ALLY_NAV, 0x23),
-    NAV_PVERR       = MSGID(ALLY_NAV, 0x26),
-    NAV_SVINFO      = MSGID(ALLY_NAV, 0x30),
-    NAV_SVSTATE     = MSGID(ALLY_NAV, 0x32),
-    NAV_AUTO        = MSGID(ALLY_NAV, 0xc0),
-    NAV_PVT         = MSGID(ALLY_NAV, 0xc1),
+    ACK_ACK = MSGID(ALLY_ACK, 0x01),
+    ACK_NAK = MSGID(ALLY_ACK, 0x00),
+    CFG_PRT = MSGID(ALLY_CFG, 0x00),
+    CFG_MSG = MSGID(ALLY_CFG, 0x01),
+    CFG_PPS = MSGID(ALLY_CFG, 0x07),
+    CFG_CFG = MSGID(ALLY_CFG, 0x09),
+    CFG_DOP = MSGID(ALLY_CFG, 0x0a),
+    CFG_ELEV = MSGID(ALLY_CFG, 0x0b),
+    CFG_NAVSAT = MSGID(ALLY_CFG, 0x0c),
+    CFG_HEIGHT = MSGID(ALLY_CFG, 0x0d),
+    CFG_SBAS = MSGID(ALLY_CFG, 0x0e),
+    CFG_SPDHOLD = MSGID(ALLY_CFG, 0x0f),
+    CFG_EPHSAVE = MSGID(ALLY_CFG, 0x10),
+    CFG_NUMSV = MSGID(ALLY_CFG, 0x11),
+    CFG_SURVEY = MSGID(ALLY_CFG, 0x12),    // HD9200/HD9400 only
+    CFG_FIXEDLLA = MSGID(ALLY_CFG, 0x13),  // HD9200/HD9400 only
+    CFG_FIXEDECEF = MSGID(ALLY_CFG, 0x14), // HD9200/HD9400 only
+    CFG_ANTIJAM = MSGID(ALLY_CFG, 0x15),
+    CFG_BDGEO = MSGID(ALLY_CFG, 0x16),
+    CFG_CARRSMOOTH = MSGID(ALLY_CFG, 0x17),
+    CFG_GEOFENCE = MSGID(ALLY_CFG, 0x18),
+    CFG_SIMPLERST = MSGID(ALLY_CFG, 0x40),
+    CFG_SLEEP = MSGID(ALLY_CFG, 0x41),
+    CFG_PWRCTL = MSGID(ALLY_CFG, 0x42),
+    CFG_NMEAVER = MSGID(ALLY_CFG, 0x43),
+    CFG_PWRCTL2 = MSGID(ALLY_CFG, 0x44),
+    MON_VER = MSGID(ALLY_MON, 0x04),
+    MON_INFO = MSGID(ALLY_MON, 0x05),
+    MON_TRKCHAN = MSGID(ALLY_MON, 0x08),
+    MON_RCVCLK = MSGID(ALLY_MON, 0x09),
+    MON_CWI = MSGID(ALLY_MON, 0x0a),
+    NAV_POSECEF = MSGID(ALLY_NAV, 0x01),
+    NAV_POSLLH = MSGID(ALLY_NAV, 0x02),
+    NAV_DOP = MSGID(ALLY_NAV, 0x04),
+    NAV_TIME = MSGID(ALLY_NAV, 0x05),
+    NAV_VELECEF = MSGID(ALLY_NAV, 0x11),
+    NAV_VELNED = MSGID(ALLY_NAV, 0x12),
+    NAV_TIMEUTC = MSGID(ALLY_NAV, 0x21),
+    NAV_CLOCK = MSGID(ALLY_NAV, 0x22),
+    NAV_CLOCK2 = MSGID(ALLY_NAV, 0x23),
+    NAV_PVERR = MSGID(ALLY_NAV, 0x26),
+    NAV_SVINFO = MSGID(ALLY_NAV, 0x30),
+    NAV_SVSTATE = MSGID(ALLY_NAV, 0x32),
+    NAV_AUTO = MSGID(ALLY_NAV, 0xc0),
+    NAV_PVT = MSGID(ALLY_NAV, 0xc1),
     /* NMEA_* for CFG-MSG, source:
      * https://docs.datagnss.com/rtk-board/#9download-the-latest-firmware
      */
-    NMEA_GGA        = MSGID(ALLY_NMEA, 0x00),
-    NMEA_GLL        = MSGID(ALLY_NMEA, 0x01),
-    NMEA_GSA        = MSGID(ALLY_NMEA, 0x02),
-    NMEA_GRS        = MSGID(ALLY_NMEA, 0x03),
-    NMEA_GSV        = MSGID(ALLY_NMEA, 0x04),
-    NMEA_RMC        = MSGID(ALLY_NMEA, 0x05),
-    NMEA_VTG        = MSGID(ALLY_NMEA, 0x06),
-    NMEA_ZDA        = MSGID(ALLY_NMEA, 0x07),
-    NMEA_TXT        = MSGID(ALLY_NMEA, 0x20),
+    NMEA_GGA = MSGID(ALLY_NMEA, 0x00),
+    NMEA_GLL = MSGID(ALLY_NMEA, 0x01),
+    NMEA_GSA = MSGID(ALLY_NMEA, 0x02),
+    NMEA_GRS = MSGID(ALLY_NMEA, 0x03),
+    NMEA_GSV = MSGID(ALLY_NMEA, 0x04),
+    NMEA_RMC = MSGID(ALLY_NMEA, 0x05),
+    NMEA_VTG = MSGID(ALLY_NMEA, 0x06),
+    NMEA_ZDA = MSGID(ALLY_NMEA, 0x07),
+    NMEA_TXT = MSGID(ALLY_NMEA, 0x20),
     /* RTCM_* for CFG-MSG, source:
      * https://docs.datagnss.com/rtk-board/#9download-the-latest-firmware
      */
-    RTCM_1005       = MSGID(ALLY_RTCM, 0x05),
-    RTCM_1019       = MSGID(ALLY_RTCM, 0x12),
-    RTCM_1020       = MSGID(ALLY_RTCM, 0x14),
-    RTCM_1077       = MSGID(ALLY_RTCM, 0x4d),
-    RTCM_1087       = MSGID(ALLY_RTCM, 0x57),
-    RTCM_1097       = MSGID(ALLY_RTCM, 0x06),
-    RTCM_1117       = MSGID(ALLY_RTCM, 0x75),
-    RTCM_1127       = MSGID(ALLY_RTCM, 0x7f),
+    RTCM_1005 = MSGID(ALLY_RTCM, 0x05),
+    RTCM_1019 = MSGID(ALLY_RTCM, 0x12),
+    RTCM_1020 = MSGID(ALLY_RTCM, 0x14),
+    RTCM_1077 = MSGID(ALLY_RTCM, 0x4d),
+    RTCM_1087 = MSGID(ALLY_RTCM, 0x57),
+    RTCM_1097 = MSGID(ALLY_RTCM, 0x06),
+    RTCM_1117 = MSGID(ALLY_RTCM, 0x75),
+    RTCM_1127 = MSGID(ALLY_RTCM, 0x7f),
     // RXM-*
-    RXM_DUMPRAW     = MSGID(ALLY_RXM, 0x01),   // -DUM and -DUMPRAW the same??
-    RXM_DUM         = MSGID(ALLY_RXM, 0x01),
-    RXM_GALSAR      = MSGID(ALLY_RXM, 0x02),
-    RXM_UNK         = MSGID(ALLY_RXM, 0x57),
+    RXM_DUMPRAW = MSGID(ALLY_RXM, 0x01),  // -DUM and -DUMPRAW the same??
+    RXM_DUM = MSGID(ALLY_RXM, 0x01),
+    RXM_GALSAR = MSGID(ALLY_RXM, 0x02),
+    RXM_UNK = MSGID(ALLY_RXM, 0x57),
 } ally_msgs_t;
 
 // 2 bytes leader, 2 bytes ID, 2 bytes payload length
@@ -131,7 +131,7 @@ static struct vlist_t vclass[] = {
     {0, NULL},
 };
 
-//CFG-ANTIJAM statsys_mask
+// CFG-ANTIJAM statsys_mask
 static struct flist_t fsatsys[] = {
     {0x02, 0x02, "GPS"},
     {0x04, 0x04, "QZSS"},
@@ -206,8 +206,8 @@ static struct vlist_t vportID[] = {
 // NAV-AUTO fixstate
 static struct vlist_t vfixstate[] = {
     {0, "None"},
-    {1, "Aided"},         // ??
-    {2, "Clock Bias"},    // ??
+    {1, "Aided"},      // ??
+    {2, "Clock Bias"}, // ??
     {3, "2D"},
     {4, "3D"},
     {5, "DGNSS"},
@@ -276,7 +276,7 @@ static struct vlist_t vtimeutc_utc[] = {
 static struct flist_t vtimeutc_valid[] = {
     {1, 1, "Valid tow"},
     {2, 2, "Valid week"},
-    {4, 4, "Valid UTC"},    // Valid Leapsecond
+    {4, 4, "Valid UTC"},  // Valid Leapsecond
     {0, 0, NULL},
 };
 
@@ -308,7 +308,7 @@ static struct vlist_t vsvstate_viz[] = {
 /* send a ALLYSTAR message.
  * calculate checksums, etc.
  */
-bool ally_write(struct gps_device_t * session,
+bool ally_write(struct gps_device_t *session,
                 unsigned int msg_class, unsigned int msg_id,
                 const unsigned char *msg, size_t payload_len)
 {
@@ -366,7 +366,7 @@ bool ally_write(struct gps_device_t * session,
  * But the ranges overlap, so many PRNs are ambiguous...
  *
  * Returns ubx_svid
-           0 on error
+ *          0 on error
  */
 static unsigned ally_svid_to_ids(struct gps_device_t *session,
                                  unsigned svid, unsigned *ubx_gnssid,
@@ -414,7 +414,7 @@ static unsigned ally_svid_to_ids(struct gps_device_t *session,
     } else if (IN(401, svid, 432)) {
         // GPS L1C NMEA sig 9
         *ubx_gnssid = 0;
-        *ubx_sigid = 0;    // wrong...
+        *ubx_sigid = 0;  // wrong...
         ubx_svid = svid - 400;
     } else if (IN(501, svid, 532)) {
         // GPS L2CM
@@ -429,22 +429,22 @@ static unsigned ally_svid_to_ids(struct gps_device_t *session,
     } else if (IN(601, svid, 663)) {
         // BDS B1C, overlaps GPS L6, 651-682!
         *ubx_gnssid = 3;
-        *ubx_sigid = 5;      // 5 or 6??
+        *ubx_sigid = 5;  // 5 or 6??
         ubx_svid = svid - 600;
     } else if (IN(651, svid, 682)) {
         // GPS L5, overlaps BDS B1C 601-663
         *ubx_gnssid = 0;
-        *ubx_sigid = 0;      // wrong....
+        *ubx_sigid = 0;  // wrong....
         ubx_svid = svid - 650;
     } else if (IN(701, svid, 763)) {
         // BDS B1I
         *ubx_gnssid = 3;
-        *ubx_sigid = 1;      // could be 0 or 1?
+        *ubx_sigid = 1;  // could be 0 or 1?
         ubx_svid = svid - 700;
     } else if (IN(801, svid, 863)) {
         // BDS B3I, overlaps BDS B2A, 851-914
         *ubx_gnssid = 3;
-        *ubx_sigid = 2;      // wrong....
+        *ubx_sigid = 2;  // wrong....
         ubx_svid = svid - 800;
     } else if (IN(843, svid, 849)) {
         /* QZSS, L5, overlaps BDS B3I, 801-863
@@ -452,22 +452,22 @@ static unsigned ally_svid_to_ids(struct gps_device_t *session,
          * Coverity 493913
          * coverity[DEADCODE}  */
         *ubx_gnssid = 5;
-        *ubx_sigid = 9;      // ??
+        *ubx_sigid = 9;  // ??
         ubx_svid = svid - 842;
     } else if (IN(851, svid, 913)) {
         // BDS B2A - overlaps BDS B3I 801-863, IRNSS L5 901-918
         *ubx_gnssid = 3;
-        *ubx_sigid = 7;      // ??
+        *ubx_sigid = 7;  // ??
         ubx_svid = svid - 850;
     } else if (IN(901, svid, 918)) {
         // NavIC (IRNSS) L5
         *ubx_gnssid = 7;
-        *ubx_sigid = 7;      // ??
+        *ubx_sigid = 7;  // ??
         ubx_svid = svid - 900;
     } else if (IN(951, svid, 986)) {
         // GAL E5A
         *ubx_gnssid = 2;
-        *ubx_sigid = 3;      // Could be 3 or 4?
+        *ubx_sigid = 3;  // Could be 3 or 4?
         ubx_svid = svid - 950;
     } else {
         GPSD_LOG(LOG_WARN, &session->context->errout,
@@ -483,7 +483,7 @@ static unsigned ally_svid_to_ids(struct gps_device_t *session,
         *ubx_sigid = 0;
         *ubx_gnssid = 0;
         ubx_svid = 0;
-     }
+    }
     return ubx_svid;
 }
 
@@ -495,7 +495,7 @@ static gps_mask_t msg_ack_ack(struct gps_device_t *session,
 {
     GPSD_LOG(LOG_PROG, &session->context->errout,
              "ALLY: ACK-ACK: class: %02x(%s), id: %02x\n",
-              buf[0], val2str(buf[0], vclass), buf[1]);
+             buf[0], val2str(buf[0], vclass), buf[1]);
     return 0;
 }
 
@@ -505,7 +505,7 @@ static gps_mask_t msg_ack_nak(struct gps_device_t *session,
 {
     GPSD_LOG(LOG_PROG, &session->context->errout,
              "ALLY: ACK-NAK: class: %02x(%s), id: %02x\n",
-              buf[0], val2str(buf[0], vclass), buf[1]);
+             buf[0], val2str(buf[0], vclass), buf[1]);
     return 0;
 }
 
@@ -628,11 +628,11 @@ static gps_mask_t msg_cfg_nmeaver(struct gps_device_t *session,
  *
  */
 static gps_mask_t msg_cfg_pps(struct gps_device_t *session,
-                                  unsigned char *buf, size_t payload_len)
+                              unsigned char *buf, size_t payload_len)
 {
     if (5 == payload_len) {
         unsigned long long length = getleu32(buf, 0);
-        unsigned polarity  = getub(buf, 4);
+        unsigned polarity = getub(buf, 4);
 
         GPSD_LOG(LOG_PROG, &session->context->errout,
                  "ALLY: CFG-PPS: length %llu polarity %u\n",
@@ -641,9 +641,9 @@ static gps_mask_t msg_cfg_pps(struct gps_device_t *session,
         unsigned long long period = getleu32(buf, 0);
         long long offset = getleu32(buf, 4);
         unsigned long long dutyCycle = getleu32(buf, 8);
-        unsigned polarity  = getub(buf, 12);
-        unsigned gpio  = getub(buf, 13);
-        unsigned sync  = getub(buf, 14);
+        unsigned polarity = getub(buf, 12);
+        unsigned gpio = getub(buf, 13);
+        unsigned sync = getub(buf, 14);
 
         GPSD_LOG(LOG_PROG, &session->context->errout,
                  "ALLY: CFG-PPS: period %llu offset %lld duty %llu "
@@ -668,7 +668,7 @@ static gps_mask_t msg_cfg_pps(struct gps_device_t *session,
 static gps_mask_t msg_cfg_prt(struct gps_device_t *session,
                               unsigned char *buf, size_t payload_len UNUSED)
 {
-    unsigned portID  = getub(buf, 0);
+    unsigned portID = getub(buf, 0);
     unsigned long long baudrate = getleu32(buf, 4);
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
@@ -738,7 +738,7 @@ static gps_mask_t msg_mon_ver(struct gps_device_t *session,
  *
  */
 static gps_mask_t msg_nav_auto(struct gps_device_t *session,
-                                unsigned char *buf, size_t payload_len UNUSED)
+                               unsigned char *buf, size_t payload_len UNUSED)
 {
     gps_mask_t mask = 0;
     unsigned mode = MODE_NOT_SEEN;
@@ -767,40 +767,40 @@ static gps_mask_t msg_nav_auto(struct gps_device_t *session,
     unsigned satInView = getub(buf, 31);
 
     switch (fixstate) {
-    case 0:    // No fix
+    case 0:  // No fix
         mode |= MODE_NO_FIX;
         status = STATUS_UNK;
         mask |= STATUS_SET | MODE_SET;
         break;
-    case 1:    // Aided fix ??
+    case 1:  // Aided fix ??
         FALLTHROUGH
-    case 2:    // Clock bias fix ??
+    case 2:  // Clock bias fix ??
         // assume these are like surveyed-in
         mode = MODE_3D;
         status = STATUS_TIME;
         mask |= STATUS_SET | MODE_SET;
         break;
-    case 3:         // 2D fix
+    case 3:  // 2D fix
         mode = MODE_2D;
         status = STATUS_GPS;
         mask |= MODE_SET | STATUS_SET | LATLON_SET;
         break;
-    case 4:         // 3D fix
+    case 4:  // 3D fix
         mode = MODE_3D;
         status = STATUS_GPS;
         mask |= MODE_SET | STATUS_SET | LATLON_SET;
         break;
-    case 5:         // DGNSS
+    case 5:  // DGNSS
         mode = MODE_3D;
         status = STATUS_DGPS;
         mask |= MODE_SET | STATUS_SET | LATLON_SET;
         break;
-    case 6:         // RTK Float
+    case 6:  // RTK Float
         mode = MODE_3D;
         status = STATUS_RTK_FLT;
         mask |= MODE_SET | STATUS_SET | LATLON_SET;
         break;
-    case 7:         // RTK Fix
+    case 7:  // RTK Fix
         mode = MODE_3D;
         status = STATUS_RTK_FIX;
         mask |= MODE_SET | STATUS_SET | LATLON_SET;
@@ -864,8 +864,8 @@ static gps_mask_t msg_nav_auto(struct gps_device_t *session,
              session->gpsdata.dop.hdop,
              session->gpsdata.dop.vdop,
              satInUse, satInView);
-     GPSD_LOG(LOG_IO, &session->context->errout,
-              "ALLY: NAV-SUTO: fixstate %u(%s) mode %u(%s) status %u(%s)\n",
+    GPSD_LOG(LOG_IO, &session->context->errout,
+             "ALLY: NAV-SUTO: fixstate %u(%s) mode %u(%s) status %u(%s)\n",
              fixstate, val2str(fixstate, vfixstate),
              session->newdata.mode,
              val2str(session->newdata.mode, vmode_str),
@@ -889,7 +889,8 @@ static gps_mask_t msg_nav_clock(struct gps_device_t *session,
     session->gpsdata.fix.clockbias = getles32(buf, 4);
     session->gpsdata.fix.clockdrift = getles32(buf, 8);
     GPSD_LOG(LOG_PROG, &session->context->errout,
-             "ALLY: NAV-CLOCK: iTOW=%lld clkB %ld clkD %ld tAcc %lu fAcc %lu\n",
+             "ALLY: NAV-CLOCK: iTOW=%lld clkB %ld clkD %ld tAcc %lu "
+             " fAcc %lu\n",
              (long long)session->driver.ubx.iTOW,
              session->gpsdata.fix.clockbias,
              session->gpsdata.fix.clockdrift,
@@ -913,8 +914,8 @@ static gps_mask_t msg_nav_clock2(struct gps_device_t *session,
 
     for (u = 8; u < payload_len; u += 12) {
         unsigned long long sysmask = getleu32(buf, u);
-        long long clkB = getles32(buf, u + 4);              // ns
-        unsigned long long tAcc = getleu16(buf, u + 8);     // ns
+        long long clkB = getles32(buf, u + 4);          // ns
+        unsigned long long tAcc = getleu16(buf, u + 8); // ns
 
         GPSD_LOG(LOG_PROG, &session->context->errout,
                  "ALLY: CFG-CLOCK2: sysmask x%llx(%s) clkB %lld yAcc %llu\n",
@@ -1003,7 +1004,8 @@ static gps_mask_t msg_nav_dop(struct gps_device_t *session,
  * This message does not bother to tell us if it is valid.
  */
 static gps_mask_t msg_nav_posecef(struct gps_device_t *session,
-                                 unsigned char *buf, size_t payload_len UNUSED)
+                                  unsigned char *buf,
+                                  size_t payload_len UNUSED)
 {
     gps_mask_t mask = ECEF_SET;
 
@@ -1016,12 +1018,13 @@ static gps_mask_t msg_nav_posecef(struct gps_device_t *session,
 
     // (long long) cast for 32-bit compat
     GPSD_LOG(LOG_PROG, &session->context->errout,
-        "ALLY: NAV-POSECEF: iTOW=%lld ECEF x=%.2f y=%.2f z=%.2f pAcc=%.2f\n",
-        (long long)session->driver.ubx.iTOW,
-        session->newdata.ecef.x,
-        session->newdata.ecef.y,
-        session->newdata.ecef.z,
-        session->newdata.ecef.pAcc);
+             "ALLY: NAV-POSECEF: iTOW=%lld ECEF x=%.2f y=%.2f z=%.2f "
+             "pAcc=%.2f\n",
+             (long long)session->driver.ubx.iTOW,
+             session->newdata.ecef.x,
+             session->newdata.ecef.y,
+             session->newdata.ecef.z,
+             session->newdata.ecef.pAcc);
     return mask;
 }
 
@@ -1054,14 +1057,14 @@ static gps_mask_t msg_nav_posllh(struct gps_device_t *session,
     session->newdata.epv = getleu32(buf, 24) / 1e3;
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
-        "ALLY: NAV-POSLLH: iTOW=%lld lat=%.3f lon=%.3f altHAE=%.3f "
-        "eph %.3f epv %.3f\n",
-        (long long)session->driver.ubx.iTOW,
-        session->newdata.latitude,
-        session->newdata.longitude,
-        session->newdata.altHAE,
-        session->newdata.eph,
-        session->newdata.epv);
+             "ALLY: NAV-POSLLH: iTOW=%lld lat=%.3f lon=%.3f altHAE=%.3f "
+             "eph %.3f epv %.3f\n",
+             (long long)session->driver.ubx.iTOW,
+             session->newdata.latitude,
+             session->newdata.longitude,
+             session->newdata.altHAE,
+             session->newdata.eph,
+             session->newdata.epv);
 
     mask = ONLINE_SET | HERR_SET | VERR_SET | LATLON_SET | ALTITUDE_SET;
     return mask;
@@ -1083,28 +1086,28 @@ static gps_mask_t msg_nav_pverr(struct gps_device_t *session,
     // Probably NOT fix time
     session->driver.ubx.iTOW = getleu32(buf, 0);
     // latitude, millimeters
-    session->gpsdata.gst.lat_err_deviation = getles32(buf, 4)/ 1000.0;
+    session->gpsdata.gst.lat_err_deviation = getles32(buf, 4) / 1000.0;
     // longitude, millimeters
-    session->gpsdata.gst.lon_err_deviation = getles32(buf, 8)/ 1000.0;
+    session->gpsdata.gst.lon_err_deviation = getles32(buf, 8) / 1000.0;
     // altitude, millimeters
-    session->gpsdata.gst.alt_err_deviation = getles32(buf, 12)/ 1000.0;
+    session->gpsdata.gst.alt_err_deviation = getles32(buf, 12) / 1000.0;
     // velocity east, millimeters / second
-    session->gpsdata.gst.ve_err_deviation  = getles32(buf, 16)/ 1000.0;
+    session->gpsdata.gst.ve_err_deviation = getles32(buf, 16) / 1000.0;
     // velocity north, millimeters / second
-    session->gpsdata.gst.vn_err_deviation = getles32(buf, 20)/ 1000.0;
+    session->gpsdata.gst.vn_err_deviation = getles32(buf, 20) / 1000.0;
     // velocity up, millimeters / second
-    session->gpsdata.gst.vu_err_deviation = getles32(buf, 24)/ 1000.0;
+    session->gpsdata.gst.vu_err_deviation = getles32(buf, 24) / 1000.0;
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
-        "ALLY: NAV-PVERR: iTOW %lld stdlat %.3f stdlon %.3f stdalt %.3f "
-        "stdve %.3f stdvn %.3f stdvu %.3f\n",
-        (long long)session->driver.ubx.iTOW,
-        session->gpsdata.gst.lat_err_deviation,
-        session->gpsdata.gst.lon_err_deviation,
-        session->gpsdata.gst.alt_err_deviation,
-        session->gpsdata.gst.ve_err_deviation,
-        session->gpsdata.gst.vn_err_deviation,
-        session->gpsdata.gst.vu_err_deviation);
+             "ALLY: NAV-PVERR: iTOW %lld stdlat %.3f stdlon %.3f stdalt %.3f "
+             "stdve %.3f stdvn %.3f stdvu %.3f\n",
+             (long long)session->driver.ubx.iTOW,
+             session->gpsdata.gst.lat_err_deviation,
+             session->gpsdata.gst.lon_err_deviation,
+             session->gpsdata.gst.alt_err_deviation,
+             session->gpsdata.gst.ve_err_deviation,
+             session->gpsdata.gst.vn_err_deviation,
+             session->gpsdata.gst.vu_err_deviation);
 
     mask = GST_SET | ONLINE_SET;
     return mask;
@@ -1130,7 +1133,7 @@ static gps_mask_t msg_nav_pvt(struct gps_device_t *session,
     unsigned hour = getub(buf, 8);
     unsigned min = getub(buf, 9);
     unsigned sec = getub(buf, 10);
-    unsigned valid = getub(buf, 10);      // undocumented!
+    unsigned valid = getub(buf, 10);  // undocumented!
     unsigned long long tAcc = getleu32(buf, 12);
     long long nano = getles32(buf, 16);
     unsigned fixType = getub(buf, 20);
@@ -1147,7 +1150,7 @@ static gps_mask_t msg_nav_pvt(struct gps_device_t *session,
     long long Vel_N = getles32(buf, 48);
     long long Vel_E = getles32(buf, 52);
     long long Vel_D = getles32(buf, 56);
-    long long gSpeed = getles32(buf, 60);        // signed??
+    long long gSpeed = getles32(buf, 60);  // signed??
     unsigned long long headMot = getles32(buf, 64);
     long long sAcc = getleu32(buf, 68);
     long long headAcc = getleu32(buf, 72);
@@ -1159,40 +1162,40 @@ static gps_mask_t msg_nav_pvt(struct gps_device_t *session,
     MSTOTS(&ts_tow, session->driver.ubx.iTOW);
 
     switch (fixType) {
-    case 0:    // No fix
+    case 0:  // No fix
         mode |= MODE_NO_FIX;
         status = STATUS_UNK;
         mask |= STATUS_SET | MODE_SET;
         break;
-    case 1:    // Aided fix ??
+    case 1:  // Aided fix ??
         FALLTHROUGH
-    case 2:    // Clock bias fix ??
+    case 2:  // Clock bias fix ??
         // assume these are like surveyed-in
         mode = MODE_3D;
         status = STATUS_TIME;
         mask |= STATUS_SET | MODE_SET;
         break;
-    case 3:         // 2D fix
+    case 3:  // 2D fix
         mode = MODE_2D;
         status = STATUS_GPS;
         mask |= MODE_SET | STATUS_SET | LATLON_SET;
         break;
-    case 4:         // 3D fix
+    case 4:  // 3D fix
         mode = MODE_3D;
         status = STATUS_GPS;
         mask |= MODE_SET | STATUS_SET | LATLON_SET;
         break;
-    case 5:         // DGNSS
+    case 5:  // DGNSS
         mode = MODE_3D;
         status = STATUS_DGPS;
         mask |= MODE_SET | STATUS_SET | LATLON_SET;
         break;
-    case 6:         // RTK Float
+    case 6:  // RTK Float
         mode = MODE_3D;
         status = STATUS_RTK_FLT;
         mask |= MODE_SET | STATUS_SET | LATLON_SET;
         break;
-    case 7:         // RTK Fix
+    case 7:  // RTK Fix
         mode = MODE_3D;
         status = STATUS_RTK_FIX;
         mask |= MODE_SET | STATUS_SET | LATLON_SET;
@@ -1257,8 +1260,8 @@ static gps_mask_t msg_nav_pvt(struct gps_device_t *session,
              sAcc / 1e5, headAcc / 1e5,
              session->gpsdata.dop.pdop,
              headVeh / 1e5);
-     GPSD_LOG(LOG_IO, &session->context->errout,
-              "ALLY: NAV-PVT fixType %u(%s) mode %u(%s) status %u(%s)\n",
+    GPSD_LOG(LOG_IO, &session->context->errout,
+             "ALLY: NAV-PVT fixType %u(%s) mode %u(%s) status %u(%s)\n",
              fixType, val2str(fixType, vfixType),
              session->newdata.mode,
              val2str(session->newdata.mode, vmode_str),
@@ -1282,7 +1285,7 @@ static gps_mask_t msg_nav_pvt(struct gps_device_t *session,
  *
  */
 static gps_mask_t msg_nav_svinfo(struct gps_device_t *session,
-                               unsigned char *buf, size_t payload_len)
+                                 unsigned char *buf, size_t payload_len)
 {
     // char buf2[80];
     unsigned i, nsv, st;
@@ -1333,17 +1336,18 @@ static gps_mask_t msg_nav_svinfo(struct gps_device_t *session,
                                              &ubx_sigid);
 
         if (1 > ubx_svid) {
-           // skip bad PRN
-           GPSD_LOG(LOG_WARN, &session->context->errout,
-                    "ALLY: NAV-SVINFO bad svid %u\n", ally_svid);
-           continue;
+            // skip bad PRN
+            GPSD_LOG(LOG_WARN, &session->context->errout,
+                     "ALLY: NAV-SVINFO bad svid %u\n", ally_svid);
+            continue;
         }
         nmea_PRN = ally_svid;
         // pr Rate, m/s
-        session->gpsdata.skyview[st].prRate = getlef32((const char*)buf,
-                                                        off + 20);
+        session->gpsdata.skyview[st].prRate = getlef32((const char *)buf,
+                                                       off + 20);
         // pseudorange, m
-        session->gpsdata.skyview[st].pr = getled64((const char*)buf, off + 24);
+        session->gpsdata.skyview[st].pr = getled64((const char *)buf,
+                                                   off + 24);
 
         session->gpsdata.skyview[st].PRN = nmea_PRN;
         session->gpsdata.skyview[st].gnssid = ubx_gnssid;
@@ -1409,14 +1413,14 @@ static gps_mask_t msg_nav_svstate(struct gps_device_t *session,
     gps_mask_t mask = 0;
     // char ts_buf[TIMESPEC_LEN];
 
-    unsigned numSV = getub(buf, 4);                // 32 bits?!?!
+    unsigned numSV = getub(buf, 4);              // 32 bits?!?!
 
     if (payload_len < (8 + (4 * numSV))) {
         // length check
         GPSD_LOG(LOG_WARN, &session->context->errout,
                  "ALLY: NAV-SVSTATE: bad length %zd", payload_len);
     }
-    session->driver.ubx.iTOW = getleu32(buf, 0);   // iTow, ms
+    session->driver.ubx.iTOW = getleu32(buf, 0); // iTow, ms
     // 5 reserved
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
@@ -1424,9 +1428,9 @@ static gps_mask_t msg_nav_svstate(struct gps_device_t *session,
              (long long)session->driver.ubx.iTOW, numSV,
              (long long) payload_len);
     for (idx = 8; idx < payload_len; idx += 4) {
-        unsigned svid = getleu16(buf, idx);         // NMEA PRN
-        unsigned eph_state = getub(buf, idx + 2);   // ephemeris state
-        unsigned alm_state = getub(buf, idx + 3);   // ephemeris state
+        unsigned svid = getleu16(buf, idx);       // NMEA PRN
+        unsigned eph_state = getub(buf, idx + 2); // ephemeris state
+        unsigned alm_state = getub(buf, idx + 3); // ephemeris state
         unsigned ubx_gnssid, ubx_sigid;
 
         unsigned ubx_svid = ally_svid_to_ids(session, svid, &ubx_gnssid,
@@ -1465,15 +1469,15 @@ static gps_mask_t msg_nav_time(struct gps_device_t *session,
     char ts_buf[TIMESPEC_LEN];
 
     // TAU1202 returns 21 ???
-    unsigned navSys = getub(buf, 0);               // which constellation
-    unsigned flag = getub(buf, 1);                 // Validity flags
-    int FracTow = getles16(buf, 2);                // fractional TOW, ns
+    unsigned navSys = getub(buf, 0);             // which constellation
+    unsigned flag = getub(buf, 1);               // Validity flags
+    int FracTow = getles16(buf, 2);              // fractional TOW, ns
     unsigned week = getleu16(buf, 8);
     int leapSec = getsb(buf, 10);
     // timeErr in ns, unknown type (1 sigma, 50%, etc.)
     double timeErr = (double)getleu32(buf, 12);
 
-    session->driver.ubx.iTOW = getleu32(buf, 4);   // refTow, ms
+    session->driver.ubx.iTOW = getleu32(buf, 4); // refTow, ms
 
     // Valid leap seconds ?
     if (4 == (flag & 4)) {
@@ -1503,8 +1507,8 @@ static gps_mask_t msg_nav_time(struct gps_device_t *session,
              leapSec, timeErr);
     GPSD_LOG(LOG_IO, &session->context->errout,
              "ALLY: NAV-TIME: navSys %s flag:%s\n",
-	     val2str(navSys, vtime_navsys),
-	     flags2str(flag, vtime_flags, buf2, sizeof(buf2)));
+             val2str(navSys, vtime_navsys),
+             flags2str(flag, vtime_flags, buf2, sizeof(buf2)));
     return mask;
 }
 
@@ -1512,7 +1516,8 @@ static gps_mask_t msg_nav_time(struct gps_device_t *session,
  * NAV-TIMEUTC
  */
 static gps_mask_t msg_nav_timeutc(struct gps_device_t *session,
-                                  unsigned char *buf, size_t payload_len UNUSED)
+                                  unsigned char *buf,
+                                  size_t payload_len UNUSED)
 {
     char buf2[80];
     gps_mask_t mask = 0;
@@ -1520,7 +1525,7 @@ static gps_mask_t msg_nav_timeutc(struct gps_device_t *session,
 
     // tAcc in ns, unknown type (1 sigma, 50%, etc.)
     unsigned long long tAcc = getleu32(buf, 4);
-    long long nano = getles32(buf, 8);        // fractional TOW, ns
+    long long nano = getles32(buf, 8);  // fractional TOW, ns
     unsigned year = getleu16(buf, 12);
     unsigned month = getub(buf, 14);
     unsigned day = getub(buf, 15);
@@ -1528,14 +1533,14 @@ static gps_mask_t msg_nav_timeutc(struct gps_device_t *session,
     unsigned min = getub(buf, 17);
     unsigned sec = getub(buf, 18);
     unsigned ValidFlag = getub(buf, 19);
-    session->driver.ubx.iTOW = getleu32(buf, 0);   // iTow, ms
+    session->driver.ubx.iTOW = getleu32(buf, 0);  // iTow, ms
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
              "ALLY: NAV-TIMEUTC: iTOW %lld tAcc %llu nano %lld "
              "time %u/%u/%u %u:%02u:%02u ValidFlag x%x\n",
              (long long)session->driver.ubx.iTOW, tAcc, nano,
              year, month, day, hour, min, sec, ValidFlag);
-             // timespec_str(&session->newdata.time, ts_buf, sizeof(ts_buf)),
+    // timespec_str(&session->newdata.time, ts_buf, sizeof(ts_buf)),
     GPSD_LOG(LOG_IO, &session->context->errout,
              "ALLY: NAV-TIMEUTC: ValidFlag:x%x(%s) utc %s\n",
              ValidFlag,
@@ -1549,16 +1554,17 @@ static gps_mask_t msg_nav_timeutc(struct gps_device_t *session,
  * Untested, unsupported on TAU1202, SW 3.018.a3f23db
  */
 static gps_mask_t msg_nav_velecef(struct gps_device_t *session,
-                                  unsigned char *buf, size_t payload_len UNUSED)
+                                  unsigned char *buf,
+                                  size_t payload_len UNUSED)
 {
     gps_mask_t mask = VECEF_SET;
 
-    session->driver.ubx.iTOW = getleu32(buf, 0);              // iTow, ms
-    session->newdata.ecef.vx = getles32(buf, 4) / 100.0;      // cm/s
-    session->newdata.ecef.vy = getles32(buf, 8) / 100.0;      // cm/s
-    session->newdata.ecef.vz = getles32(buf, 12) / 100.0;     // cm/s
+    session->driver.ubx.iTOW = getleu32(buf, 0);            // iTow, ms
+    session->newdata.ecef.vx = getles32(buf, 4) / 100.0;    // cm/s
+    session->newdata.ecef.vy = getles32(buf, 8) / 100.0;    // cm/s
+    session->newdata.ecef.vz = getles32(buf, 12) / 100.0;   // cm/s
     // sAcc (vAcc) in ns, unknown type (1 sigma, 50%, etc.)
-    session->newdata.ecef.vAcc = getleu32(buf, 16) / 100.0;   // cm/s
+    session->newdata.ecef.vAcc = getleu32(buf, 16) / 100.0; // cm/s
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
              "ALLY: NAV-VELECEF: iTOW %lld vECEF %.2f %.2f %.2f sAcc %.2f\n",
@@ -1579,13 +1585,13 @@ static gps_mask_t msg_nav_velned(struct gps_device_t *session,
 {
     gps_mask_t mask = ONLINE_SET;
 
-    session->driver.ubx.iTOW = getleu32(buf, 0);      // iTow, ms
+    session->driver.ubx.iTOW = getleu32(buf, 0);            // iTow, ms
     session->newdata.velN = getles32(buf, 4) / 100.0;
     session->newdata.velE = getles32(buf, 8) / 100.0;
     session->newdata.velD = getles32(buf, 12) / 100.0;
 
     // sAcc (vAcc) in ns, unknown type (1 sigma, 50%, etc.)
-    session->newdata.ecef.vAcc = getleu32(buf, 28) / 100.0;   // cm/s
+    session->newdata.ecef.vAcc = getleu32(buf, 28) / 100.0; // cm/s
 
     GPSD_LOG(LOG_PROG, &session->context->errout,
              "ALLY: NAV-VELNED: iTOW %lld vNED %.2f %.2f %.2f sAcc %.2f\n",
@@ -1608,7 +1614,7 @@ static gps_mask_t msg_nav_velned(struct gps_device_t *session,
 /* msg_decode() -- dispatch all message types to proper decoder
  */
 static gps_mask_t msg_decode(struct gps_device_t *session,
-                            unsigned char *buf, size_t payload_len)
+                             unsigned char *buf, size_t payload_len)
 {
     unsigned msgid = getbes16(buf, 2);
     gps_mask_t mask = 0;
@@ -1668,82 +1674,82 @@ static gps_mask_t msg_decode(struct gps_device_t *session,
         p_decode = msg_cfg_sbas;
         break;
     case MON_VER:
-        msg_name ="MON-VER";
+        msg_name = "MON-VER";
         needed_len = 32;
         p_decode = msg_mon_ver;
         break;
     case NAV_AUTO:
-        msg_name ="NAV-AUTO";
+        msg_name = "NAV-AUTO";
         needed_len = 32;
         p_decode = msg_nav_auto;
         break;
     case NAV_CLOCK:
-        msg_name ="NAV-CLOCK";
+        msg_name = "NAV-CLOCK";
         needed_len = 20;
         p_decode = msg_nav_clock;
         break;
     case NAV_CLOCK2:
-        msg_name ="NAV-CLOCK2";
+        msg_name = "NAV-CLOCK2";
         needed_len = 8;
         p_decode = msg_nav_clock2;
         break;
     case NAV_DOP:
-        msg_name ="NAV-DOP";
+        msg_name = "NAV-DOP";
         needed_len = 18;
         p_decode = msg_nav_dop;
         break;
     case NAV_POSECEF:
-        msg_name ="NAV-POSECEF";
+        msg_name = "NAV-POSECEF";
         needed_len = 20;
         p_decode = msg_nav_posecef;
         break;
     case NAV_POSLLH:
-        msg_name ="NAV-POSLLH";
+        msg_name = "NAV-POSLLH";
         needed_len = 28;
         p_decode = msg_nav_posllh;
         break;
     case NAV_PVERR:
-        msg_name ="NAV-PVERR";
+        msg_name = "NAV-PVERR";
         needed_len = 28;
         p_decode = msg_nav_pverr;
         break;
     case NAV_PVT:
-        msg_name ="NAV-PVT";
+        msg_name = "NAV-PVT";
         needed_len = 88;
         p_decode = msg_nav_pvt;
         break;
     case NAV_SVINFO:
-        msg_name ="NAV-SVINFO";
+        msg_name = "NAV-SVINFO";
         needed_len = 8;
         p_decode = msg_nav_svinfo;
         break;
     case NAV_SVSTATE:
-        msg_name ="NAV-SVSTATE";
+        msg_name = "NAV-SVSTATE";
         needed_len = 8;
         p_decode = msg_nav_svstate;
         break;
     case NAV_TIME:
-        msg_name ="NAV-TIME";
+        msg_name = "NAV-TIME";
         needed_len = 16;
         p_decode = msg_nav_time;
         break;
     case NAV_TIMEUTC:
-        msg_name ="NAV-TIMEUTC";
+        msg_name = "NAV-TIMEUTC";
         needed_len = 20;
         p_decode = msg_nav_timeutc;
         break;
     case NAV_VELECEF:
-        msg_name ="NAV-VELECEF";
+        msg_name = "NAV-VELECEF";
         needed_len = 20;
         p_decode = msg_nav_velecef;
         break;
     case NAV_VELNED:
-        msg_name ="NAV-VELNED";
+        msg_name = "NAV-VELNED";
         needed_len = 36;
         p_decode = msg_nav_velned;
         break;
     default:
-        msg_name ="NAV-unk";
+        msg_name = "NAV-unk";
         needed_len = 0;
         p_decode = NULL;
         break;
@@ -1766,15 +1772,15 @@ static gps_mask_t msg_decode(struct gps_device_t *session,
     return mask;
 }
 
-static gps_mask_t ally_parse(struct gps_device_t * session, unsigned char *buf,
-                            size_t len)
+static gps_mask_t ally_parse(struct gps_device_t *session, unsigned char *buf,
+                             size_t len)
 {
     size_t payload_len;
     gps_mask_t mask = 0;
 
     /* the packet at least 8 bytes / Min packet is 8 ==  header (2),
-    *  Message ID (2), length (2) and checksum (2).  The packetizer should
-    *  already guarantee, This is to protect against malicious fuzzing. */
+     *  Message ID (2), length (2) and checksum (2).  The packetizer should
+     *  already guarantee, This is to protect against malicious fuzzing. */
     if (8 > len) {
         GPSD_LOG(LOG_WARN, &session->context->errout,
                  "ALLY: runt message len %zu\n", len);
@@ -1783,7 +1789,7 @@ static gps_mask_t ally_parse(struct gps_device_t * session, unsigned char *buf,
 
     // session->cycle_end_reliable = true; // Not yet.
     // for now, use driver.ubx.
-    session->driver.ubx.iTOW = -1;        // set by decoder
+    session->driver.ubx.iTOW = -1;  // set by decoder
 
     // extract payload length, check against actual length
     payload_len = getles16(buf, 4);
@@ -1850,10 +1856,10 @@ static gps_mask_t ally_parse(struct gps_device_t * session, unsigned char *buf,
             (void)ally_write(session, ALLY_CFG, 0x0e, NULL, 0);
             break;
         case 44:
-#if 0       // Debug code
-            // turn off RXM-0x01
-            msg[0] = 0x00;          // enable?
-            (void)ally_write(session, ALLY_RXM, 0x01, msg, 1);
+#if 0                          // Debug code
+       // turn off RXM-0x01
+                msg[0] = 0x00; // enable?
+                (void)ally_write(session, ALLY_RXM, 0x01, msg, 1);
 #endif
             break;
         default:
@@ -1881,7 +1887,7 @@ static ssize_t control_send(struct gps_device_t *session, char *msg,
 {
     return ally_write(session, (unsigned int)msg[0], (unsigned int)msg[1],
                       (unsigned char *)msg + 2,
-                      (size_t)(data_len - 2)) ? ((ssize_t) (data_len + 7)) : -1;
+                      (size_t)(data_len - 2)) ? ((ssize_t)(data_len + 7)) : -1;
 }
 
 // ally_mode(), stub for NMEA/BINARY changer.
@@ -1913,7 +1919,7 @@ static void ally_mode(struct gps_device_t *session, int mode UNUSED)
     for (u = 0; u < ROWS(all_nav); u++) {
         // turn on rate one
         putbe16(msg, 0, all_nav[u]);
-        msg[2] = 0x01;          // rate, one
+        msg[2] = 0x01;  // rate, one
         (void)ally_write(session, ALLY_CFG, 0x01, msg, 3);
     }
 }
@@ -1939,7 +1945,7 @@ static bool speed(struct gps_device_t *session, speed_t speed,
         return 0;
     }
     // set CFG-PRT for UART0
-    msg[0] = 0x00;          // assume: UART0
+    msg[0] = 0x00;  // assume: UART0
     // 1 to 3, reserved.
     putle32(msg, 4, speed);
     (void)ally_write(session, ALLY_CFG, CFG_PRT & 0x0ff, msg, 8);
@@ -1973,7 +1979,7 @@ static void event_hook(struct gps_device_t *session, event_t event)
             // restart init queue
             session->queue = 0;
         } else {
-            //* Turn off NMEA output, turn on UBX on this port.
+            // * Turn off NMEA output, turn on UBX on this port.
             ally_mode(session, MODE_NMEA);
         }
     } else if (event == EVENT_DEACTIVATE) {
