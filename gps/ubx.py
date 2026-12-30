@@ -4933,8 +4933,8 @@ Deprecated in protVer 17.00
 """
 
         u = struct.unpack_from('<BBBBL', buf, 0)
-        s = (" version %u reserved %u %u %u state %u" %
-             (u + (index_s(u[0], self.cfg_pwr_state),)))
+        s = (" version %u reserved %u %u %u state %#x (%s)" %
+             (u + (index_s(u[4], self.cfg_pwr_state),)))
         return s
 
     cfg_rate_system = {
