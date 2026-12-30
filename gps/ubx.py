@@ -6363,7 +6363,7 @@ u-blox 8, protVer 15 and up
              ' msgPayloadStart x%s' % u)
         # plus some anonymous data...
         if gps.VERB_DECODE <= self.verbosity:
-            s += ('\n    type (%s)' %
+            s += ('\n    type (%s) infoCode (%s)' %
                   (index_s(u[0], self.mga_ack_type),
                    index_s(u[2], self.mga_ack_infoCode)))
 
