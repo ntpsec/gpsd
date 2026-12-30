@@ -3699,19 +3699,19 @@ Removed in M10 (protVer 34.00 and up)
         # u-blox 6, protVer 6 to 7
 
         m_len = len(buf)
-        if 1 == m_len(buf):
+        if 1 == m_len:
             # different meaning for in and out
             u = struct.unpack_from('<B', buf, 0)
             return '  dummy/ack  %u' % u
 
-        if 24 == m_len(buf):
+        if 24 == m_len:
             # different meaning for in and out
-            u = struct.unpack_from('LLlHHLBBH', buf, 0)
+            u = struct.unpack_from('<LLlHHLBBH', buf, 0)
             return ('  predTow %u predDur %u age %d predWno %u almWno %u\n'
                     '  res1 %u svs %u res23 %u %u' % u)
 
         # else
-        s = '  alpData len %u' % u
+        s = '  alpData len %u' % m_len
 
         # FIXME: partial decode
 
