@@ -5185,7 +5185,7 @@ Deprecated in protVer 13.00
 
         # u-blox 5, protVer 5.00 to 6.02 (timing feature only)
 
-        u = struct.unpack_from('<BBHlllLLL', buf, 0)
+        u = struct.unpack_from('<LlllLLL', buf, 0)
         s = ('  timeMode %u fixedPosX %d fixedPosY %d fixedPosZ %d\n'
              '  fixedPosVar %u svinMinDur %u svinAccLimit %u' % u)
 
