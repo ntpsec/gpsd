@@ -2321,7 +2321,9 @@ void gpsd_zero_satellites( struct gps_data_t *out)
 void ntp_latch(struct gps_device_t *device, struct timedelta_t *td)
 {
     // this should be an invariant of the way this function is called
-    if (0 >= device->newdata.time.tv_sec) {
+    if (GPS_EPOCH >= device->newdata.time.tv_sec) {
+        // never leave the caller with an uninitialized td
+        *td = (struct timedelta_t){0};
         return;
     }
 

@@ -1894,9 +1894,11 @@ static void all_reports(struct gps_device_t *device, gps_mask_t changed)
         GPSD_LOG(LOG_DATA, &context.errout,
                  "NTP: fixcnt %d < MTP_MIN_FIXES(%d)\n",
                  device->fixcnt, NTP_MIN_FIXES);
-    } else if (0 == device->newdata.time.tv_sec) {
-        // it is not 1970 all over again!
-        GPSD_LOG(LOG_DATA, &context.errout, "NTP: new time == 0\n");
+    } else if (GPS_EPOCH >= device->newdata.time.tv_sec) {
+        // no valid GPS time is before the GPS epoch, 6 Jan 1980.
+        GPSD_LOG(LOG_DATA, &context.errout,
+                 "NTP: new time %lld is before the GPS epoch\n",
+                 (long long)device->newdata.time.tv_sec);
     } else if (device->newdata.time.tv_sec == device->shm_clock_lastsec) {
         /* This second already reported. Sadly, time can go backward...
          * Thus the simple != instead of > */
