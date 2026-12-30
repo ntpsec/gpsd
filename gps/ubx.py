@@ -7904,7 +7904,7 @@ Present in 9 and 10, protVer 29 and up
              'gmsLon %d gmsLon %d gmsCode %u\n'
              '  qzssSvId %u serviceFlags x%x cnt %d' % u)
 
-        for i in range(0, u[8]):
+        for i in range(0, u[10]):
             u = struct.unpack_from('<BBLh', buf, 20 + (i * 8))
             s += '\n   gnssId %u svId %u reserved23 %u prc %d ' % u
 
