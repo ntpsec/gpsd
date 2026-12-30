@@ -8384,7 +8384,7 @@ protVer 34 and up
 Duplicate of UBX-NAV-CLOCK
 """
 
-        return nav_clock(self, buf)
+        return self.nav_clock(buf)
 
     # F9T
     nav2_ids = {0x01: {'str': 'POSECEF', 'minlen': 20,
