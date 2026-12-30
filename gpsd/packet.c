@@ -3199,7 +3199,7 @@ void packet_parse(struct gps_lexer_t *lexer)
                            0x93 >= pkt_id) ||
                           (0xbb == pkt_id) ||
                           (0xbc == pkt_id) ||
-                          ((0xa1 <= pkt_id &&
+                          ((0xa0 <= pkt_id &&
                            0xa3 >= pkt_id)))) {
                         GPSD_LOG(LOG_PROG, &lexer->errout,
                                  "Packet ID 0x%02x out of range for TSIP\n",
