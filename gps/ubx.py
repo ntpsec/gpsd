@@ -6580,7 +6580,7 @@ Deprecated. and undocumented, on M10, use MON-HW2 and MON-RF
                   'pullL x%x' % u)
             jamInd = u[25]
         else:
-            s += '   invalid message length %d\n' % mlen
+            s += '   invalid message length %d\n' % m_len
 
         # flags:
         # 5 only has rtcCalib
