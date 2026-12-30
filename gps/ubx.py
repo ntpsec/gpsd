@@ -6812,7 +6812,7 @@ present F9T, protVer 29.
         s = ' version %u nBlocks %u refInf x%x(' % u
         s += flagm_s(u[2], self.mon_span_recInf) + ')\n'
 
-        if 0 == [1]:
+        if 0 == u[1]:
             # avoid divide by zero
             return "  nBlocks is zero"
 
