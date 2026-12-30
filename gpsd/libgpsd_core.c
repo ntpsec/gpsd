@@ -221,19 +221,20 @@ const char *gpsd_prettydump(struct gps_device_t *session)
                            session->lexer.outbuflen);
 }
 
-// Define the possible hook strings here so we can get the length
 #define HOOK_ACTIVATE "ACTIVATE"
 #define HOOK_DEACTIVATE "DEACTIVATE"
 
-#define HOOK_CMD_MAX (sizeof(DEVICEHOOKPATH) + GPS_PATH_MAX \
-                      + sizeof(HOOK_DEACTIVATE))
-
+/* execute the gpsd_hook program
+ * with device path. and ACTIVATE or DEACTIVATE
+ *
+ * Returns: void
+ */
 static void gpsd_run_device_hook(struct gpsd_errout_t *errout,
-                                 char *device_name, char *hook)
+                                 char *device_path, char *hook)
 {
     struct stat statbuf;
-    int status;
-    char buf[HOOK_CMD_MAX];
+    int status = -1;
+    pid_t pid;
 
     if (-1 == stat(DEVICEHOOKPATH, &statbuf)) {
         GPSD_LOG(LOG_PROG, errout,
@@ -241,18 +242,46 @@ static void gpsd_run_device_hook(struct gpsd_errout_t *errout,
                  DEVICEHOOKPATH, hook, strerror(errno), errno);
         return;
     }
+    // Check that it is execuable?
 
-    (void)snprintf(buf, sizeof(buf), "%s %s %s",
-                   DEVICEHOOKPATH, device_name, hook);
-    GPSD_LOG(LOG_INF, errout, "CORE: running %s\n", buf);
-    status = system(buf);
+    GPSD_LOG(LOG_INF, errout, "CORE: running '%s' '%s' '%s'\n",
+             DEVICEHOOKPATH, device_path, hook);
+
+    if (SIG_ERR == signal(SIGCHLD, SIG_IGN)) {
+        /* ignore signals from the child.  Should it be reset after?
+         * GNU libc also twiddles SIGINT and SIGQUIT, */
+        GPSD_LOG(LOG_WARN, errout, "CORE: signal(SIGCHILD,) failed %s(%d)\n",
+                 strerror(errno), errno);
+    }
+
+    pid = fork();
+    if (0 == pid) {
+        // we are the child. exec the gpsd_hook program.
+        execl(DEVICEHOOKPATH, DEVICEHOOKPATH, device_path, hook,
+              (char *)NULL);
+        // should never return
+        _exit(127);
+    }
+    if (0 > pid ||
+        0 > waitpid(pid, &status, 0)) {
+        /* We are the parent, wait for the hook to finish.
+         * What if it does not finish?? */
+        status = -1;
+    }
+
     if (-1 == status) {
-        GPSD_LOG(LOG_ERROR, errout, "CORE: error %s(%d) running %s\n",
-                 strerror(errno), errno, buf);
-    } else {
+        GPSD_LOG(LOG_ERROR, errout,
+                 "CORE: error %s(%d) running '%s' '%s' '%s'\n",
+                 strerror(errno), errno,
+                 DEVICEHOOKPATH, device_path, hook);
+    } else if (WIFEXITED(status)) {
+        // normal child exit
         GPSD_LOG(LOG_INF, errout,
                  "CORE: %s returned %d\n", DEVICEHOOKPATH,
                  WEXITSTATUS(status));
+    } else {
+        // abnormal child exit
+        GPSD_LOG(LOG_WARN, errout, "CORE: %s crashed\n", DEVICEHOOKPATH);
     }
 }
 
