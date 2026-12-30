@@ -9720,7 +9720,7 @@ from protVer 27.31 and up, buf[2] is sigId, no longer reserved.
         elen = 8 + (4 * buf[4])
         if len(buf) != elen:
             s += ("\n    WARNING: expected %u bytes, got %u" %
-                  elan, len(buf))
+                  (elen, len(buf)))
             return s
 
         words = ()
