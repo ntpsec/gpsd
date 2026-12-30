@@ -7038,8 +7038,7 @@ Not in:
 
         u = struct.unpack_from('<BBBBBBBBLHHHbBL', buf, 0)
         if 1 != u[0]:
-            s += "\n    WARNING: unknown version %u" % u[9]
-            return s
+            return "\n    WARNING: unknown version %u" % u[0]
 
         s = ("  msgVer %u bootType %u cpuLoad %u cpuLoadMax %u memUsage %u "
              "memUsageMax %u\n"
