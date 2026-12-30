@@ -3062,8 +3062,12 @@ void packet_parse(struct gps_lexer_t *lexer)
                                     break;
                                 }
 
-                                // Check for trailer where expected
-                                if (DLE != lexer->inbuffer[idx++] ||
+                                /* Check for trailer where expected, the end
+                                 * of the packet.  inbuflen can not be used,
+                                 * it no longer counts the stuffed DLEs. */
+                                if ((lexer->inbuffer + idx + 2) !=
+                                    lexer->inbufptr ||
+                                    DLE != lexer->inbuffer[idx++] ||
                                     ETX != lexer->inbuffer[idx]) {
                                     /* we used to say idx++ here, but
                                      * scan-build complains */
