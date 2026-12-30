@@ -7224,8 +7224,7 @@ protVer 50, ZED-X20D
 
         u = struct.unpack_from('<BBHLlllllLLLLLLLL', buf, 0)
         if 2 != u[0]:
-            s += "\n    WARNING: unknown version %u" % u[0]
-            return s
+            return "\n    WARNING: unknown version %u" % u[0]
 
         s = ('  version %u reserved0 %u %u iTOW %u \n'
              '  relpos N %d E %d D %d Length %d Heading %d reserved1 %u\n'
@@ -7233,7 +7232,7 @@ protVer 50, ZED-X20D
              '  flags x%x'
              % u)
         if gps.VERB_DECODE <= self.verbosity:
-            s += "\n   flags (%s)" % flagm_s(u[6], self.nav_pvt_flags)
+            s += "\n   flags (%s)" % flagm_s(u[16], self.nav_pvt_flags)
 
         return s
 
